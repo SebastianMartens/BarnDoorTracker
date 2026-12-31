@@ -8,7 +8,7 @@ You do this once. You need a computer and a USB-C cable that can carry data, not
 2. In the Arduino IDE open **Tools → Board → Boards Manager**, search for `esp32` and install the package by **Espressif Systems**.
 3. Download this project (green **Code** button on GitHub, then **Download ZIP**) and unpack it.
 4. Open the file `firmware/startracker_esp32/startracker_esp32.ino`.
-5. Near the top, find the line with `WLAN_PASSWORT` and replace `bitte-aendern` with your own password. It needs at least 8 characters. You will type it into your phone later.
+5. Near the top, find the line with `WIFI_PASSWORD` and replace `bitte-aendern` with your own password. It needs at least 8 characters. You will type it into your phone later.
 6. Connect the ESP32 to the computer.
 7. Choose **Tools → Board → ESP32 Dev Module**, and under **Tools → Port** the port that appeared when you plugged it in.
 8. Press the arrow button **Upload** and wait until it says that it is done.
