@@ -1,6 +1,6 @@
 # Rail mount for astronomy cameras
 
-[← Back to the overview](../README.md)
+**English** · [Deutsch](rail-mount.de.md) · [← Back to the overview](../README.md)
 
 Most people don't need this. It is for cameras that sit on a small dovetail rail, like many astronomy and industrial cameras. The camera stays on its rail and is clamped with one small knob.
 

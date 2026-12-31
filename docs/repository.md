@@ -4,7 +4,7 @@
 
 ## How it works
 
-The tracker is a "barn door" mount: two arms with a hinge that points at the celestial pole. An M5 threaded rod (0.8 mm pitch) at a radius of 184.55 mm pushes them apart. About one turn per minute follows the rotation of the sky. The rod is straight and doesn't bend with the arc, so the firmware adjusts the speed to correct the tangent error. One run lasts 59 turns, just under an hour (about 14.8°).
+The tracker is a [barn door mount](https://en.wikipedia.org/wiki/Barn_door_tracker) of the **isosceles** type with a single driven arm: two arms with a hinge that points at the celestial pole. An M5 threaded rod (0.8 mm pitch) at a radius of 184.55 mm pushes them apart. About one turn per minute follows the rotation of the sky. The rod is held by a tilting block in each arm, both at the same distance from the hinge. Hinge and blocks therefore always form an isosceles triangle, and the rod is its base. With a constant motor speed the tracker would drift by about 0.1° over a full run, because the length of the base doesn't grow evenly with the angle. The firmware calculates the exact rod length for each moment and corrects this. One run lasts 59 turns, just under an hour (about 14.8°).
 
 ## Files
 

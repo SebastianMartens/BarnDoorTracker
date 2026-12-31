@@ -1,6 +1,6 @@
 # Printing guide
 
-[← Back to the overview](../README.md)
+**English** · [Deutsch](printing.de.md) · [← Back to the overview](../README.md)
 
 Open [`print/StarTracker_all_plates.3mf`](../print/StarTracker_all_plates.3mf) in your slicer. It was made with Snapmaker Orca for a Snapmaker U1. With another printer, choose your own printer profile and check that the settings below are kept. You can also load the single parts from [`stl/`](../stl).
 

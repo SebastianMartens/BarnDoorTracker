@@ -1,6 +1,6 @@
 # Wiring guide
 
-[← Back to the overview](../README.md) · [Building guide](building.md)
+**English** · [Deutsch](wiring.de.md) · [← Back to the overview](../README.md) · [Building guide](building.md)
 
 **Unplug the USB cable before you connect or change any cable.**
 

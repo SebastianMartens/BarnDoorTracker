@@ -86,7 +86,7 @@ void motorTakt(void*) {
   portENTER_CRITICAL(&sperre);
   if (modus == NACHFUEHREN && rechnen) {
     double sekunden = (esp_timer_get_time() - startZeit) * 1e-6;
-    // Gleicht den Tangensfehler der geraden Stange aus
+    // Gleicht den Sehnenfehler der geraden Stange aus (gleichschenkliges Dreieck)
     double soll = umdrehungenBei(startWinkel + HIMMEL_RAD_S * sekunden) * SCHRITTE_PRO_UMDREHUNG;
     if (position >= maxPosition()) {
       modus = AUS;
@@ -191,29 +191,29 @@ void tasterPruefen() {
   }
 }
 
-const char SEITE[] PROGMEM = R"HTML(<!doctype html><html lang="de"><head><meta charset="utf-8">
+const char SEITE[] PROGMEM = R"HTML(<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Star Tracker</title><style>
 body{background:#140000;color:#f55;font:18px system-ui;margin:0 auto;max-width:28rem;padding:1rem}
 button{width:100%;padding:1rem;margin:.3rem 0;font:inherit;color:#f77;background:#300;border:1px solid #700;border-radius:.6rem}
 button.haupt{font-size:1.4rem;background:#500}.zwei{display:flex;gap:.6rem}#s{font-size:1.3rem;min-height:3.5rem}
-</style></head><body><h1>Star Tracker</h1><p id="s">Verbinde …</p>
-<button class="haupt" onclick="r('start')">Nachführen</button><button class="haupt" onclick="r('stop')">Stopp</button>
-<button onclick="r('zurueck')">Zurückspulen</button><h2>Einrichten</h2>
-<div class="zwei"><button onclick="r('zu')">¼ Umdrehung zu</button><button onclick="r('auf')">¼ Umdrehung auf</button></div>
-<button onclick="if(confirm('Sind zwischen den Armen vorn 10 mm Luft?'))r('null')">Zugeklappt: Null setzen</button>
-<button onclick="if(confirm('Drehrichtung umkehren?'))r('richtung')">Drehrichtung umkehren</button>
+</style></head><body><h1>Star Tracker</h1><p id="s">Connecting …</p>
+<button class="haupt" onclick="r('start')">Track</button><button class="haupt" onclick="r('stop')">Stop</button>
+<button onclick="r('zurueck')">Rewind</button><h2>Setup</h2>
+<div class="zwei"><button onclick="r('zu')">¼ turn close</button><button onclick="r('auf')">¼ turn open</button></div>
+<button onclick="if(confirm('Is the gap between the arms 10 mm at the front?'))r('null')">Set start position</button>
+<button onclick="if(confirm('Reverse the motor direction?'))r('richtung')">Reverse motor direction</button>
 <script>const s=document.getElementById('s');
-async function r(b){try{const a=await fetch('/'+b,{method:b=='status'?'GET':'POST'});s.textContent=await a.text()}catch(e){s.textContent='Keine Verbindung'}}
+async function r(b){try{const a=await fetch('/'+b,{method:b=='status'?'GET':'POST'});s.textContent=await a.text()}catch(e){s.textContent='No connection'}}
 setInterval(()=>r('status'),2000);r('status')</script></body></html>)HTML";
 
 String zustand() {
   int m = modus;
   double u = position / SCHRITTE_PRO_UMDREHUNG;
-  if (!nullGesetzt) return m == AUS ? "Bitte zuerst einrichten und Null setzen." : "Motor dreht …";
+  if (!nullGesetzt) return m == AUS ? "Please set the start position first." : "Motor is turning …";
   double grad = (winkelBei(u) - winkelBei(0)) * 180.0 / M_PI;
   double restMin = (winkelBei(MAX_UMDREHUNGEN) - winkelBei(u)) / HIMMEL_RAD_S / 60.0;
-  String t = m == NACHFUEHREN ? "Führt nach" : (m == FAHREN ? "Motor fährt" : "Steht");
-  t += ": " + String(grad, 1) + "° offen, noch " + String(max(0.0, restMin), 0) + " min";
+  String t = m == NACHFUEHREN ? "Tracking" : (m == FAHREN ? "Motor is moving" : "Stopped");
+  t += ": " + String(grad, 1) + "° open, " + String(max(0.0, restMin), 0) + " min left";
   return t;
 }
 
@@ -231,8 +231,8 @@ void melden() {
   letzteNull = nullGesetzt;
   letzteRichtung = umgekehrt;
   zuletzt = millis();
-  Serial.printf("[%lu s] Schritte %ld, Richtung %s, %s\n", (unsigned long)(zuletzt / 1000), (long)position,
-                umgekehrt ? "umgekehrt" : "normal", zustand().c_str());
+  Serial.printf("[%lu s] steps %ld, direction %s, %s\n", (unsigned long)(zuletzt / 1000), (long)position,
+                umgekehrt ? "reversed" : "normal", zustand().c_str());
 }
 
 void setup() {
@@ -247,7 +247,7 @@ void setup() {
 
   WiFi.mode(WIFI_AP);
   bool wlan = WiFi.softAP(WLAN_NAME, WLAN_PASSWORT);
-  Serial.printf("\nStar Tracker bereit. WLAN %s: %s, Adresse http://%s\n", WLAN_NAME, wlan ? "an" : "FEHLER",
+  Serial.printf("\nStar Tracker ready. Wi-Fi %s: %s, address http://%s\n", WLAN_NAME, wlan ? "on" : "ERROR",
                 WiFi.softAPIP().toString().c_str());
 
   server.on("/", HTTP_GET, [] { server.send_P(200, "text/html; charset=utf-8", SEITE); });
@@ -291,7 +291,7 @@ void setup() {
     nullGesetzt = false;
     standUngueltig();
     speicher.putBool("um", umgekehrt);
-    antwort("Drehrichtung umgekehrt. Bitte Null neu setzen.");
+    antwort("Direction reversed. Please set the start position again.");
   });
   server.begin();
 

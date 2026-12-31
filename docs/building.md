@@ -1,6 +1,6 @@
 # Building guide
 
-[← Back to the overview](../README.md) · [Diese Anleitung auf Deutsch](building.de.md)
+**English** · [Deutsch](building.de.md) · [← Back to the overview](../README.md)
 
 Read each step completely before you start it. Nothing here needs force: if something gets stuck, remove burrs with a file instead of pushing harder.
 
@@ -59,9 +59,9 @@ Do this at home, not in the dark.
 
 23. **Attach to the tripod.** Push an M8 × 30 screw from below through the tripod plate and turn it in until it comes out of the nut on top. Don't use a longer screw, it would hit the upper arm. Tighten it by hand with a short wrench, not too hard: the plastic can be crushed.
 24. **Connect.** Plug in the power bank. The light blinks fast. Connect your phone to the Wi-Fi **StarTracker** and open `http://192.168.4.1`.
-25. **Check the direction.** Tap **¼ Umdrehung auf** (open). The upper arm must go up. If it goes down, tap **Drehrichtung umkehren** (reverse).
-26. **Set the start position.** Use **auf** and **zu** until the gap between the arms is 10 mm at the front. Then tap **Zugeklappt: Null setzen**. Keep your fingers out of the gap.
-27. **Test it.** Tap **Nachführen** (track) and let it run for an hour, then **Zurückspulen** (rewind). Afterwards feel the motor: warm is fine. If it's too hot to touch, unplug it and don't use it.
+25. **Check the direction.** Tap **¼ turn open**. The upper arm must go up. If it goes down, tap **Reverse motor direction**.
+26. **Set the start position.** Use **¼ turn open** and **¼ turn close** until the gap between the arms is 10 mm at the front. Then tap **Set start position**. Keep your fingers out of the gap.
+27. **Test it.** Tap **Track** and let it run for an hour, then **Rewind**. Afterwards feel the motor: warm is fine. If it's too hot to touch, unplug it and don't use it.
 
 You only need to set the start position again if the power goes off while the motor is running, or if you reverse the motor.
 
@@ -72,7 +72,7 @@ You only need to set the start position again if the power goes off while the mo
 | No light at all | Check the USB cable, the power bank, and 5V and GND |
 | The power bank switches itself off | It needs a model that stays on with small devices |
 | The motor hums but doesn't turn | Check the order of the four cables IN1 to IN4 |
-| "Nachführen" does nothing | Set the start position first |
+| "Track" does nothing | Set the start position first |
 | The camera slowly sinks | Tighten both knobs again, by hand. Plastic gives way over time, so do this before every night |
 | The arms get stuck | Stop, loosen the hinge nuts a little and grease the rod |
 
