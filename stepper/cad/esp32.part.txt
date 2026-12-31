@@ -1,0 +1,27 @@
+partdown 3
+part "ESP32 mit USB-C" {
+  material "FR4"
+  color "#25282c"
+  mass 10 g
+  bought
+  designation "NodeMCU ESP32, USB-C, 38 Pin (Roboter-Bausatz RBS16384)"
+  // Platine, Loecher, BOOT-Taster und USB-Ueberstand gemessen. rough: Hoehen und Stiftreihen geschaetzt
+  // x = 0 ist die USB-Kante, y < 0 die Reihe mit 5V. Stifte nach oben, Funkmodul und Taster nach unten
+  sketch board on xy { outline = rect(54.7 mm, 28.4 mm, center: [27.35 mm, 0]) - repeat(circle(d: 3 mm), at: [[1.85 mm, -11.5 mm], [1.85 mm, 11.5 mm], [52.85 mm, -11.5 mm], [52.85 mm, 11.5 mm]]) }
+  pcb = extrude(board, 1.6 mm)
+  sketch module_plan on xy { module = rect(25 mm, 18 mm, center: [41.7 mm, 0]) }
+  module = extrude(module_plan, 3.2 mm, down: true)
+  sketch usb_plan on xy { usb = rect(7.5 mm, 9 mm, center: [2.15 mm, 0]) }
+  usb = extrude(usb_plan, 3.2 mm, down: true)
+  sketch button_plan on xy { buttons = repeat(rect(4 mm, 3 mm), at: [[3.5 mm, 7.4 mm], [3.5 mm, -7.4 mm]]) }
+  buttons = extrude(button_plan, 2 mm, down: true)
+  sketch strip_plan on pcb.top { strips = repeat(rect(48.3 mm, 2.5 mm), at: [[27.35 mm, -12.7 mm], [27.35 mm, 12.7 mm]]) }
+  strips = extrude(strip_plan, 2.5 mm)
+  sketch pin_plan on pcb.top { pins = repeat(rect(0.64 mm, 0.64 mm), at: grid(count: [19, 2], step: [2.54 mm, 25.4 mm], center: [27.35 mm, 0])) }
+  pins = extrude(pin_plan, 8.5 mm)
+  color module "#b9bec4"
+  color usb "#b9bec4"
+  color buttons "#b9bec4"
+  color pins "#d8b45a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Motorwelle" {
+  material "360 brass"
+  color "#d8b45a"
+  bought
+  designation ""
+  // Teil des Motors: 5 mm rund, die letzten 6 mm auf 3 mm abgeflacht
+  sketch round_plan on xy(1.6 mm) { outline = circle(d: 5 mm) }
+  round_end = extrude(round_plan, 2.4 mm)
+  sketch flat_plan on xy(4 mm) { outline = circle(d: 5 mm) & rect(3 mm, 6 mm) }
+  flats = extrude(flat_plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

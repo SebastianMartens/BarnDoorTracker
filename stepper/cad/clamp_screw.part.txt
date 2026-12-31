@@ -1,0 +1,25 @@
+partdown 3
+part "Klemmgriff" {
+  material "PETG"
+  color "#d9652b"
+  made by print(walls: 4, infill: 40, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+  // why: bewusst klein, damit die Hand die Schienenaufnahme nicht ueberlastet
+  param size = 20 mm in 20..21 mm "Durchmesser"
+  let under_head = 5 mm
+
+  sketch plan on xy {
+    disc = circle(d: size)
+    grip = spin(circle(d: 3 mm, center: [size / 2 + 0.9 mm, 0]), count: 18)
+    outline = round(disc - grip, 0.3 mm)
+  }
+  grip = extrude(plan, under_head + 5.5 mm, down: true)
+  bolt_hole = hole(grip.end, at: [0, 0], d: 8.4 mm)
+  // Kopf der M8-Schraube, rundum mindestens 1,8 mm Wand
+  sketch head_plan on grip.end { head = ngon(6, across: 13.2 mm) }
+  head_pocket = cut(head_plan, depth: 5.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt = place(origin: [0, 0, -under_head], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

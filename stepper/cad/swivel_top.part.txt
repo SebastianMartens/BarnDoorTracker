@@ -1,0 +1,28 @@
+partdown 3
+part "Mutternblock" {
+  material "PETG"
+  color "#3d6280"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param nut_across = 8.3 mm in 8.1..8.6 mm "Breite der Tasche, Mutter M5 hat 8 mm"
+  param nut_space = 5 mm in 4.3..5.4 mm "Hoehe der Tasche, Mutter M5 ist 4 bis 4,7 mm dick"
+  // Unter dieser Flaeche liegt die Mutter an. Der Arm drueckt den Block darauf
+  let nut_face = 1 mm
+
+  sketch plan on xy(-7 mm) { block = rect(20 mm, 36 mm, corner: 2 mm) }
+  block = extrude(plan, 14 mm)
+  // Die Stange laeuft frei, das Gewinde sitzt nur in der Metallmutter
+  rod_hole = hole(block.top, at: [0, 0], d: 5.8 mm)
+  // Seitliche Tasche: Mutter einschieben, die Stange haelt sie dann fest
+  let half = nut_across / 2
+  sketch nut_plan on xy(nut_face) { pocket = polygon([[11 mm, half], [11 mm, -half], [-half * tan(30 deg), -half], [-half / cos(30 deg), 0], [-half * tan(30 deg), half]]) }
+  nut_pocket = cut(nut_plan, depth: nut_space)
+  pin_front = hole(block.front, at: [0, 0], d: 8.2 mm, depth: 8 mm)
+  pin_back = hole(block.back, at: [0, 0], d: 8.2 mm, depth: 8 mm)
+
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut = place(origin: [0, 0, nut_face - 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // Liegend drucken, Tasche nach oben: Die Last laeuft dann in den Lagen und reisst sie nicht auf
+  frame print_bed = place(origin: [-10 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

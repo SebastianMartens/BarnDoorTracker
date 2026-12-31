@@ -1,0 +1,118 @@
+partdown 3
+part "Unterer Arm" {
+  material "PETG"
+  color "#e6e0d2"
+  made by print(walls: 5, infill: 40, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param radius = 184.55 mm in 184..185.2 mm "Wirkradius (Scharnier bis Stange)"
+  param thick = 14 mm in 12..18 mm "Dicke"
+  param pivot_drop = 12 mm in 12..14 mm "Drehpunkt unter der Achse"
+  // why: dicker Boden traegt die grosse Scheibe; M8 x 30 reicht durch 10 mm Stativplatte bis durch die Mutter
+  param nut_floor = 8.5 mm in 8..9 mm "Boden unter der M8-Scheibe"
+  let px = sqrt(radius * radius - pivot_drop * pivot_drop)
+  let base = -19 mm
+  // why: Stativplatte 55 x 75 mm passt laengs und quer neben das Gehaeuse (41 mm bis zur Wand)
+  let hub_x = 84 mm
+  // Platte unter dem Arm, zugleich Deckel des Gehaeuses fuer Motor und Elektronik
+  let house_l = 95 mm
+  let house_w = 64 mm
+  let house_x = 172.5 mm
+
+  // Umriss: am Scharnier breit gegen Kippen, an der Nase schmal
+  sketch plan on xy(base) {
+    outer = polygon([[-17 mm, -42 mm], [18 mm, -42 mm], [85 mm, -28 mm], [px + 21 mm, -28 mm], [px + 21 mm, 28 mm], [85 mm, 28 mm], [18 mm, 42 mm], [-17 mm, 42 mm]], corner: [1 mm, 20 mm, 60 mm, 12 mm, 12 mm, 60 mm, 20 mm, 1 mm])
+    win_a = polygon([[27 mm, -29 mm], [84 mm, -18 mm], [84 mm, 18 mm], [27 mm, 29 mm]])
+    win_b = rect(68 mm, 37 mm, center: [px - 22 mm - 34 mm, 0])
+    hub = circle(r: 27 mm, center: [hub_x, 0])
+    windows = round((win_a + win_b) - hub, 5 mm)
+    outline = outer - windows
+  }
+  slab = extrude(plan, thick)
+
+  // Weiche Oberkante, angenehm in der Hand
+  soft_top = fillet(edges(slab.top, slab.sides), 2 mm)
+
+  // Fuss des Peilrohrs, bis aufs Druckbett heruntergezogen
+  sketch tube_side on xz(-42 mm) {
+    ring = circle(r: 8.5 mm, center: [-27 mm, -8 mm])
+    foot = rect(17 mm, 11 mm, center: [-27 mm, -13.5 mm])
+    outline = ring + foot
+  }
+  sight_tube = extrude(tube_side, 84 mm)
+  sketch web_plan on xy(base) { outline = rect(16 mm, 84 mm, center: [-22 mm, 0]) }
+  web = extrude(web_plan, 9 mm)
+
+  // Sockel mit Schiene fuer den Leuchtpunktsucher, gleiche Richtung wie Scharnier und Peilrohr
+  sketch finder_base_plan on xy(base) { outline = rect(22 mm, 46 mm, center: [-44 mm, 13 mm], corner: 1.5 mm) }
+  finder_base = extrude(finder_base_plan, 19 mm)
+  sketch finder_rail_view on xz(-34 mm) { rail = polygon([[-51 mm, -1 mm], [-37 mm, -1 mm], [-37 mm, 0], [-33.7 mm, 5.8 mm], [-54.3 mm, 5.8 mm], [-51 mm, 0]]) }
+  finder_rail = extrude(finder_rail_view, 40 mm)
+  sketch finder_stop_plan on xy(-1 mm) { stop = rect(20 mm, 3 mm, center: [-44 mm, -7.5 mm]) }
+  finder_stop = extrude(finder_stop_plan, 6.8 mm)
+
+  // Zwei Ohren halten die M8-Achse
+  sketch ear_shape on xz(32 mm) {
+    eye = circle(r: 14 mm)
+    leg = polygon([[-19 mm, base], [22 mm, base], [22 mm, -8 mm], [12.5 mm, 6.5 mm], [-12.5 mm, 6.5 mm], [-19 mm, -5 mm]])
+    outline = eye + leg
+  }
+  ear = extrude(ear_shape, 10 mm)
+  // Bund: drueckt nur auf den Innenring des Lagers
+  sketch boss_shape on xz(31 mm) { disc = circle(d: 11.5 mm) }
+  boss = extrude(boss_shape, 2 mm)
+  other_ear = mirror(ear + boss, across: xz)
+
+  // Freiraum fuer die Scharniertrommel
+  scoop = cut(along: [[0, -31.9 mm, 0], [0, 31.9 mm, 0]], d: 33 mm)
+  // Trommelbund wieder aufsetzen, den der Freiraum gekappt hat
+  sketch boss_again on xz(31 mm) { disc = circle(d: 11.5 mm) }
+  boss_front = extrude(boss_again, 1.5 mm)
+  boss_back = mirror(boss_front, across: xz)
+
+  axle_hole = cut(along: [[0, -60 mm, 0], [0, 60 mm, 0]], d: 8.2 mm)
+
+  // Peilrohr: vorn kleine Blende fuers Auge, hinten 7 mm Oeffnung
+  peep = cut(along: [[-27 mm, -60 mm, -8 mm], [-27 mm, 60 mm, -8 mm]], d: 4 mm)
+  tube_bore = cut(along: [[-27 mm, -38 mm, -8 mm], [-27 mm, 60 mm, -8 mm]], d: 7 mm)
+
+  sketch cover_plan on xy(base) {
+    plate = rect(house_l, house_w, center: [house_x, 0], corner: 4 mm)
+    notches = repeat(rect(16.8 mm, 3 mm), at: [[150 mm, house_w / 2 - 1.2 mm], [206 mm, house_w / 2 - 1.2 mm], [150 mm, 1.2 mm - house_w / 2], [206 mm, 1.2 mm - house_w / 2]])
+    outline = plate - notches
+  }
+  cover = extrude(cover_plan, 3 mm)
+  // Schlitz fuer den unteren Schwenkblock
+  sketch slot_plan on xy(20 mm) { slot = rect(26 mm, 37 mm, center: [px, 0], corner: 2 mm) }
+  slot = cut(slot_plan)
+  // Gewinde M8 fuer die Drehzapfen
+  frame side_front = place(origin: [px, -28 mm, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame side_back = place(origin: [px, 28 mm, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
+  pin_front = hole(side_front, at: [0, 0], d: 7 mm, depth: 12 mm)
+  pin_back = hole(side_back, at: [0, 0], d: 7 mm, depth: 12 mm)
+  turns_front = thread(pin_front.wall, pitch: 1.25 mm)
+  turns_back = thread(pin_back.wall, pitch: 1.25 mm)
+
+  // Stativbefestigung: M8-Schraube von unten durch die Stativplatte, Scheibe und Mutter liegen von oben in der Tasche
+  sketch nut_plan on slab.top { round = circle(d: 26 mm, center: [hub_x, 0]) }
+  nut_pocket = cut(nut_plan, depth: thick - nut_floor)
+  tripod_hole = hole(slab.bottom, at: [hub_x, 0], d: 8.5 mm)
+  // why: runde Ecke, sonst reisst dort zuerst die Schicht
+  pocket_corner = fillet(edges(nut_pocket.floor, nut_pocket.walls), 0.9 mm)
+  // Zwei Nuten halten den Mutternhalter gegen Mitdrehen
+  sketch key_plan on slab.top { keys = move(spin(rect(6 mm, 5 mm, center: [0, 13.5 mm], corner: 1 mm), count: 2), by: [hub_x, 0]) }
+  key_slots = cut(key_plan, depth: thick - nut_floor - 2 mm)
+
+  frame axes = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame pivot = place(origin: [px, 0, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame tripod = place(origin: [hub_x, 0, base], z: [0, 0, 1], x: [1, 0, 0])
+  frame tripod_washer = place(origin: [hub_x, 0, base + nut_floor], z: [0, 0, 1], x: [1, 0, 0])
+  frame tripod_nut = place(origin: [hub_x, 0, base + nut_floor + 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, -42 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame axle_end = place(origin: [0, 42 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat_front = place(origin: [px, -27.6 mm, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat_back = place(origin: [px, 27.6 mm, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame finder = place(origin: [-44 mm, 14 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slab.bottom, at: [0, 0])
+}

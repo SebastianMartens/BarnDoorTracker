@@ -1,0 +1,18 @@
+partdown 3
+part "Mutternhalter" {
+  material "PETG"
+  color "#e6e0d2"
+  made by print(walls: 4, infill: 100, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param nut_flats = 13.3 mm in 13.1..13.6 mm "Schluesselweite der M8-Mutter mit Luft"
+  // Runde Scheibe mit zwei Nasen, sie greifen in die Nuten im unteren Arm
+  sketch plan on xy {
+    disc = circle(d: 25.6 mm)
+    keys = spin(rect(5.6 mm, 4.7 mm, center: [0, 13.3 mm], corner: 0.9 mm), count: 2)
+    nut_hole = ngon(6, across: nut_flats)
+    outline = disc + keys - nut_hole
+  }
+  body = extrude(plan, 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

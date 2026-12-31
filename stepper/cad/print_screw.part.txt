@@ -1,0 +1,22 @@
+partdown 3
+part "Schraube M8 gedruckt" {
+  material "PETG"
+  color "#c98a2b"
+  made by print(walls: 6, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 28 mm in 20..110 mm "Laenge"
+  param thread_l = 24 mm in 10..40 mm "Gewindelaenge"
+
+  sketch head_plan on xy { head = ngon(6, across: 13 mm) }
+  head = extrude(head_plan, 5.3 mm, down: true)
+  sketch shank_plan on xy { shank = circle(d: 7.9 mm) }
+  shank = extrude(shank_plan, length)
+  tip = chamfer(edges(shank.top), 0.9 mm)
+  turns = thread(shank.sides, pitch: 1.25 mm, length: thread_l, from: shank.top)
+  // why: flache Seite zum Liegenddrucken, so laufen die Schichten laengs und halten den Zug
+  flat = cut(above: xz(3.2 mm))
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -3.2 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

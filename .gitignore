@@ -1,0 +1,4 @@
+firmware/**/build/
+*.gcode
+Thumbs.db
+.DS_Store

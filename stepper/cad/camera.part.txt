@@ -1,0 +1,20 @@
+partdown 3
+part "IDS UI-306xCP-M" {
+  material "6061-T6"
+  mass 65 g
+  color "#5c6670"
+  bought
+  designation "IDS uEye UI-306xCP-M (vorhanden)"
+  // rough: Huelle nach den Massen des IDS-CAD-Modells, Details vereinfacht
+  sketch face_view on xz(5 mm) { body = rect(29 mm, 29 mm, corner: 2 mm) }
+  body = extrude(face_view, 30 mm, down: true)
+  sketch mount_view on xz(4 mm) { ring = circle(d: 28 mm) }
+  mount = extrude(mount_view, 13.6 mm)
+  sketch groove_view on yz(14.5 mm) { lines = repeat(rect(1.2 mm, 24 mm), at: row(from: [4 mm, 0], to: [20 mm, 0], count: 5)) }
+  fins = cut(groove_view, depth: 0.6 mm)
+  sketch plug_view on xz(-25 mm) { plug = rect(13 mm, 6 mm, center: [0, 4 mm], corner: 1 mm) }
+  plug = extrude(plug_view, 5.7 mm, down: true)
+  threads = hole(body.bottom, at: [[-12 mm, 2 mm], [12 mm, 2 mm], [-12 mm, -23 mm], [12 mm, -23 mm]], thread: "M3", depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lens = place(origin: [0, -17.6 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

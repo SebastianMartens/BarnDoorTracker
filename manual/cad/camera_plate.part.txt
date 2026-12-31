@@ -1,0 +1,31 @@
+partdown 3
+part "Kameraplatte" {
+  material "PETG"
+  color "#3d6280"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  param plate = 5 mm in 4..6 mm "Plattendicke"
+  let under = -14.5 mm
+
+  // Winkel: Boden unter der Kamera, Ohr seitlich auf Hoehe der optischen Achse
+  sketch floor_plan on xy(under - plate) { floor = rect(40 mm, 42 mm, center: [3.5 mm, 13 mm], corner: 2 mm) }
+  floor = extrude(floor_plan, plate)
+  sketch ear_view on yz(15.5 mm) {
+    eye = circle(r: 14 mm, center: [13 mm, 0])
+    leg = polygon([[-7 mm, under - plate], [33 mm, under - plate], [33 mm, under], [26.5 mm, -3 mm], [-0.5 mm, -3 mm], [-7 mm, under]])
+    outline = eye + leg
+  }
+  ear = extrude(ear_view, 8 mm)
+  // Lochbild der vier M3-Gewinde im Kameraboden, Koepfe versenkt
+  camera_screws = hole(floor.bottom, at: [[-12 mm, 2 mm], [12 mm, 2 mm], [-12 mm, -23 mm], [12 mm, -23 mm]], d: 3.4 mm, counterbore_d: 6.5 mm, counterbore_depth: 2 mm)
+  tilt_hole = hole(ear.right, at: [13 mm, 0], d: 5.4 mm)
+  sketch head_view on ear.left { head = ngon(6, across: 8.3 mm, center: [-13 mm, 0]) }
+  head_pocket = cut(head_view, depth: 4 mm)
+
+  frame camera = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt = place(origin: [23.5 mm, 13 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame tilt_bolt = place(origin: [19.5 mm, 13 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_seats = axis(camera_screws, at: floor.bottom)
+  frame print_bed = place(ear.right, at: [0, 0])
+}

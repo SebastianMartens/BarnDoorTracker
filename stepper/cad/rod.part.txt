@@ -1,0 +1,16 @@
+partdown 3
+part "Gewindestange M5" {
+  material "304 stainless"
+  color "#c9cdd1"
+  bought
+  designation "Gewindestange DIN 976 M5, {length:mm} mm lang"
+  param length = 106 mm in 101..111 mm "Laenge"
+  sketch plan on xy(-16 mm) { rod = circle(d: 5 mm) }
+  rod = extrude(plan, length)
+  ends = chamfer(edges(rod.top) + edges(rod.bottom), 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_wheel = place(origin: [0, 0, -16.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_under = place(origin: [0, 0, -8.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_over = place(origin: [0, 0, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [0, 0, length - 16 mm - 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

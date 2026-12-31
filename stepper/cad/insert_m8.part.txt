@@ -1,0 +1,12 @@
+partdown 3
+part "Einschmelzhülse M8" {
+  material "brass"
+  color "#d8b45a"
+  bought
+  designation "Einschmelzhuelse M8, 12,7 mm lang, Messing, Loch 9,6 mm"
+  // why: die Raendel aussen (10,1 mm) schmelzen sich ein, gezeichnet ist nur der Kern im Loch
+  sketch ring_plan on xy { ring = circle(d: 9.6 mm) }
+  barrel = extrude(ring_plan, 12.7 mm)
+  bore = hole(barrel.top, at: [0, 0], d: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

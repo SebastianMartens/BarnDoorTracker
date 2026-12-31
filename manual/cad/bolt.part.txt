@@ -1,0 +1,16 @@
+partdown 3
+part "Schraube" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Sechskantschraube ISO 4017 M{d:mm} x {length:mm}"
+  param d = 5 mm in 3..10 mm "Gewinde"
+  param length = 30 mm in 5..120 mm "Laenge"
+  param across = 8 mm in 5..17 mm "Schluesselweite"
+  param head_h = 3.5 mm in 2..7 mm "Kopfhoehe"
+  sketch head_plan on xy { head = ngon(6, across: across) }
+  head = extrude(head_plan, head_h, down: true)
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Gleitbuchse" {
+  material "PETG"
+  color "#c98a2b"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  // Aussenmasse wie Kugellager 608 und 625, die spaeter ohne Umbau passen
+  param bore = 8 mm in 5..8 mm "Achse"
+  param outer = 22 mm in 16..22 mm "Aussendurchmesser"
+  param width = 7 mm in 5..7 mm "Breite"
+  sketch plan on xy { outline = circle(d: outer) - circle(d: bore + 0.3 mm) }
+  ring = extrude(plan, width)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

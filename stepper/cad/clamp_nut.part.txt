@@ -1,0 +1,12 @@
+partdown 3
+part "Sechskantmutter M8" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Sechskantmutter M8, DIN 934 / ISO 4032, verzinkt"
+  let c = 6.5 mm / cos(30 deg)
+  sketch plan on xy { hex = polygon([[c, 0], [c / 2, 6.5 mm], [-c / 2, 6.5 mm], [-c, 0], [-c / 2, -6.5 mm], [c / 2, -6.5 mm]]) }
+  nut = extrude(plan, 6.5 mm)
+  bore = hole(nut.top, at: [0, 0], d: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

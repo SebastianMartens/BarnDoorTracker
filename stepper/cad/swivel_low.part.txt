@@ -1,0 +1,49 @@
+partdown 3
+part "Lagerblock mit Motorhalter" {
+  material "PETG"
+  color "#3d6280"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param bearing_d = 16.1 mm in 15.9..16.4 mm "Lagersitz 625"
+  param motor_face = 28.5 mm in 28..31 mm "Drehpunkt bis Motorflansch"
+  param ear_pitch = 35 mm in 34..36 mm "Lochabstand am Motor"
+  // Die Motorwelle sitzt 8 mm neben der Motormitte
+  let motor_x = 8 mm
+
+  // Oben das Lagergehaeuse, unten zwei Beine fuer den Motor. Kopfueber ohne Stuetzen druckbar
+  sketch side_view on yz(-11 mm) {
+    outline = polygon([[-18 mm, 6 mm], [-18 mm, -9.5 mm], [-20.7 mm, -12.2 mm], [-20.7 mm, -motor_face], [-10.5 mm, -motor_face], [-10.5 mm, -6.5 mm], [10.5 mm, -6.5 mm], [10.5 mm, -motor_face], [20.7 mm, -motor_face], [20.7 mm, -12.2 mm], [18 mm, -9.5 mm], [18 mm, 6 mm]])
+  }
+  body = extrude(side_view, 25.5 mm)
+  // Oben schmal, damit der Block im Schlitz des Arms kippen kann
+  sketch slope_plan on xz { slope = polygon([[11 mm, 10 mm], [30 mm, 10 mm], [30 mm, -28 mm], [11 mm, -9.5 mm]]) }
+  slope = cut(slope_plan)
+
+  // Zwei Lager 625 liegen auf dem Bund, die Last drueckt sie hinein
+  bearing_seat = hole(body.top, at: [0, 0], d: bearing_d, depth: 10 mm)
+  collar = hole(body.top, at: [0, 0], d: 11 mm)
+
+  // Drehpunkte: glatte Loecher fuer die gedruckten Zapfen oder M8 aus Metall
+  frame front_side = place(origin: [0, -18 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame back_side = place(origin: [0, 18 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  pin_front = hole(front_side, at: [0, 0], d: 8.2 mm, depth: 8 mm)
+  pin_back = hole(back_side, at: [0, 0], d: 8.2 mm, depth: 8 mm)
+  // Stifte nehmen das Drehmoment an den Motorlaschen auf
+  sketch peg_plan on xy(-motor_face) { pegs = repeat(circle(d: 3.8 mm), at: [[motor_x, -ear_pitch / 2], [motor_x, ear_pitch / 2]]) }
+  pegs = extrude(peg_plan, 2.6 mm, down: true)
+  // Federarme schnappen unter die Motorlaschen, dafuer braucht es keine Schrauben
+  sketch clip_view on yz(3 mm) {
+    arm = polygon([[17 mm, -9.5 mm], [23.3 mm, -15.8 mm], [23.3 mm, -motor_face - 2.9 mm], [22 mm, -motor_face - 2.9 mm], [20 mm, -motor_face - 1.2 mm], [21.5 mm, -motor_face - 0.9 mm], [21.5 mm, -16.5 mm], [17 mm, -16.5 mm]])
+  }
+  clip = extrude(clip_view, 8 mm)
+  other_clip = mirror(clip, across: xz)
+
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame pivot_z = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spin_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearings = place(origin: [0, 0, -4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearings_top = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor = place(origin: [0, 0, -motor_face], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

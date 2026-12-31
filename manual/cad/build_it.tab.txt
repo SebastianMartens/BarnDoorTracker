@@ -1,0 +1,423 @@
+{
+ "title": "Build it",
+ "about": "Teile drucken, einkaufen und zusammenschrauben",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "184 mm <= low.radius <= 185.2 mm",
+  "105 mm <= rod.length <= 120 mm",
+  "55 mm <= bracket.height <= 75 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material}-Filament",
+   "parts": [
+    "lower_arm.part",
+    "upper_arm.part",
+    "swivel_low.part",
+    "swivel_top.part",
+    "wheel.part",
+    "bracket.part",
+    "camera_plate.part",
+    "knob.part"
+   ],
+   "note": "Etwa {parts.mass as mass}, für: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Fett",
+   "note": "Ein Tupfer Silikon- oder PTFE-Fett für Gewindestange und Bolzen."
+  },
+  {
+   "name": "Sekundenkleber",
+   "note": "Ein paar Tropfen, damit die Einschlagmutter nicht herausfällt."
+  },
+  {
+   "name": "Fotostativ mit neigbarem Kopf",
+   "note": "Mit 1/4-Zoll-Schraube. Vorhanden."
+  }
+ ],
+ "tools": [
+  "2 Schraubenschlüssel 8 mm",
+  "2 Schraubenschlüssel 13 mm",
+  "Innensechskant 3 mm (M4)",
+  "Innensechskant 2 mm (M3)",
+  "Metallsäge und Feile, falls die Gewindestange zu lang ist",
+  "Lineal",
+  "Klebeband",
+  "Uhr oder Metronom-App"
+ ],
+ "steps": [
+  {
+   "title": "Einschlagmutter in den unteren Arm drücken",
+   "note": "Von oben einsetzen, Zacken in die vier Schlitze. Zu lange Zacken vorher auf 5 mm kürzen.\nDer Flansch muss ganz aufliegen, die Hülse darf unten nicht vorstehen. Flansch mit Sekundenkleber sichern, nicht das Gewinde.",
+   "moves": [
+    {
+     "on": "low"
+    },
+    {
+     "add": "tripod_nut",
+     "on": "low",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Lager und Kamerabolzen in den oberen Arm",
+   "note": "Je ein 608-Lager von vorn und hinten bis zum Anschlag eindrücken, nur am Außenring.\nZu stramm? Sitz leicht ausschleifen.\nM5 × 30 jetzt von unten durchstecken und mit Klebeband halten: Später kommst du nicht mehr heran.",
+   "moves": [
+    {
+     "add": "bearing_608[0]",
+     "on": "top",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearing_608[1]",
+     "on": "top",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "pan_bolt",
+     "on": "top",
+     "from": [
+      0.1219,
+      0,
+      -0.9925
+     ],
+     "with": "hand"
+    },
+    {
+     "add": "top",
+     "on": "low",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Scharnier mit der M8-Schraube verbinden",
+   "note": "Scheibe, Schraube, Scheibe, Stoppmutter.\nAnziehen, bis nichts mehr wackelt, dann ein Stück lösen, bis der Arm von selbst zufällt.",
+   "moves": [
+    {
+     "add": "axle_washer[0]",
+     "on": "low",
+     "from": "-y"
+    },
+    {
+     "add": "axle",
+     "on": "low",
+     "from": "-y",
+     "with": "hand"
+    },
+    {
+     "add": "axle_washer[1]",
+     "on": "low",
+     "from": "+y"
+    },
+    {
+     "add": "axle_nut",
+     "on": "axle",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Zwei 625-Lager in den Lagerblock drücken",
+   "note": "Beide übereinander von oben, bis auf den Bund.\nWieder nur auf den Außenring drücken.",
+   "moves": [
+    {
+     "add": "block",
+     "on": "low",
+     "from": "-z"
+    },
+    {
+     "add": "bearing_625",
+     "on": "block",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Gewindestange einsetzen und kontern",
+   "note": "Stange {rod.length as length} lang, sonst kürzen und Enden entgraten.\nErste Mutter 16 mm vom unteren Ende aufdrehen, Stange von unten durch die Lager schieben.\nZweite Mutter von oben leicht dagegen: kein Spiel, aber leichter Lauf.",
+   "moves": [
+    {
+     "add": "rod",
+     "on": "bearing_625",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ]
+    },
+    {
+     "add": "rod_nut[1]",
+     "on": "rod",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rod_nut[2]",
+     "on": "rod",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Mutternblock und Hutmutter aufdrehen",
+   "note": "M5-Mutter von unten in den Mutternblock drücken.\nStange fetten, Block mit der Mutter nach unten aufdrehen, bis er dicht über dem Lagerblock sitzt.\nHutmutter ganz oben fest anziehen. Sie ist der Endanschlag.",
+   "moves": [
+    {
+     "add": "rod_nut[3]",
+     "on": "rod",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ]
+    },
+    {
+     "add": "nutblock",
+     "on": "rod_nut[3]",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ]
+    },
+    {
+     "add": "cap",
+     "on": "rod",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Sekundenrad aufsetzen",
+   "note": "Rad von unten aufschieben, die zwei Federn dabei leicht nach innen drücken.\nMutter in die Tasche drehen. Hutmutter mit dem Schlüssel halten und das Rad festdrehen.\nEine Umdrehung muss 60-mal klicken.",
+   "moves": [
+    {
+     "add": "wheel",
+     "on": "rod",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ]
+    },
+    {
+     "add": "rod_nut[0]",
+     "on": "rod",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Antrieb in beide Arme schrauben",
+   "note": "Arme zuklappen, Antrieb von unten durch beide Schlitze schieben. Am Rad drehen, bis die Löcher fluchten.\nJe zwei M4-Schrauben in Lagerblock und Mutternblock drehen. Sie schneiden ihr Gewinde selbst.\nNur handfest: Beide Blöcke müssen noch frei kippen.",
+   "moves": [
+    {
+     "add": [
+      "pins[0]"
+     ],
+     "on": "block",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pins[1]"
+     ],
+     "on": "block",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pins[2]"
+     ],
+     "on": "nutblock",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pins[3]"
+     ],
+     "on": "nutblock",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Kamerahalter auf den oberen Arm setzen",
+   "note": "Je eine M5-Mutter von oben in beide Sterngriffe drücken.\nHalter auf den Bolzen setzen und Griff festdrehen, dann das Klebeband abziehen.",
+   "moves": [
+    {
+     "add": "bracket",
+     "on": "top",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ]
+    },
+    {
+     "add": "knob[0]",
+     "on": "bracket",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "knob_nut[0]",
+     "on": "knob[0]",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Kamera auf die Kameraplatte schrauben",
+   "note": "Zuerst M5 × 25 von innen in die Platte stecken, die Kamera verdeckt ihn danach.\nVier M3 × 6 von unten, handfest. Nicht länger nehmen: Die Kameragewinde sind kurz.",
+   "moves": [
+    {
+     "add": "tilt_bolt",
+     "on": "plate",
+     "from": [
+      -0.9925,
+      0,
+      -0.1219
+     ],
+     "with": "hand"
+    },
+    {
+     "add": [
+      "camera",
+      "lens"
+     ],
+     "on": "plate",
+     "from": [
+      -0.0998,
+      0.5736,
+      0.813
+     ]
+    },
+    {
+     "add": "camera_screw",
+     "on": "plate",
+     "from": [
+      0.0998,
+      -0.5736,
+      -0.813
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Kameraplatte an den Halter schrauben",
+   "note": "Bolzen durch die Wange stecken, zweiten Sterngriff außen festdrehen.\nUSB-Kabel mit einer Schlaufe am oberen Arm befestigen, damit es nicht zieht.",
+   "moves": [
+    {
+     "add": "plate",
+     "on": "bracket",
+     "from": [
+      -0.9925,
+      0,
+      -0.1219
+     ]
+    },
+    {
+     "add": "knob[1]",
+     "on": "bracket",
+     "from": [
+      0.9925,
+      0,
+      0.1219
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "knob_nut[1]",
+     "on": "knob[1]",
+     "from": [
+      0.9925,
+      0,
+      0.1219
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Auf dem Stativ zum Polarstern ausrichten",
+   "note": "Stativschraube von unten in den Arm drehen, Kopf auf deinen Breitengrad neigen.\nPfeil NORD nach Norden. Durch die kleine Öffnung des Peilrohrs schauen und den Polarstern in die Mitte stellen.\nErst danach die Kamera auf das Motiv richten.",
+   "show": [
+    "low"
+   ]
+  },
+  {
+   "title": "Nachführen: eine Raste pro Sekunde",
+   "note": "Mit zugeklappten Armen beginnen.\nRad von oben gesehen im Uhrzeigersinn drehen, 1 Umdrehung pro Minute, nach Uhr oder Metronom.\nNach 60 Minuten ist Schluss: zurückdrehen und neu beginnen.",
+   "show": [
+    "wheel"
+   ]
+  }
+ ],
+ "flexible": [
+  "block",
+  "wheel"
+ ]
+}

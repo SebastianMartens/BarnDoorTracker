@@ -1,0 +1,49 @@
+{
+ "title": "Stativschraube fest",
+ "format": "5.160",
+ "target": 1.5,
+ "body": "low",
+ "inputs": [
+  "low.nut_floor",
+  "tripod_nut.flange_d",
+  "1600 N"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d8e4bwd2166136261;axis=z;parts=008xy,1,0 067zc,4,4 155qd,1,1 2hyzw,2,0 2oa9s,1,0 34kmh,1,1 3bmeo,1,0 4iv5w,2,2 56wxz,1,1 7w25x,1,0 d1zm9,4,0 e4c2i,1,0 gjc97,4,2 gzcab,6,2 jh17o,1,0 mqyj3,1,1 nl2eo,1,1 pl2ht,1,1 skaq5,3,1;067zc:contact=-35.5,205.2,-12.2,-12.2,175.8,176.1,12.3,12.3,192.1,192.4 -55,55,-31,-8,-8,24,-24,8,8,31 -19,14,-16.5,-12.3,-12.3,-11.5,-10.5,-5.5,12.3,12.3;155qd:contact=-35.5,205.2,176.2,188.2 -55,55,-2.5,2.5 -19,14,-19,14;34kmh:contact=-35.5,205.2,-7.5,7.5 -55,55,43.6,51.6 -19,14,-6.5,6.5;4iv5w:contact=-35.5,205.2,-8,-8,8,8 -55,55,-43.6,42,-42,43.6 -19,14,-8,-8,8,8;56wxz:contact=-35.5,205.2,152.9,205.2 -55,55,-32,32 -19,14,-19,-4.1;gjc97:contact=-35.5,205.2,180.7,180.7,187.7,187.7 -55,55,-27,11,-11,27 -19,14,-15.5,-15.5,-8.5,-8.5;gzcab:contact=-35.5,205.2,178.9,179.8,188.4,189.3 -55,55,-4,-4,4,4 -19,14,-19,-6.3,-15.7,-1;mqyj3:contact=-35.5,205.2,135.8,205.2 -55,55,-49,49 -19,14,-19,-17.7;nl2eo:contact=-35.5,205.2,83.5,102.5 -55,55,-9.5,9.5 -19,14,-18.5,-9;pl2ht:contact=-35.5,205.2,-17.1,205.2 -55,55,-39.7,39.7 -19,14,-16.7,14;skaq5:contact=-35.5,205.2,-7.5,7.5 -55,55,-48.9,55 -19,14,-6.5,6.5;nl2eo:material=1018 steel;low.nut_floor @ low.nut_floor:mm1:8.5 @ low.nut_floor=8.5;tripod_nut.flange_d @ tripod_nut.flange_d:mm1:19 @ tripod_nut.flange_d=19;1600 N @  @ 1600=1600;nl2eo:layout=361,0,93,0,-13.8,240.7,110,33;#=ss93ak",
+  "touches": "0=0.27;0:nl2eo=0.27;1=1;1:nl2eo=1",
+  "strength": "formed=",
+  "answer": "source=d8e4bwd2166136261;axis=z;solid=2051979777;strength=912905223;up=[0,0,1];asked=936350224;seconds=45",
+  "edges": "bpnic6=x 73~113 -35.5~205.16 middle min0:88.85 max0:97.15,y -20~20 -55~55 middle min0:-4.15 max0:4.15|tripod_hole hole [0,0,1] from [88.85,-4.15,-19] to [97.15,4.15,-10.5] 0t7z-lpm3-314-@2lvc"
+ },
+ "partBox": [
+  [-35.5,-55,-19],
+  [205.16,55,14]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "360000 s",
+ "temperature": "20 °C",
+ "clamps": [
+  {
+   "name": "Stativplatte",
+   "faces": [
+    "web flat [0,0,-1] from [-35.5,-55,-19] to [205.16,55,-19] 0t7z-lpm3-44-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["73 mm","113 mm"],
+    "y": ["-20 mm","20 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Einschlagmutter",
+   "faces": [
+    "nut_pocket flat [0,0,1] from [83,-9.99,-10.5] to [102.99,10,-10.5] 0t7z-lpm3-57-@is1z"
+   ],
+   "force": [0,0,"-1600 N"]
+  }
+ ]
+}

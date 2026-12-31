@@ -1,0 +1,16 @@
+partdown 3
+part "Kameraplatte mit Prismenschiene" {
+  material "PETG"
+  mass 22 g
+  color "#2f3338"
+  bought
+  designation "Kameraplatte mit Prismenschiene 31 x 10 x 40 mm, 60 Grad (vorhanden)"
+  // Masse aus den beiden STL-Dateien, Schrauben und Senkungen weggelassen
+  sketch plate_plan on xy(-19.5 mm) { plate = rect(33 mm, 40 mm, center: [0, 13 mm], corner: 1.5 mm) }
+  plate = extrude(plate_plan, 5 mm)
+  let top = 15.5 mm - 10 mm * tan(30 deg)
+  sketch rail_view on xz(7 mm) { rail = polygon([[-14.9 mm, -29.5 mm], [14.9 mm, -29.5 mm], [15.2 mm, -28.9 mm], [top, -19.5 mm], [-top, -19.5 mm], [-15.2 mm, -28.9 mm]]) }
+  rail = extrude(rail_view, 40 mm, down: true)
+  frame shoe = place(origin: [0, 13 mm, -29.5 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame camera = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

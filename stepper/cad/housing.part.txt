@@ -1,0 +1,150 @@
+partdown 3
+part "Gehaeuse fuer Motor und Elektronik" {
+  use low = part("lower_arm.part")
+  material "PETG"
+  color "#3d6280"
+  made by print(walls: 3, infill: 15, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: 49 mm, damit die Stromstecker der Treiberplatine ueber die Stiftspitzen des ESP32 passen
+  param depth = 49 mm in 46..50 mm "Hoehe unter dem Arm"
+  param esp_l = 55.1 mm in 51..56 mm "Fachlaenge ESP32"
+  param esp_w = 28.8 mm in 25.4..29.5 mm "Fachbreite ESP32"
+  param uln_l = 35.6 mm in 34..36.5 mm "Fachlaenge Treiberplatine"
+  param uln_w = 32 mm in 30..34 mm "Breite Treiberplatine"
+  // Reihe mit 5V liegt hinten zum Stativ. 20.5 = BOOT auf der anderen Seite, 5.5 = BOOT neben der 5V-Reihe
+  param boot_x = 21.8 mm in 4..22 mm "BOOT-Taster: Abstand von der Laengskante mit 5V"
+  param boot_y = 3.5 mm in 3..9 mm "BOOT-Taster: Abstand von der USB-Kante"
+  param boot_h = 2 mm in 1.2..3.5 mm "BOOT-Taster: Hoehe ueber der Platine"
+
+  // Ursprung wie beim Arm: Scharnierachse. Oben offen, die Platte unter dem Arm ist der Deckel
+  let top = low.base
+  let floor_z = top - depth
+  let inside = floor_z + 2.4 mm
+  let half = low.house_w / 2
+  let esp_x = 130.4 mm
+  let esp_y = 28.4 mm
+  let esp_z = inside + 6 mm
+  let pcb = esp_z + 1.6 mm
+  let uln_x = 169.6 mm
+  let key_x = esp_x + boot_x
+  let key_y = esp_y - boot_y
+  // why: die Zunge endet vor den Auflagen an der Wand, damit sie die Platine nicht anhebt
+  let key_mid = esp_y - 7.5 mm
+  let key_len = 20 mm
+  // why: die Treiberplatine reicht bis 0,7 mm unter die Deckplatte, die haelt sie ohne Schrauben fest
+  let edge = top - 0.7 mm
+
+  sketch outer_plan on xy(floor_z) { shell = rect(low.house_l, low.house_w, center: [low.house_x, 0], corner: 4 mm) }
+  shell = extrude(outer_plan, depth)
+  sketch inner_plan on xy(top) { room = rect(low.house_l - 4.8 mm, low.house_w - 4.8 mm, center: [low.house_x, 0], corner: 1.6 mm) }
+  room = cut(inner_plan, depth: depth - 2.4 mm)
+
+  // Zungen greifen durch die Deckplatte und rasten darueber ein
+  sketch tongue_view on xz(half) { tongues = repeat(rect(16 mm, 14 mm), at: [[150 mm, top - 1 mm], [206 mm, top - 1 mm]]) }
+  tongue = extrude(tongue_view, 2.4 mm, down: true)
+  sketch hook_view on yz(142 mm) { hook = polygon([[2.3 mm - half, top + 3.2 mm], [3.7 mm - half, top + 3.6 mm], [2.3 mm - half, top + 6 mm]]) }
+  hook = extrude(hook_view, 16 mm)
+  sketch hook_view_b on yz(198 mm) { hook = polygon([[2.3 mm - half, top + 3.2 mm], [3.7 mm - half, top + 3.6 mm], [2.3 mm - half, top + 6 mm]]) }
+  hook_b = extrude(hook_view_b, 16 mm)
+  other_side = mirror(tongue + hook + hook_b, across: xz)
+  // Schlitze machen die Zungen weich
+  sketch slit_view on xz(40 mm) { slits = repeat(rect(1 mm, 24 mm), at: [[141.5 mm, top - 11 mm], [158.5 mm, top - 11 mm], [197.5 mm, top - 11 mm], [214.5 mm, top - 11 mm]]) }
+  slits = cut(slit_view, depth: 80 mm)
+
+  // ESP32 liegt flach, Stifte nach oben: Auflagen und seitliche Fuehrung
+  sketch rail_plan on xy(floor_z) {
+    rear = rect(5 mm, 34 mm, center: [esp_x, -3 mm])
+    front = rect(4.4 mm, 34 mm, center: [esp_x + esp_w - 0.2 mm, -3 mm])
+    outline = rear + front
+  }
+  // why: 2 mm tiefer als die Platine, damit die Loetstellen der Stiftreihen frei bleiben
+  rails = extrude(rail_plan, depth - (top - esp_z) - 2 mm)
+  // Die Platine liegt nur an den vier Ecken auf
+  sketch corner_plan on xy(floor_z) {
+    pad = repeat(rect(3 mm, 2.5 mm), at: [[esp_x + 1.2 mm, 28.55 mm], [esp_x + esp_w - 1.2 mm, 28.55 mm]])
+    far = repeat(rect(4.4 mm, 4 mm), at: [[esp_x + esp_w / 2 - 11.7 mm, esp_y - 53.4 mm], [esp_x + esp_w / 2 + 11.7 mm, esp_y - 53.4 mm]])
+    outline = pad + far
+  }
+  corners = extrude(corner_plan, depth - (top - esp_z))
+  // Zapfen in den Schraubloechern: die Platine verrutscht nicht beim Einstecken und Druecken
+  sketch peg_plan on xy(esp_z - 0.5 mm) { pegs = repeat(circle(d: 2.5 mm), at: [[esp_x + esp_w / 2 - 11.5 mm, esp_y - 52.85 mm], [esp_x + esp_w / 2 + 11.5 mm, esp_y - 52.85 mm]]) }
+  pegs = extrude(peg_plan, 1.9 mm)
+  sketch guide_plan on xy(floor_z) {
+    outline = rect(2.4 mm, 34 mm, center: [esp_x - 1.3 mm, -3 mm]) + rect(1.8 mm, 34 mm, center: [esp_x + esp_w + 1 mm, -3 mm])
+  }
+  guides = extrude(guide_plan, depth - (top - pcb))
+  // why: schraege Nasen an der Wand halten die USB-Kante nieder, wenn die Taste von unten drueckt
+  sketch nose_view on yz(esp_x) { nose = polygon([[29.8 mm, pcb - 1.2 mm], [27.4 mm, pcb + 1.2 mm], [27.4 mm, pcb + 2.2 mm], [29.8 mm, pcb + 2.2 mm]]) }
+  nose = extrude(nose_view, 5 mm)
+  sketch nose_view_b on yz(esp_x + esp_w - 5 mm) { nose = polygon([[29.8 mm, pcb - 1.2 mm], [27.4 mm, pcb + 1.2 mm], [27.4 mm, pcb + 2.2 mm], [29.8 mm, pcb + 2.2 mm]]) }
+  nose_b = extrude(nose_view_b, 5 mm)
+  // Federhaken am anderen Ende
+  sketch catch_view on yz(esp_x + esp_w / 2 - 6 mm) {
+    catch = polygon([[esp_y - esp_l - 0.2 mm, floor_z + 1 mm], [esp_y - esp_l - 0.2 mm, pcb + 0.2 mm], [esp_y - esp_l + 0.7 mm, pcb + 0.6 mm], [esp_y - esp_l - 0.6 mm, pcb + 2.8 mm], [esp_y - esp_l - 1.6 mm, pcb + 2.8 mm], [esp_y - esp_l - 1.6 mm, floor_z + 1 mm]])
+  }
+  catch = extrude(catch_view, 12 mm)
+  // USB-C-Stecker seitlich, weg vom Stativ
+  sketch usb_view on xz(-28 mm) { port = rect(13 mm, 7.6 mm, center: [esp_x + esp_w / 2, esp_z - 1.6 mm], corner: 1 mm) }
+  usb_port = cut(usb_view, depth: 10.4 mm)
+
+  // Taste: Federzunge im Boden, ihr Stift drueckt BOOT
+  sketch thin_plan on xy(inside) { thin = rect(key_len, 11 mm, center: [key_x - 6 mm + key_len / 2, key_mid]) }
+  thin = cut(thin_plan, depth: 1 mm)
+  sketch key_slit_plan on xy(inside + 1 mm) {
+    outside = rect(key_len + 0.8 mm, 12.6 mm, center: [key_x - 6.8 mm + (key_len + 0.8 mm) / 2, key_mid])
+    tongue_shape = rect(key_len, 11 mm, center: [key_x - 6 mm + key_len / 2, key_mid])
+    outline = outside - tongue_shape
+  }
+  key_slit = cut(key_slit_plan, depth: 6 mm)
+  sketch nub_plan on xy(floor_z + 0.4 mm) { nub = circle(d: 3 mm, center: [key_x, key_y]) }
+  nub = extrude(nub_plan, esp_z - boot_h - 0.5 mm - floor_z - 0.4 mm)
+  // Fuehlbar und lesbar von unten
+  sketch label_plan on shell.bottom {
+    ring = circle(d: 5.6 mm, center: [key_x, -key_y]) - circle(d: 3.4 mm, center: [key_x, -key_y])
+    word = text("START/STOP", height: 5 mm, font: bold, at: [150 mm, -9 mm], align: center)
+    word_b = text("2 s: ZURÜCK", height: 5 mm, font: bold, at: [150 mm, 0], align: center)
+  }
+  label = cut(label_plan, depth: 0.4 mm)
+
+  // Treiberplatine hochkant vor einer Wand, die auch die Motorwaerme abhaelt
+  sketch uln_wall_plan on xy(floor_z) {
+    wall = rect(1.4 mm, uln_l + 5 mm, center: [uln_x + 2.4 mm, 0])
+    posts = repeat(rect(6.6 mm, 4.4 mm), at: [[uln_x - 0.2 mm, uln_l / 2 + 0.3 mm], [uln_x - 0.2 mm, -uln_l / 2 - 0.3 mm]])
+    outline = wall + posts
+  }
+  uln_wall = extrude(uln_wall_plan, depth - 1 mm)
+  sketch uln_slot_plan on xy(top) { slot = rect(2.1 mm, uln_l, center: [uln_x - 0.8 mm, 0]) }
+  uln_slot = cut(uln_slot_plan, depth: 0.7 mm + uln_w)
+
+  // Spalte neben den Zungen von innen abdecken: am festen Wandstueck angewachsen, vor der Zunge 0,4 mm Luft
+  let wall_y = half - 2.4 mm
+  sketch back_view on yz(138.5 mm) { back = polygon([[wall_y + 0.4 mm, top - 27 mm], [wall_y, top - 26.6 mm], [wall_y - 1.6 mm, top - 25 mm], [wall_y - 1.6 mm, top - 0.4 mm], [wall_y + 0.4 mm, top - 0.4 mm]]) }
+  back_a = extrude(back_view, 2.5 mm)
+  sketch flap_view on yz(141 mm) { flap = polygon([[wall_y, top - 26.6 mm], [wall_y - 1.6 mm, top - 25 mm], [wall_y - 1.6 mm, top - 0.4 mm], [wall_y - 0.4 mm, top - 0.4 mm], [wall_y - 0.4 mm, top - 23 mm], [wall_y, top - 23 mm]]) }
+  flap_a = extrude(flap_view, 2.5 mm)
+  back_b = mirror(back_a + flap_a, across: yz(150 mm))
+  // gespiegelt wird Zunge 1 auf Zunge 2, so bleibt immer die Wand der feste Teil
+  back_c = mirror(back_a + flap_a + back_b, across: yz(178 mm))
+  back_d = mirror(back_a + flap_a + back_b + back_c, across: xz)
+
+  // Klares Fenster: die Scheibe steckt von oben in einer Fuehrung, die Deckplatte haelt sie. Zeigt zur Seite, weg von der Kamera
+  let pane_x = 167.5 mm
+  let led_z = 13 mm
+  sketch pane_block_plan on xy(floor_z) { block = rect(16.3 mm, 3.5 mm, center: [pane_x, 3.75 mm - half]) }
+  pane_block = extrude(pane_block_plan, depth - 0.4 mm)
+  sketch pane_slot_plan on xy(top) { slot = rect(13.5 mm, 1.9 mm, center: [pane_x, 3.35 mm - half]) }
+  pane_slot = cut(pane_slot_plan, depth: 25.5 mm)
+  // why: xz(+) liegt bei negativem y, dort sind die LEDs; die USB-Buchse ist gegenueber
+  sketch window_view on xz(half + 1 mm) { window = rect(9.6 mm, 21 mm, center: [pane_x, top - led_z]) }
+  window = cut(window_view, depth: 8 mm)
+  // why: die vordere Lippe der Treibernut endet unter den LEDs, sonst verdeckt sie die Sicht
+  sketch view_plan on xy(top) { clear = rect(1.8 mm, 5 mm, center: [uln_x - 2.75 mm, -uln_l / 2 - 0.2 mm]) }
+  clear_view = cut(view_plan, depth: 23 mm)
+
+  frame pane = place(origin: [pane_x, 2.5 mm - half, top - 25.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame esp = place(origin: [esp_x + esp_w / 2, esp_y, esp_z], z: [0, 0, 1], x: [0, -1, 0])
+  frame uln = place(origin: [uln_x, 17.5 mm, edge - uln_w / 2], z: [-1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(shell.bottom, at: [0, 0])
+}

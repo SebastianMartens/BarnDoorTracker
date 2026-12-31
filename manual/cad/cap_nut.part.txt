@@ -1,0 +1,13 @@
+partdown 3
+part "Hutmutter M5" {
+  material "304 stainless"
+  color "#c9cdd1"
+  bought
+  designation "Hutmutter DIN 1587 M5"
+  sketch plan on xy { outline = ngon(6, across: 8 mm) }
+  base = extrude(plan, 4 mm)
+  sketch dome_half on xz { half = path([0, 3 mm], line([3.75 mm, 3 mm]), line([3.75 mm, 6.25 mm]), arc([0, 10 mm], center: [0, 6.25 mm], way: ccw)) }
+  dome = revolve(dome_half, axis: y)
+  bore = hole(base.bottom, at: [0, 0], d: 5 mm, depth: 7.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Schrittmotor 28BYJ-48" {
+  material "304 stainless"
+  color "#b9bec4"
+  mass 37 g
+  bought
+  designation "28BYJ-48, 5 V, mit ULN2003-Treiberplatine"
+  // Welle, Gehaeuse, Laschen und Kabelkasten nachgemessen, Kabel weggelassen
+  // Ursprung: Wellenachse auf der Flanschflaeche, Gehaeuse nach unten
+  sketch can_plan on xy { can = circle(d: 28 mm, center: [8 mm, 0]) }
+  can = extrude(can_plan, 19 mm, down: true)
+  rim = fillet(edges(can.end, can.sides), 1 mm)
+  sketch ear_plan on xy {
+    ears = slot(from: [8 mm, -17.5 mm], to: [8 mm, 17.5 mm], width: 7 mm)
+    holes = repeat(circle(d: 4.2 mm), at: [[8 mm, -17.5 mm], [8 mm, 17.5 mm]])
+    outline = ears - holes
+  }
+  ears = extrude(ear_plan, 0.8 mm, down: true)
+  sketch boss_plan on xy { boss = circle(d: 9 mm) - circle(d: 5.2 mm) }
+  boss = extrude(boss_plan, 1.5 mm)
+  // Kabelkasten
+  sketch box_plan on xy(-1.5 mm) { box = rect(9 mm, 14.6 mm, center: [20.5 mm, 0]) }
+  cable_box = extrude(box_plan, 16.5 mm, down: true)
+  color cable_box "#3f7fc4"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_screws = place(origin: [8 mm, -17.5 mm, -0.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_screws_back = place(origin: [8 mm, 17.5 mm, -0.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

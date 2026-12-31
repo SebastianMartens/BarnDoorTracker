@@ -1,0 +1,26 @@
+partdown 3
+part "Sterngriff M5" {
+  material "PETG"
+  color "#d9652b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param size = 34 mm in 28..36 mm "Durchmesser"
+
+  // why: der schmale Bund reibt wenig, so wird mehr Handkraft zu Klemmkraft
+  sketch collar_plan on xy { collar = circle(d: 14 mm) }
+  collar = extrude(collar_plan, 1 mm)
+  sketch plan on xy(1 mm) {
+    disc = circle(d: size)
+    grip = spin(circle(d: 10 mm, center: [size / 2 + 2.5 mm, 0]), count: 6)
+    outline = round(disc - grip, 1.5 mm)
+  }
+  body = extrude(plan, 11 mm)
+  bevel = chamfer(edges(body.top, body.sides), 1 mm)
+  bolt_hole = hole(collar.bottom, at: [0, 0], d: 5.4 mm)
+  // Mutter von oben eingedrueckt, zieht gegen den Grund
+  sketch nut_plan on body.top { nut = ngon(6, across: 8.1 mm) }
+  nut_pocket = cut(nut_plan, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut = place(origin: [0, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

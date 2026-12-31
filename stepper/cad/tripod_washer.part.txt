@@ -1,0 +1,10 @@
+partdown 3
+part "Große Scheibe M8" {
+  material "1018 steel"
+  color "#c3c8cd"
+  bought
+  designation "Große Unterlegscheibe M8, 8,4 x 24 x 2 mm, DIN 9021 / ISO 7093, verzinkt"
+  sketch ring_plan on xy { ring = circle(d: 24 mm) - circle(d: 8.4 mm) }
+  body = extrude(ring_plan, 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

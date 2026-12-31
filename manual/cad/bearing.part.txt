@@ -1,0 +1,20 @@
+partdown 3
+part "Kugellager" {
+  material "1018 steel"
+  color "#9aa3ab"
+  bought
+  designation "Rillenkugellager {bore:mm} x {outer:mm} x {width:mm} mm, ZZ (8er: 608, 5er: 625)"
+  param bore = 8 mm in 5..8 mm "Bohrung"
+  param outer = 22 mm in 16..22 mm "Aussendurchmesser"
+  param width = 7 mm in 5..7 mm "Breite"
+  sketch plan on xy { outline = circle(d: outer) - circle(d: bore) }
+  ring = extrude(plan, width)
+  // Deckscheibe leicht zurueckgesetzt
+  let mid = (bore + outer) / 2
+  let band = (outer - bore) * 0.28
+  sketch shield_top on ring.top { outline = circle(d: mid + band) - circle(d: mid - band) }
+  shield = cut(shield_top, depth: 0.4 mm)
+  sketch shield_low on ring.bottom { outline = circle(d: mid + band) - circle(d: mid - band) }
+  shield_back = cut(shield_low, depth: 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

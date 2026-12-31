@@ -1,0 +1,54 @@
+partdown 3
+part "Schienenaufnahme" {
+  material "PETG"
+  color "#3d6280"
+  made by print(walls: 6, infill: 100, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param rail_w = 31 mm in 30..33 mm "Breite der Schiene (breite Seite)"
+  param play = 0.1 mm in 0..0.4 mm "Luft je Flanke"
+  param back = 16 mm in 16..18 mm "Dicke der Rueckwand"
+  let low = rail_w / 2 + play
+  let slope = tan(30 deg)
+  let roof = rail_w / 2 + 6.1 mm
+
+  // why: die schmale Auflage an der offenen Seite haelt die Klemmleiste, sonst kippt sie aus der Nut
+  // Querschnitt: unten feste Flanke, oben Dach mit Haken und Nut fuer die Klemmleiste
+  sketch profile on xz(28 mm) {
+    outline = polygon([[0, -low - 16.4 mm], [0, roof + 18.9 mm], [-back - 15 mm, roof + 18.9 mm], [-back - 15 mm, roof - 3.3 mm], [-back - 9.5 mm, roof - 3.3 mm], [-back - 9.5 mm, rail_w / 2 - 2.5 mm], [-back - 6.9 mm, rail_w / 2 - 2.5 mm], [-back - 6.9 mm, rail_w / 2 - 1 mm], [-back - 8.3 mm, rail_w / 2 - 1 mm], [-back - 8.3 mm, roof - 3.3 mm], [-back - 5 mm, roof], [3 mm - back, roof], [3 mm - back, roof - 3.1 mm], [-back, roof - 3.1 mm], [-back, -low], [-back - 8.5 mm, -low + 8.5 mm * slope], [-back - 8.5 mm, -low - 16.4 mm]], corner: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 mm, 3 mm, 0, 0 mm, 0.4 mm, 0, 0])
+  }
+  body = extrude(profile, 53 mm, down: true)
+  // why: Anschlag hinten, dorthin rutscht die Kamera, wenn das Objektiv nach oben zeigt. Luft zu Lippe und Dach, sonst reisst dort die Schicht
+  sketch stop_view on xz(-20.2 mm) { stop = polygon([[-back - 9 mm, -8.5 mm], [-3 mm, -8.5 mm], [-3 mm, 8.5 mm], [-back - 9 mm, 8.5 mm]]) }
+  stop = extrude(stop_view, 4.8 mm, down: true)
+  // Freigang zum Schwenkgriff beim Neigen
+  sketch heel_view on yz(5 mm) { heel = polygon([[14.5 mm, -low - 16.9 mm], [26 mm, -low - 16.9 mm], [26 mm, -low - 5.4 mm]]) }
+  heel = cut(heel_view)
+
+  // Schraube der Neigeachse, Kopf versenkt unter der Schiene
+  frame tilt = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  tilt_hole = hole(tilt, at: [0, 0], d: 8.4 mm, depth: back + 1 mm)
+  sketch head_view on yz(6.5 mm - back) { head = ngon(6, across: 13.4 mm) }
+  head_pocket = cut(head_view, depth: 7.5 mm)
+
+  // Klemmschraube aus Metall laeuft in einer normalen M8-Mutter, die von innen in einer Sechskant-Tasche sitzt
+  // why: die Mutter drueckt die Schichten zusammen, Gewinde oder Huelse wuerden sie hier auseinanderziehen
+  let nut_z = roof + 0.1 mm
+  let axis_x = -back - 4.3 mm
+  frame clamp_axis = place(origin: [axis_x, 0, roof + 18.9 mm], z: [0, 0, 1], x: [0, 1, 0])
+  clamp_hole = hole(clamp_axis, at: [0, 0], d: 8.4 mm, depth: 20.0 mm)
+  // why: die Tasche laeuft in der Rueckwand nach unten weiter, dort setzt man die Mutter seitlich an und schiebt sie hoch
+  sketch nut_plan on xy(nut_z + 6.7 mm) { pocket = polygon([[axis_x, 7.7 mm], [axis_x + 6.65 mm, 3.85 mm], [axis_x + 6.65 mm, -3.85 mm], [axis_x, -7.7 mm], [axis_x - 6.65 mm, -3.85 mm], [axis_x - 6.65 mm, 3.85 mm]]) }
+  nut_pocket = cut(nut_plan, depth: 19.5 mm)
+  frame nut = place(origin: [axis_x, 0, nut_z + 0.1 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // why: Oese fuer eine Fangschnur, falls sich eine Schraube loest oder ein Druckteil bricht
+  tether = cut(along: [[5 mm, 17 mm, roof + 8.6 mm], [-40 mm, 17 mm, roof + 8.6 mm]], d: 5 mm)
+
+  frame tilt_knob = place(origin: [10 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame tilt_bolt = place(origin: [6.5 mm - back, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail = place(origin: [-back, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame jaw = place(origin: [8 mm - back, 0, rail_w / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_screw = place(origin: [-back - 4.3 mm, 0, rail_w / 2 + 28 mm], z: [0, 0, -1], x: [0, 1, 0])
+  // why: stehend gedruckt laufen die Schichten quer durch Dach und Lippe, die Klemmkraft zieht sie nicht auseinander
+  frame print_bed = place(origin: [0, 25 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

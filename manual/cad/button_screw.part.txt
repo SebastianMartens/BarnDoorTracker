@@ -1,0 +1,12 @@
+partdown 3
+part "Linsenkopfschraube M3" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Linsenkopfschraube ISO 7380 M3 x 6"
+  sketch head_plan on xy { head = circle(d: 5.7 mm) }
+  head = extrude(head_plan, 1.6 mm)
+  sketch shank_plan on xy { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 6 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

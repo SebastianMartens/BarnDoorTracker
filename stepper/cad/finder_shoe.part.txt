@@ -1,0 +1,51 @@
+partdown 3
+part "Sucherhalter" {
+  use low = part("lower_arm.part")
+  material "PETG"
+  color "#3d6280"
+  made by print(walls: 4, infill: 40, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param foot_w = 32.5 mm in 24..36 mm "Sucherfuss: Breite an der breitesten Stelle"
+  param foot_h = 7 mm in 4..10 mm "Sucherfuss: Hoehe der Schwalbe"
+  param foot_angle = 20 deg in 0..45 deg "Sucherfuss: Schraege der Flanken gegen die Senkrechte"
+  param play = 0.25 mm in 0.1..0.6 mm "Luft je Seite"
+  // Ursprung: Oberseite des Sockels am Arm, Mitte der Schiene, y laeuft mit der Scharnierachse
+  let floor_z = 11.5 mm
+  let half = foot_w / 2 + play
+  let top_z = floor_z + foot_h + 0.6 mm
+  // Die Seite mit der Klemmschraube bleibt hoch genug fuer ihr Gewinde
+  let tower_z = floor_z + max(foot_h + 0.6 mm, 10.5 mm)
+  let mouth = half - (foot_h + 0.6 mm) * tan(foot_angle)
+
+  // Querschnitt: unten Nut fuer die Schiene des Arms, oben Nut fuer den Sucherfuss
+  sketch profile on xz(-20 mm) {
+    all = polygon([[-26 mm, -10 mm], [-12.4 mm, -10 mm], [-12.4 mm, 0.3 mm], [9 mm, 0.3 mm], [10.2 mm, 1.5 mm], [23 mm, 1.5 mm], [23 mm, top_z], [0, top_z], [0, tower_z], [-26 mm, tower_z]], corner: [1.5 mm, 0, 0, 0, 0, 1.5 mm, 1.5 mm, 0, 0, 1.5 mm])
+    rail_slot = polygon([[-7.5 mm, 0], [7.5 mm, 0], [7.5 mm, 0.3 mm], [10.9 mm, 6.3 mm], [-10.9 mm, 6.3 mm], [-7.5 mm, 0.3 mm]])
+    foot_slot = polygon([[-half, floor_z], [half, floor_z], [mouth, top_z], [mouth, tower_z + 9 mm], [-mouth, tower_z + 9 mm], [-mouth, top_z]])
+    outline = all - rail_slot - foot_slot
+  }
+  body = extrude(profile, 40 mm)
+  // Anschlag: beim Neigen rutscht der Sucher zu dir hin, hier haelt ihn die Wand
+  sketch stop_view on xz(20 mm) { stop = polygon([[-20 mm, floor_z - 1 mm], [20 mm, floor_z - 1 mm], [20 mm, top_z - 1.5 mm], [-20 mm, top_z - 1.5 mm]]) }
+  stop = extrude(stop_view, 3 mm, down: true)
+
+  // Klemmt den Sucherfuss
+  frame lock_axis = place(origin: [-26 mm, 3 mm, floor_z + 4 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  lock_hole = hole(lock_axis, at: [0, 0], d: 7 mm, depth: 28 mm - mouth)
+  lock_turns = thread(lock_hole.wall, pitch: 1.25 mm)
+  // Nimmt dem Halter das Spiel auf der Schiene
+  frame grub_axis = place(origin: [-26 mm, 0, -4.8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  grub_hole = hole(grub_axis, at: [0, 0], d: 7 mm, depth: 14 mm)
+  grub_turns = thread(grub_hole.wall, pitch: 1.25 mm)
+  // why: Kanal fuer eine Fangschnur, falls ein Druckteil bricht
+  tether = cut(along: [[-21.5 mm, -25 mm, 5.2 mm], [-21.5 mm, 25 mm, 5.2 mm]], d: 3.6 mm)
+
+  // Schraube dreht sich passend zur Eindrehtiefe, damit die Gewindegaenge ineinandergreifen
+  let lock_turn = 300 deg - (foot_w / 2 - 16.25 mm) / 1.25 mm * 360 deg
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, floor_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock = place(origin: [-foot_w / 2 - 20 mm, 3 mm, floor_z + 4 mm], z: [1, 0, 0], x: [0, cos(lock_turn), sin(lock_turn)])
+  frame grub = place(origin: [-31.2 mm, 0, -4.8 mm], z: [1, 0, 0], x: [0, cos(300 deg), sin(300 deg)])
+  frame print_bed = place(origin: [0, -20 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

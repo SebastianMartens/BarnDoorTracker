@@ -1,0 +1,13 @@
+partdown 3
+part "Mutter M8 gedruckt" {
+  material "PETG"
+  color "#c98a2b"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { outline = ngon(6, across: 16 mm) }
+  nut = extrude(plan, 7.5 mm)
+  bore = hole(nut.top, at: [0, 0], d: 7 mm)
+  turns = thread(bore.wall, pitch: 1.25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(nut.bottom, at: [0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Kugelkopf-Einsatz" {
+  material "PETG"
+  color "#d9652b"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  // Fuer spaeter: verengt die Schwenkbohrung M8 auf eine 1/4-Zoll-Schraube und haelt deren Kopf (11,1 mm) fest
+  sketch hex_plan on xy { hex = ngon(6, across: 13.1 mm) }
+  flange = extrude(hex_plan, 5.4 mm, down: true)
+  sketch sleeve_plan on xy { sleeve_ring = circle(d: 8.1 mm) }
+  sleeve = extrude(sleeve_plan, 7.5 mm)
+  bore = hole(sleeve.top, at: [0, 0], d: 6.6 mm)
+  sketch head_plan on flange.end { head = ngon(6, across: 11.4 mm) }
+  head_pocket = cut(head_plan, depth: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.end, at: [0, 0])
+}

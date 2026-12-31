@@ -1,0 +1,12 @@
+partdown 3
+part "Objektiv Basler C125 25 mm" {
+  material "6061-T6"
+  mass 70 g
+  color "#454b52"
+  bought
+  designation "Basler C125-2522-5M (vorhanden)"
+  // rough: Aussenmasse geschaetzt, nur fuer Freigang und Schwerpunkt
+  sketch half on xz { shape = polygon([[0, 0], [13 mm, 0], [13 mm, 4 mm], [14.5 mm, 5 mm], [14.5 mm, 13 mm], [13.5 mm, 14 mm], [13.5 mm, 20 mm], [14.5 mm, 21 mm], [14.5 mm, 35 mm], [13 mm, 36 mm], [11.5 mm, 36 mm], [9 mm, 30 mm], [0, 31.5 mm]]) }
+  barrel = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Sterngriff M8" {
+  material "PETG"
+  color "#d9652b"
+  made by print(walls: 4, infill: 40, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param size = 34 mm in 32..36 mm "Durchmesser"
+
+  // why: der schmale Bund reibt wenig, so wird mehr Handkraft zu Klemmkraft
+  sketch collar_plan on xy { collar = circle(d: 16 mm) }
+  collar = extrude(collar_plan, 1 mm)
+  sketch plan on xy(1 mm) {
+    disc = circle(d: size)
+    grip = spin(circle(d: 10 mm, center: [size / 2 + 2.5 mm, 0]), count: 6)
+    outline = round(disc - grip, 1.5 mm)
+  }
+  body = extrude(plan, 13 mm)
+  bevel = chamfer(edges(body.top, body.sides), 1 mm)
+  // Einschmelzhuelse M8, 12,7 mm lang, von oben. Der Rand unten haelt sie, wenn die Schraube zieht
+  insert_hole = hole(body.top, at: [0, 0], d: 9.6 mm, depth: 13 mm)
+  bore = hole(body.top, at: [0, 0], d: 8.4 mm)
+  frame insert = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

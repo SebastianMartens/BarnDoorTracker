@@ -1,0 +1,20 @@
+partdown 3
+part "Leuchtpunktsucher" {
+  use shoe = part("finder_shoe.part")
+  material "ABS"
+  mass 80 g
+  color "#33373d"
+  bought
+  designation "Leuchtpunktsucher vom Orion XT10, wohl EZ Finder II (vorhanden)"
+  // rough: nur Laenge und Gewicht sind bekannt, alles andere geschaetzt. Fuss vor dem Drucken nachmessen
+  let lean = shoe.foot_h * tan(shoe.foot_angle)
+  sketch foot_view on xz(16 mm) { foot = polygon([[-shoe.foot_w / 2, 0], [shoe.foot_w / 2, 0], [shoe.foot_w / 2 - lean, shoe.foot_h], [lean - shoe.foot_w / 2, shoe.foot_h]]) }
+  foot = extrude(foot_view, 36 mm, down: true)
+  sketch riser_plan on xy(shoe.foot_h - 1 mm) { riser = rect(min(20 mm, shoe.foot_w - 2 * lean - 1 mm), 34 mm, center: [0, 2 mm], corner: 3 mm) }
+  riser = extrude(riser_plan, 17 mm)
+  sketch body_plan on xy(20 mm) { shell = rect(27 mm, 121 mm, center: [0, 0], corner: 8 mm) }
+  shell = extrude(body_plan, 15 mm)
+  sketch hoop_view on xz(-44 mm) { hoop = circle(d: 38 mm, center: [0, 50 mm]) - circle(d: 31 mm, center: [0, 50 mm]) }
+  hoop = extrude(hoop_view, 7 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
