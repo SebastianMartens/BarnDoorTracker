@@ -1,0 +1,40 @@
+{
+ "title": "Sterngriff fest angezogen",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "knob[0]",
+ "inputs": ["940 N"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=de3kla02166136261;axis=z;parts=008xy,1,0 067zc,4,0 155qd,1,0 2exv5,1,0 2hyzw,1,0 2kbo2,1,0 3437y,1,0 56wxz,1,0 6vkjy,1,0 8nl9b,1,0 8sq0z,2,0 97o2j,2,1 991gl,1,0 al1va,4,0 bzyrq,1,0 cu87w,1,0 d9lof,1,0 e4c2i,1,1 ejtc8,1,0 fwpxl,1,0 gzcab,2,0 j263i,3,0 jh17o,1,0 lxf9r,1,0 mo44u,1,0 pl2ht,1,0 pqfm7,1,0 qcrm8,1,0 qzcps,1,0 qzfe8,1,0 se4iv,1,0 v0mgf,1,0 wj0vm,3,1 y7hi0,1,0;97o2j:contact=-16.327,16.327,-4.8,4.8 -16.996,16.996,-4.794,4.794 0,14,1,13.7;e4c2i:contact=-16.327,16.327,-16.327,16.327 -16.996,16.996,-16.996,16.996 0,14,0,14;wj0vm:contact=-16.327,16.327,-9.382,9.382 -16.996,16.996,-9.75,9.75 0,14,0,13.5;e4c2i:material=PETG;wj0vm:material=1018 steel;940 N @  @ 940=940;e4c2i:layout=4060,0,3.4,-5.8,30,32.7,34,14;wj0vm:layout=1590,40,2.4,-4.2,-1.3,32.7,34,14;97o2j:layout=244,31,10.2,-17.7,30.7,32.7,34,14;#=rx0wfv",
+  "touches": "0=1;0:e4c2i=1;0:wj0vm=0.97;1=1;1:e4c2i=1;1:wj0vm=1;1:97o2j=1",
+  "strength": "formed=",
+  "answer": "source=de3kla02166136261;axis=z;solid=2337963287;strength=3484910726;up=[0.061,-0.106,0.993];asked=1415019048;seconds=17"
+ },
+ "partBox": [
+  [-16.33,-17,0],
+  [16.33,17,14]
+ ],
+ "partUp": [0.061,-0.106,0.993],
+ "down": [0,0,-1],
+ "loadDuration": "360000 s",
+ "temperature": "20 °C",
+ "clamps": [
+  {
+   "name": "Bund liegt auf",
+   "faces": [
+    "collar flat [0,0,-1] from [-8,-8,0] to [8,8,0] 0t7z-lpm3-57-@rk2a"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "M8-Schraube zieht die Hülse",
+   "faces": [
+    "insert_hole hole [0,0,-1] from [-4.8,-4.8,1] to [4.8,4.8,14] 0t7z-lpm3-314-@ri73"
+   ],
+   "force": [0,0,"-940 N"]
+  }
+ ]
+}

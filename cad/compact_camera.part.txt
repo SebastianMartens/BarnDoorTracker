@@ -1,0 +1,23 @@
+partdown 3
+part "Kompaktkamera (Beispiel)" {
+  material "ABS"
+  mass 240 g
+  color "#3a3f45"
+  bought
+  designation "Beliebige Kompaktkamera mit 1/4-Zoll-Stativgewinde, bis etwa 400 g (Platzhalter)"
+  // rough: neutraler Platzhalter, kein bestimmtes Modell. Nullpunkt: Stativgewinde
+  let mid = 12 mm
+  sketch front on xz(13 mm) { shell = rect(102 mm, 60 mm, center: [mid, 30 mm], corner: 9 mm) }
+  body = extrude(front, 28 mm, down: true)
+  soft = fillet(edges(body.top) + edges(body.bottom), 3 mm)
+  sketch grip_view on xz(10 mm) { grip = rect(12 mm, 44 mm, center: [mid - 41 mm, 28 mm], corner: 5 mm) }
+  grip = extrude(grip_view, 9 mm)
+  sketch button_plan on xy(58 mm) { button = circle(d: 11 mm, center: [mid - 36 mm, 0]) }
+  button = extrude(button_plan, 5 mm)
+  sketch dial_plan on xy(58 mm) { dial = circle(d: 17 mm, center: [mid - 16 mm, 2 mm]) }
+  dial = extrude(dial_plan, 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  socket = hole(base, at: [0, 0], d: 6.6 mm, depth: 5.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lens = place(origin: [mid + 8 mm, -13 mm, 30 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

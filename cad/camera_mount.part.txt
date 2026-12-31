@@ -1,0 +1,38 @@
+partdown 3
+part "Kameraplattform 1/4 Zoll" {
+  material "PETG"
+  color "#3d6280"
+  made by print(walls: 6, infill: 100, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param base = 28 mm in 27..34 mm "Hoehe der Kameraauflage ueber der Neigeachse"
+  param wide = 36 mm in 32..44 mm "Tiefe der Auflage"
+  // why: 10 mm Platte + 4,6 mm Griff, so ragt eine Schraube 1/4 Zoll x 3/4 Zoll 4,5 mm in die Kamera
+  let plate = 10 mm
+  let back = 16 mm
+
+  // Winkel: Wand an der Neigeachse, Auflage darueber. Die Kamera steht mittig ueber dem Tracker
+  sketch profile on xz(wide / 2) {
+    outline = polygon([[0, -14 mm], [0, base], [-64 mm, base], [-64 mm, base - plate], [-back, base - plate], [-back, -14 mm]], corner: [2 mm, 2 mm, 3 mm, 3 mm, 7 mm, 2 mm])
+  }
+  body = extrude(profile, wide, down: true)
+
+  // Schraube der Neigeachse, Kopf verdrehsicher in der Wand
+  frame tilt = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  tilt_hole = hole(tilt, at: [0, 0], d: 8.4 mm, depth: back + 1 mm)
+  sketch head_view on yz(-9.5 mm) { head = ngon(6, across: 13.4 mm) }
+  head_pocket = cut(head_view, depth: back)
+
+  // Langloch fuer die Kameraschraube, damit die Kamera seitlich passt
+  sketch slot_plan on xy(base) { slot = slot(from: [-48 mm, 0], to: [-38 mm, 0], width: 6.8 mm) }
+  camera_slot = cut(slot_plan, depth: plate + 1 mm)
+  // why: Oese fuer die Fangschnur am unbelasteten Ende
+  tether = cut(along: [[-57.5 mm, 0, base + 5 mm], [-57.5 mm, 0, base - plate - 5 mm]], d: 5 mm)
+
+  frame tilt_bolt = place(origin: [-9.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame tilt_knob = place(origin: [10 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame camera = place(origin: [-41 mm, 0, base], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera_knob = place(origin: [-41 mm, 0, base - plate], z: [0, 0, 1], x: [1, 0, 0])
+  // why: auf der Seite gedruckt laufen die Schichten durch die Ecke, sie reisst nicht auf
+  frame print_bed = place(origin: [0, wide / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

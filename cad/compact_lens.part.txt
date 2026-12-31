@@ -1,0 +1,11 @@
+partdown 3
+part "Objektiv der Kompaktkamera (Beispiel)" {
+  material "ABS"
+  mass 60 g
+  color "#8b9299"
+  bought
+  designation "Teil der Kompaktkamera (Platzhalter)"
+  sketch half on xz { shape = polygon([[0, 0], [25 mm, 0], [25 mm, 7 mm], [22 mm, 8 mm], [22 mm, 19 mm], [18.5 mm, 20 mm], [18.5 mm, 31 mm], [16 mm, 32 mm], [13 mm, 28 mm], [0, 30 mm]]) }
+  barrel = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
