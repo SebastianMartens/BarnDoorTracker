@@ -1,0 +1,44 @@
+# For makers and developers
+
+[← Back to the overview](../README.md)
+
+## How it works
+
+The tracker is a "barn door" mount: two arms with a hinge that points at the celestial pole. An M5 threaded rod (0.8 mm pitch) at a radius of 184.55 mm pushes them apart. About one turn per minute follows the rotation of the sky. The rod is straight and doesn't bend with the arc, so the firmware adjusts the speed to correct the tangent error. One run lasts 59 turns, just under an hour (about 14.8°).
+
+## Files
+
+| Path | Content |
+|---|---|
+| `print/` | Print project with all plates and settings (Snapmaker Orca, Snapmaker U1) |
+| `stl/` | The same parts as single files, already in print orientation |
+| `step/startracker.step` | Full assembly with camera platform, for any CAD program |
+| `step/startracker_rail_mount.step` | The same with the rail mount |
+| `cad/` | Parametric source of the model. Needs the "3D Builds" editor in Claude |
+| `firmware/startracker_esp32/` | Arduino program for the ESP32, including the phone page |
+| `docs/` | Guides and pictures |
+
+In `cad/`, `main.asm.txt` is the version with the 1/4" platform and `rail.asm.txt` the one with the rail mount. Both share all other parts. Names inside the model and the firmware are German. The camera in the model is a neutral placeholder.
+
+## Calculated load tests
+
+Simulated for typical PETG prints, not measured. The safety factor says how many times the test load the part should hold.
+
+| Part and load | Safety factor | Required |
+|---|---|---|
+| Camera platform, 34 N knock downwards at the edge of the camera | 8.6 | 3 |
+| Camera platform, 30 N knock from the front | 8.9 | 3 |
+| Upper arm, 30 N knock at camera height | 3.2 | 3 |
+| Upper arm, 0.95 kg on a ball head, long term | 7.2 | 3 |
+| Nut block, 100 N | 8.6 | 3 |
+| Pivot pins | 4.8 | 3 |
+| Tripod connection, knock / tightened firmly | 4.6 / 2.4 | 3 / 1.5 |
+| Star knob, tightened firmly | 2.7 | 1.5 |
+
+## Known gaps
+
+- Tracking accuracy under the sky has not been measured.
+- The motor has not been tested under load in the assembled tracker.
+- The camera platform is new and has not been printed yet.
+- The height of the ESP32 in the housing is estimated.
+- The foot of the red dot finder has not been measured, so its holder is not ready to print.

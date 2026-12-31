@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Segoe UI,Arial,sans-serif" font-size="17">
+<rect width="900" height="520" fill="#fff"/>
+<rect x="60" y="60" width="230" height="420" rx="10" fill="#e9eef3" stroke="#3d6280" stroke-width="2"/><rect x="135" y="40" width="80" height="34" rx="6" fill="#9aa5b0"/><text x="175" y="28" text-anchor="middle">USB socket (top)</text><text x="80" y="270" font-weight="bold" font-size="22">ESP32</text><text x="80" y="294" fill="#5a6673">chip side up</text>
+<rect x="620" y="60" width="220" height="420" rx="10" fill="#e9eef3" stroke="#3d6280" stroke-width="2"/><text x="720" y="250" font-weight="bold" font-size="22">ULN2003</text><text x="720" y="274" fill="#5a6673">motor driver</text>
+<rect x="268" y="83" width="14" height="14" fill="#d33"/>
+<text x="260" y="96" text-anchor="end" font-weight="bold">5V</text><path d="M282 90 C 450 90, 450 380, 628 380" fill="none" stroke="#d33" stroke-width="4"/>
+<rect x="268" y="113" width="14" height="14" fill="#c3cbd3"/>
+<text x="260" y="126" text-anchor="end" fill="#b22">CMD – not GND!</text>
+<rect x="268" y="143" width="14" height="14" fill="#c3cbd3"/>
+<rect x="268" y="173" width="14" height="14" fill="#c3cbd3"/>
+<rect x="268" y="203" width="14" height="14" fill="#c3cbd3"/>
+<rect x="268" y="233" width="14" height="14" fill="#333"/>
+<text x="260" y="246" text-anchor="end" font-weight="bold">GND</text><path d="M282 240 C 450 240, 450 420, 628 420" fill="none" stroke="#333" stroke-width="4"/>
+<rect x="268" y="263" width="14" height="14" fill="#c3cbd3"/>
+<rect x="268" y="293" width="14" height="14" fill="#c3cbd3"/>
+<rect x="268" y="323" width="14" height="14" fill="#7a3fb5"/>
+<text x="260" y="336" text-anchor="end" font-weight="bold">27</text><path d="M282 330 C 450 330, 450 215, 628 215" fill="none" stroke="#7a3fb5" stroke-width="4"/>
+<rect x="268" y="353" width="14" height="14" fill="#2a7ad1"/>
+<text x="260" y="366" text-anchor="end" font-weight="bold">26</text><path d="M282 360 C 450 360, 450 180, 628 180" fill="none" stroke="#2a7ad1" stroke-width="4"/>
+<rect x="268" y="383" width="14" height="14" fill="#2c9a4b"/>
+<text x="260" y="396" text-anchor="end" font-weight="bold">25</text><path d="M282 390 C 450 390, 450 145, 628 145" fill="none" stroke="#2c9a4b" stroke-width="4"/>
+<rect x="268" y="413" width="14" height="14" fill="#e08a00"/>
+<text x="260" y="426" text-anchor="end" font-weight="bold">33</text><path d="M282 420 C 450 420, 450 110, 628 110" fill="none" stroke="#e08a00" stroke-width="4"/>
+<rect x="268" y="443" width="14" height="14" fill="#c3cbd3"/>
+<rect x="624" y="103" width="14" height="14" fill="#e08a00"/><text x="648" y="116" font-weight="bold">IN1</text>
+<rect x="624" y="138" width="14" height="14" fill="#2c9a4b"/><text x="648" y="151" font-weight="bold">IN2</text>
+<rect x="624" y="173" width="14" height="14" fill="#2a7ad1"/><text x="648" y="186" font-weight="bold">IN3</text>
+<rect x="624" y="208" width="14" height="14" fill="#7a3fb5"/><text x="648" y="221" font-weight="bold">IN4</text>
+<rect x="624" y="373" width="14" height="14" fill="#d33"/><text x="648" y="386" font-weight="bold">+</text>
+<rect x="624" y="413" width="14" height="14" fill="#333"/><text x="648" y="426" font-weight="bold">−</text>
+</svg>

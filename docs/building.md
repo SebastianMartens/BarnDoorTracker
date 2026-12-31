@@ -1,0 +1,81 @@
+# Building guide
+
+[← Back to the overview](../README.md) · [Diese Anleitung auf Deutsch](building.de.md)
+
+Read each step completely before you start it. Nothing here needs force: if something gets stuck, remove burrs with a file instead of pushing harder.
+
+**Tools:** soldering iron (ideally with a tip for M8 inserts), saw and file for the threaded rod, 13 mm and 8 mm wrench, wide flat screwdriver, ruler.
+
+**Good to know:** the hinge end of the tracker is the north end, marked NORD.
+
+![All main parts](images/tracker.png)
+
+## Prepare the parts
+
+1. **Clean and grease.** Remove burrs from all printed threads and put a little grease on them. Turn each screw in and out once.
+2. **Press the brass inserts into the two star knobs.** Set the soldering iron to about 230 °C. Place the insert on the open side, not the side with the narrow collar. Push it in slowly and straight until it sits just below the surface. **It gets very hot.** Let it cool, then check that an M8 screw turns in by hand.
+3. **Cut the threaded rod** to 106 mm. File both ends smooth and check that the M5 nut runs along the whole rod by hand.
+
+## Lower and upper arm
+
+4. **Tripod nut.** Lay the large washer into the round pocket of the lower arm, then the M8 nut, then the printed nut keeper. Its two noses fit into the slots. Fix the noses with a little super glue, none in the thread. The nut sticks out about 3 mm, that's right.
+5. **Upper arm.** Push one large bushing into the hinge from each side, to the stop. Push an M8 × 30 screw from below through the hole in the middle. Do this now, you can hardly reach it later.
+6. **Hinge.** Put the arms together and push the long M8 screw through the hinge. Add two nuts. Turn the first until nothing wobbles but the arm still falls shut by itself. Tighten the second against the first.
+
+## Drive
+
+7. **Bearing block.** Push both small bushings into the block from above, one after the other. Grease the hole lightly.
+8. **Rod.** Turn the first printed rod nut onto the rod, 7 mm from the lower end. Push the rod through the bushings from below. Turn the second nut lightly against the block from above.
+9. **Nut block.** Slide the M5 nut flat into the side pocket until its hole lines up. No glue. Grease the rod and turn the block onto it from above, the thick side (6 mm) facing up. It must run easily with two fingers along the whole rod. A little play up and down is fine.
+10. **End cap.** Turn it onto the top of the rod and fix it with super glue. It keeps the arms from opening too far.
+11. **Coupler.** Put one drop of super glue into the round hole, not into the slot. Turn it onto the lower end of the rod and tighten it against the nut.
+12. **Motor.** Guide the flat motor shaft into the slot of the coupler. The cable points away from the hinge. Push the motor up until both spring arms click under its ears.
+13. **Put the drive into the arms.** Close the arms and push the drive through both slots from below. Turn in the four pivot pins with the screwdriver until they are flush. Both blocks must still tilt freely.
+
+## Electronics
+
+Put the [software](software.md) on the ESP32 before this step.
+
+14. **Plug the six cables into the ESP32** as shown in the [wiring guide](wiring.md).
+15. **Boards into the box.** ESP32 with the pins facing up: slide the USB edge under the two small noses, lay the other end onto the two pegs and press it into the hook. Slide the driver board upright into its slots, parts facing the ESP32, pins IN1 to IN4 at the top on the USB side. Slide the clear window into the guide in the side wall.
+16. **Connect the driver board and the motor**, USB unplugged. Lay the motor cable past the side of the motor and leave a loop, because the motor tilts a little.
+17. **Close the box.** Tuck the cables in, nothing may touch the motor. Push the four tongues through the lower arm until they click. To open it later, pull the tongues outwards one after the other.
+
+## Camera
+
+![The camera platform from the front and from below](images/camera-platform.png)
+
+18. **Camera bracket.** Place it on the screw in the upper arm and tighten a star knob by hand.
+19. **Camera platform.** Hold it against the bracket. Push an M8 × 30 screw through both from the inside, its head sits in the hexagonal pocket. Tighten the second star knob by hand.
+20. **Camera screw.** Push the 1/4" screw into the small knob and glue its head into the pocket. Let it dry.
+21. **Attach the camera.** Push the screw through the long slot from below, put the camera on top and tighten by hand. The screw reaches about 4.5 mm into the camera. **Don't use a longer screw**, it can damage the camera. If the screw gets tight before the knob touches the platform, stop at once.
+22. **Safety cord.** Pull it through the hole at the free end of the platform, tie it to the strap eyelet of the camera and to the tripod. Leave it long enough to turn the camera.
+
+*Your camera sits on a dovetail rail? Use the [rail mount](rail-mount.md) instead of steps 19 to 21.*
+
+## First start
+
+Do this at home, not in the dark.
+
+23. **Attach to the tripod.** Push an M8 × 30 screw from below through the tripod plate and turn it in until it comes out of the nut on top. Don't use a longer screw, it would hit the upper arm. Tighten it by hand with a short wrench, not too hard: the plastic can be crushed.
+24. **Connect.** Plug in the power bank. The light blinks fast. Connect your phone to the Wi-Fi **StarTracker** and open `http://192.168.4.1`.
+25. **Check the direction.** Tap **¼ Umdrehung auf** (open). The upper arm must go up. If it goes down, tap **Drehrichtung umkehren** (reverse).
+26. **Set the start position.** Use **auf** and **zu** until the gap between the arms is 10 mm at the front. Then tap **Zugeklappt: Null setzen**. Keep your fingers out of the gap.
+27. **Test it.** Tap **Nachführen** (track) and let it run for an hour, then **Zurückspulen** (rewind). Afterwards feel the motor: warm is fine. If it's too hot to touch, unplug it and don't use it.
+
+You only need to set the start position again if the power goes off while the motor is running, or if you reverse the motor.
+
+## If something doesn't work
+
+| Problem | Try this |
+|---|---|
+| No light at all | Check the USB cable, the power bank, and 5V and GND |
+| The power bank switches itself off | It needs a model that stays on with small devices |
+| The motor hums but doesn't turn | Check the order of the four cables IN1 to IN4 |
+| "Nachführen" does nothing | Set the start position first |
+| The camera slowly sinks | Tighten both knobs again, by hand. Plastic gives way over time, so do this before every night |
+| The arms get stuck | Stop, loosen the hinge nuts a little and grease the rod |
+
+## Optional: ball head
+
+With the insert from print plate 9 you can mount a ball head with a 1/4" thread directly on the upper arm, for up to about 700 g in total (camera, lens and head). Remove the bracket and its M8 screw, put the insert into the hole from below and use a 1/4"-20 × 16 mm hex screw.

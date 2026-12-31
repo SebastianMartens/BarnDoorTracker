@@ -1,0 +1,791 @@
+{
+ "title": "Build it",
+ "about": "Teile drucken, einkaufen und zusammenschrauben",
+ "show": "build",
+ "format": "4.161",
+ "inputs": [
+  "184 mm <= low.radius <= 185.2 mm",
+  "101 mm <= rod.length <= 111 mm",
+  "58 mm <= bracket.height <= 75 mm",
+  "24 mm <= finder_shoe.foot_w <= 36 mm",
+  "4 mm <= finder_shoe.foot_h <= 10 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material}-Filament",
+   "parts": [
+    "lower_arm.part",
+    "upper_arm.part",
+    "swivel_low.part",
+    "swivel_top.part",
+    "coupler.part",
+    "housing.part",
+    "bracket.part",
+    "camera_mount.part",
+    "camera_knob.part",
+    "knob.part",
+    "print_screw.part",
+    "print_nut.part",
+    "pivot_pin.part",
+    "nut.part",
+    "cap_nut.part",
+    "bearing.part",
+    "ball_insert.part",
+    "finder_shoe.part",
+    "nut_keeper.part"
+   ],
+   "note": "Etwa {parts.mass as mass}, für: {parts}. Das Gehäuse darf jede Farbe haben.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Transparentes PLA-Filament",
+   "parts": [
+    "window.part"
+   ],
+   "note": "Nur für das klare Fenster, etwa {parts.mass as mass}."
+  },
+  {
+   "name": "Fett",
+   "note": "Ein Tupfer Silikon- oder PTFE-Fett für Gewindestange, Buchsen und alle gedruckten Gewinde."
+  },
+  {
+   "name": "Sekundenkleber",
+   "note": "Ein paar Tropfen für Mutternhalter, Kupplung und Endkappe."
+  },
+  {
+   "name": "Jumper-Kabel Buchse auf Buchse, 10 cm",
+   "count": 6,
+   "note": "Im gemeinsamen Gehäuse sind es höchstens etwa 5 cm Luftlinie, 10 cm reichen also."
+  },
+  {
+   "name": "USB-C-Kabel und 5-V-Powerbank",
+   "note": "Kabel mit Datenleitung, es dient auch zum Programmieren. Eine normale Powerbank reicht."
+  },
+  {
+   "name": "Reißfeste Schnur, 2 m",
+   "note": "Fangschnur für die Kamera und eine kurze für den Sucher, etwa Maurerschnur oder Paracord."
+  },
+  {
+   "name": "Fotostativ mit neigbarem Kopf",
+   "note": "Vorhanden. Die 1/4-Zoll-Schraube der 10 mm dicken Halteplatte wird durch eine M8 × 30 ersetzt."
+  },
+  {
+   "name": "Optional, erst später: Kugelkopf mit 1/4-Zoll-Gewinde und Schraube 1/4 Zoll-20 × 16 mm",
+   "note": "Nur für Systemkamera oder leichte DSLR bis etwa 700 g. Sechskantkopf 11,1 mm, aus Metall. Heute nicht nötig."
+  }
+ ],
+ "tools": [
+  "Lötkolben mit Spitze für M8-Einschmelzhülsen",
+  "Säge und Feile für die Gewindestange",
+  "Zange oder Schraubenschlüssel 8 mm",
+  "2 Schraubenschlüssel oder Zangen bis 16 mm",
+  "Breiter Schlitzschraubendreher",
+  "Lineal",
+  "Computer mit Arduino IDE",
+  "Handy mit Browser",
+  "Messschieber"
+ ],
+ "steps": [
+  {
+   "title": "Gedruckte Gewinde gängig machen",
+   "note": "Schrauben liegend auf der flachen Seite drucken, Schichthöhe 0,12 mm, 100 % Füllung. Ist im Druckfile eingestellt.\nAlle gedruckten Gewinde fetten. Gegen Verschleiß je einen Satz gedruckte Schrauben und Zapfen als Ersatz mitdrucken.\nKlemmt etwas, Grate abfeilen, nicht mit Gewalt drehen.\nMotor und Platinen sind nachgemessen. Geschätzt sind noch die Höhen von ESP32 und Treiberplatine mit Kabeln.",
+   "show": [
+    "axle",
+    "pins",
+    "knob",
+    "pan_bolt"
+   ]
+  },
+  {
+   "title": "M8-Einschmelzhülsen in beide Sterngriffe einschmelzen",
+   "note": "Lötkolben auf etwa 230 °C. Hülse von der offenen Oberseite aufsetzen, nicht von der Seite mit dem schmalen Bund. Langsam und gerade hineindrücken, bis sie knapp unter der Oberfläche sitzt.\nGanz abkühlen lassen, sie wird sehr heiß. Danach muss eine M8-Schraube von Hand leicht durchlaufen.\nHülse schief? Nur den Griff neu drucken.",
+   "moves": [
+    {
+     "on": "knob[0]"
+    },
+    {
+     "add": "insert_m8[0]",
+     "on": "knob[0]",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "on": "knob[1]"
+    },
+    {
+     "add": "insert_m8[1]",
+     "on": "knob[1]",
+     "from": [
+      0.9925,
+      0,
+      0.1219
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "M8-Mutter für das Stativ in den unteren Arm legen",
+   "note": "Große Scheibe flach in die Tasche legen, Mutter darauf, Mutternhalter darüber: Seine Nasen greifen in die zwei Nuten.\nDie Mutter steht etwa 3 mm über den Arm, das ist richtig so.\nHalter mit wenig Sekundenkleber an den Nasen sichern. Kein Kleber ins Gewinde.",
+   "moves": [
+    {
+     "on": "low"
+    },
+    {
+     "add": "tripod_washer",
+     "on": "low",
+     "from": "+z"
+    },
+    {
+     "add": "tripod_nut",
+     "on": "low",
+     "from": "+z"
+    },
+    {
+     "add": "nut_keeper",
+     "on": "low",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Buchsen und Schwenkschraube in den oberen Arm",
+   "note": "Je eine große Gleitbuchse von vorn und hinten bis zum Anschlag eindrücken.\nEine M8 × 30 aus Metall als Schwenkschraube jetzt von unten durchstecken: Später kommst du schlecht heran.\nDer Kugelkopf-Einsatz bleibt für später in seiner Tasche neben dem Pfeil.",
+   "moves": [
+    {
+     "add": "bearing_608[0]",
+     "on": "top",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearing_608[1]",
+     "on": "top",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "pan_bolt",
+     "on": "top",
+     "from": [
+      0.1219,
+      0,
+      -0.9925
+     ],
+     "with": "hand"
+    },
+    {
+     "add": "ball_insert",
+     "on": "top",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ]
+    },
+    {
+     "add": "top",
+     "on": "low",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Scharnier mit der langen Schraube verbinden",
+   "note": "Lange M8-Schraube von vorn durchstecken, zwei Muttern aufdrehen.\nDie erste so weit, dass nichts wackelt und der Arm noch von selbst zufällt. Die zweite fest dagegen kontern.",
+   "moves": [
+    {
+     "add": "axle",
+     "on": "low",
+     "from": "-y",
+     "with": "hand"
+    },
+    {
+     "add": "axle_nut[0]",
+     "on": "axle",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "axle_nut[1]",
+     "on": "axle",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Zwei kleine Buchsen in den Lagerblock",
+   "note": "Beide übereinander von oben, bis auf den Bund. Bohrung leicht fetten.",
+   "moves": [
+    {
+     "add": "block",
+     "on": "low",
+     "from": "-z"
+    },
+    {
+     "add": "bearing_625",
+     "on": "block",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Gewindestange einsetzen und kontern",
+   "note": "Stange auf {rod.length as length} kürzen, Enden sauber entgraten und fetten.\nDie Stange schneidet sich ihr Gewinde in die gedruckten Muttern: gerade ansetzen, langsam drehen.\nErste Mutter 7 mm vom unteren Ende, Stange von unten durch die Buchsen. Zweite Mutter von oben leicht dagegen.",
+   "moves": [
+    {
+     "add": "rod",
+     "on": "bearing_625",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ]
+    },
+    {
+     "add": "rod_nut[0]",
+     "on": "rod",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rod_nut[1]",
+     "on": "rod",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "M5-Mutter in den Mutternblock schieben",
+   "note": "Normale Sechskantmutter M5, 4 bis 4,7 mm dick. Vorher prüfen, dass sie von Hand leicht über die ganze Stange läuft.\nMutter flach in die seitliche Tasche schieben, bis ihr Loch mittig unter dem Loch im Block steht. Kein Kleber.\nEtwas Spiel nach oben und unten ist richtig: Das Gewicht des Arms drückt den Block immer auf die Mutter.",
+   "moves": [
+    {
+     "on": "nutblock"
+    },
+    {
+     "add": "block_nut",
+     "on": "nutblock",
+     "from": [
+      0.9981,
+      0,
+      0.061
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mutternblock aufdrehen, Endkappe sichern",
+   "note": "Block mit der eingelegten M5-Mutter von oben auf die gefettete Stange drehen, die dicke Seite über der Tasche (6 mm) nach oben. Die Stange hält die Mutter danach in der Tasche.\nEinmal über die ganze Länge drehen: Er muss mit zwei Fingern leicht laufen. Klemmt er, Stange und Mutter auf Grate prüfen.\nDicht über den Lagerblock stellen.\nEndkappe ganz aufdrehen und mit Sekundenkleber sichern: Sie ist der Endanschlag.",
+   "moves": [
+    {
+     "add": "nutblock",
+     "on": "rod",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "cap",
+     "on": "rod",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ],
+     "by": "screw",
+     "with": "wrench",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Kupplung auf die Stange schrauben",
+   "note": "Einen Tropfen Sekundenkleber ins runde Loch, nicht in den Schlitz.\nVon unten aufdrehen und gegen die Mutter darüber festziehen (16 mm oder Zange).",
+   "moves": [
+    {
+     "add": "coupler",
+     "on": "rod",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ],
+     "by": "screw",
+     "with": "wrench",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Motor unter den Block klicken",
+   "note": "Welle in den Schlitz der Kupplung führen, dabei die Stange drehen. Kabel zeigt nach vorn, weg vom Scharnier.\nHochschieben, bis beide Federarme unter die Motorlaschen schnappen. Die Stifte müssen in den Löchern der Laschen sitzen.\nLösen: beide Arme leicht nach außen biegen.",
+   "moves": [
+    {
+     "add": "shaft",
+     "on": "motor",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ]
+    },
+    {
+     "add": "motor",
+     "on": "block",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Antrieb in beide Arme einsetzen",
+   "note": "Arme zuklappen, Antrieb von unten durch beide Schlitze schieben. Passen die Löcher nicht, den oberen Block auf der Stange verdrehen.\nVier Drehzapfen mit dem Schlitzschraubendreher eindrehen, bis sie bündig sind.\nBeide Blöcke müssen noch frei kippen.",
+   "moves": [
+    {
+     "add": [
+      "pins[0]"
+     ],
+     "on": "block",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pins[1]"
+     ],
+     "on": "block",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pins[2]"
+     ],
+     "on": "nutblock",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pins[3]"
+     ],
+     "on": "nutblock",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "ESP32 programmieren",
+   "note": "Am besten vor dem Drucken des Gehäuses.\nstartracker_esp32.ino in der Arduino IDE öffnen, dazu das Boardpaket „esp32“ von Espressif installieren. Oben im Programm ein eigenes WLAN-Passwort eintragen.\nBoard „ESP32 Dev Module“ und den USB-Anschluss wählen, dann hochladen.\nAufdruck an den zwei Tastern lesen: BOOT liegt auf der Seite gegenüber der 5V-Reihe, 3,5 mm von der USB-Kante. Danach richtet sich die Taste im Gehäuse.",
+   "show": [
+    "esp"
+   ]
+  },
+  {
+   "title": "Platinen und Fenster ins Gehäuse einsetzen",
+   "note": "Sechs Kabel zuerst am ESP32 anstecken, alle in einer Reihe. Von der USB-Seite gezählt: 5V ist Stift 1, GND Stift 6, dann 27, 26, 25, 33 auf 9 bis 12.\nVorsicht: Der Stift direkt neben 5V heißt CMD und ist nicht GND.\nESP32 mit den Stiften nach oben: USB-Kante schräg unter die zwei Nasen schieben, anderes Ende auf die zwei Zapfen setzen und in den Haken drücken.\nTreiberplatine senkrecht in die Nuten schieben, Bauteile zum ESP32, Stifte IN1 bis IN4 zur USB-Seite und oben, + und − unten.\nKlare Scheibe von oben in die Führung an der Seitenwand schieben. Kein Kleber nötig, die Deckplatte hält sie.",
+   "moves": [
+    {
+     "add": "esp",
+     "on": "housing",
+     "from": "+z",
+     "by": "snap"
+    },
+    {
+     "add": "uln",
+     "on": "housing",
+     "from": "+z"
+    },
+    {
+     "add": "window",
+     "on": "housing",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Kabel ohne Strom verbinden",
+   "note": "USB-Kabel abziehen. Gehäuse dicht unter den Arm halten oder den Tracker auf die Seite legen.\n5V an + und GND an − der Treiberplatine. Nicht vertauschen.\n33 an IN1, 25 an IN2, 26 an IN3, 27 an IN4.\nMotorstecker in die weiße Buchse. Kabel seitlich am Motor vorbei legen, mit Schlaufe: Der Motor kippt mit.",
+   "wires": [
+    {
+     "color": [
+      "#d23b3b",
+      "#222222"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      [
+       "esp",
+       "4.49 mm",
+       "-12.7 mm",
+       "10 mm"
+      ],
+      [
+       "esp",
+       "17.19 mm",
+       "-12.7 mm",
+       "10 mm"
+      ]
+     ],
+     "to": [
+      [
+       "uln",
+       "12.5 mm",
+       "-11.5 mm",
+       "25 mm"
+      ],
+      [
+       "uln",
+       "9.96 mm",
+       "-11.5 mm",
+       "25 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#e0b030",
+      "#3f9a55",
+      "#3f7fc4",
+      "#e8e6df"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      [
+       "esp",
+       "32.43 mm",
+       "-12.7 mm",
+       "10 mm"
+      ],
+      [
+       "esp",
+       "29.89 mm",
+       "-12.7 mm",
+       "10 mm"
+      ],
+      [
+       "esp",
+       "27.35 mm",
+       "-12.7 mm",
+       "10 mm"
+      ],
+      [
+       "esp",
+       "24.81 mm",
+       "-12.7 mm",
+       "10 mm"
+      ]
+     ],
+     "to": [
+      [
+       "uln",
+       "7 mm",
+       "9.8 mm",
+       "25 mm"
+      ],
+      [
+       "uln",
+       "7 mm",
+       "7.27 mm",
+       "25 mm"
+      ],
+      [
+       "uln",
+       "7 mm",
+       "4.73 mm",
+       "25 mm"
+      ],
+      [
+       "uln",
+       "7 mm",
+       "2.2 mm",
+       "25 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#3f7fc4",
+      "#e58bb0",
+      "#e0c030",
+      "#e07b30",
+      "#d23b3b"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "motor",
+      "25 mm",
+      0,
+      "-9 mm"
+     ],
+     "to": [
+      "uln",
+      "22 mm",
+      "7 mm",
+      "8.6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gehäuse unter den Arm klicken",
+   "note": "Kabel nach innen legen, nichts einklemmen, nichts am Motor schleifen lassen.\nVier Zungen durch die Aussparungen der Deckplatte schieben, bis sie einrasten. Die Platte hält die Treiberplatine fest.\nÖffnen ohne Werkzeug: Zungen nacheinander leicht nach außen ziehen.\nArm ganz öffnen und schließen: Der Motor darf nirgends anstoßen.",
+   "moves": [
+    {
+     "add": "housing",
+     "on": "low",
+     "from": "-z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Drehrichtung und Nullpunkt einstellen",
+   "note": "Powerbank anstecken. Handy mit dem WLAN „StarTracker“ verbinden und http://192.168.4.1 öffnen.\n„¼ Umdrehung auf“: Der Arm muss sich heben. Sonst „Drehrichtung umkehren“.\nMit „auf“ und „zu“ vorn 10 mm Luft zwischen den Armen einstellen, dann „Null setzen“.\nFinger aus dem Spalt: Der Motor bleibt nicht von selbst stehen.",
+   "show": [
+    "motor",
+    "esp"
+   ]
+  },
+  {
+   "title": "Taste und Leuchtfenster testen",
+   "note": "Erst nach „Null setzen“ testen, denn vorher startet der Motor per Taste nicht. Die Taste liegt unten am Gehäuse neben der USB-Buchse, mit fühlbarem Ring. Beim Drücken oben am Arm gegenhalten.\nKurz drücken: Start oder Stopp. 2 Sekunden halten: Zurückspulen. Läuft der Motor, stoppt ihn jeder Druck sofort. Finger aus dem Spalt, wenn sich etwas bewegt.\nFenster an der Seite: kurzer Blitz alle 3 s = bereit, schnelles Blinken = Nullpunkt fehlt, Dauerlicht = Motor läuft, dunkel = kein Strom.\nBleibt alles dunkel, Stromkabel und Powerbank prüfen.\nDas Gehäuse hat keine Lüftung: Nach der ersten Stunde fühlen, ob der Motor nur warm ist. Ist er zu heiß zum Anfassen, abschalten.\nReagiert die Taste nicht oder startet der ESP32 neu, stimmt ihre Lage nicht: Taster nachmessen und im Gehäuse anpassen.",
+   "show": [
+    "housing"
+   ]
+  },
+  {
+   "title": "Kamerahalter auf den oberen Arm setzen",
+   "note": "Halter auf die Schwenkschraube setzen, Sterngriff handfest drehen, nie mit Zange oder Schlüssel.\nDie Metallschraube hält mehr aus als das Druckteil: Zu fest zieht es die Hülse aus dem Griff oder quetscht den Halter.",
+   "moves": [
+    {
+     "add": "bracket",
+     "on": "top",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ]
+    },
+    {
+     "add": "knob[0]",
+     "on": "bracket",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ],
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Kameraplattform an den Halter schrauben",
+   "note": "Plattform an die Wange halten, eine M8 × 30 von innen durch beide stecken. Der Kopf sitzt verdrehsicher in der Sechskant-Tasche.\nSterngriff außen handfest drehen.",
+   "moves": [
+    {
+     "add": "mount",
+     "on": "bracket",
+     "from": [
+      -0.9925,
+      0,
+      -0.1219
+     ]
+    },
+    {
+     "add": "tilt_bolt",
+     "on": "mount",
+     "from": [
+      -0.9925,
+      0,
+      -0.1219
+     ],
+     "with": "hand"
+    },
+    {
+     "add": "knob[1]",
+     "on": "bracket",
+     "from": [
+      0.9925,
+      0,
+      0.1219
+     ],
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Kamera auf die Plattform schrauben",
+   "note": "Schraube 1/4 Zoll × 3/4 Zoll (19 mm) in den kleinen Griff stecken, Kopf mit etwas Sekundenkleber in die Sechskant-Tasche. Trocknen lassen.\nVon unten durch das Langloch stecken, Kamera aufsetzen und handfest drehen. Die Schraube ragt etwa 4,5 mm in die Kamera. Keine längere nehmen: Sie kann das Gewinde der Kamera beschädigen.\nSitzt die Kamera schon fest, bevor der Griff die Plattform berührt, sofort aufhören.\nFangschnur durch das Loch am freien Ende der Plattform und an den Trageriemen der Kamera binden, das andere Ende an das Stativ. Lang genug zum Schwenken.\nKunststoff gibt nach: vor jeder Nacht nachziehen.",
+   "moves": [
+    {
+     "add": "camera_bolt",
+     "on": "camera_knob",
+     "from": [
+      0.0998,
+      -0.5736,
+      -0.813
+     ],
+     "by": "press",
+     "with": "hand",
+     "glue": true
+    },
+    {
+     "add": [
+      "camera",
+      "lens"
+     ],
+     "on": "mount",
+     "from": [
+      -0.0998,
+      0.5736,
+      0.813
+     ]
+    },
+    {
+     "add": "camera_knob",
+     "on": "mount",
+     "from": [
+      0.0998,
+      -0.5736,
+      -0.813
+     ],
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Sucherfuß messen, dann den Halter drucken",
+   "note": "Leuchtpunktsucher vom Teleskop nehmen. Mit dem Messschieber am Fuß messen: Breite an der breitesten Stelle, Breite an der schmalsten, Höhe der Schräge, Länge.\nIm Teil „Sucherhalter“ Breite und Höhe eintragen. Schräge = Winkel, dessen Tangens (breit − schmal) ÷ 2 ÷ Höhe ist. 32,5 mm, 7 mm und 20° sind nur geschätzt.\nDer Fuß darf bis 37 mm lang sein, längere stehen vorn über. Sitzt er zu stramm oder zu lose, nur diesen kleinen Halter neu drucken, der Arm bleibt.",
+   "show": [
+    "finder_shoe"
+   ]
+  },
+  {
+   "title": "Sucherhalter auf den unteren Arm schieben",
+   "note": "Von der Nordseite auf die Schiene neben dem Peilrohr schieben, bis zum Anschlag.\nUntere M8-Schraube handfest eindrehen, bis nichts mehr wackelt.",
+   "moves": [
+    {
+     "add": "finder_shoe",
+     "on": "low",
+     "from": "+y"
+    },
+    {
+     "add": "finder_lock[1]",
+     "on": "finder_shoe",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Leuchtpunktsucher einsetzen und sichern",
+   "note": "Klemmschraube weit herausdrehen. Sucher von der Nordseite einschieben, Scheibe nach Norden, bis zum Anschlag.\nKlemmschraube nur mit zwei Fingern anziehen, dann am Sucher rütteln. Nie mit Zange: Sie drückt sonst Dellen in den Fuß.\nSchnur durch das Loch im Halter, um den Sucher und um das Peilrohr binden. Sie soll ihn auffangen, falls ein Druckteil bricht.",
+   "moves": [
+    {
+     "add": "finder",
+     "on": "finder_shoe",
+     "from": "+y"
+    },
+    {
+     "add": "finder_lock[0]",
+     "on": "finder_shoe",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Auf dem Stativ zum Polarstern ausrichten",
+   "note": "M8 × 30 von unten durch die Halteplatte in den Arm drehen, bis sie oben aus der Mutter schaut. Keine längere Schraube: Sie stößt an den oberen Arm.\nMit kurzem Schlüssel handfest anziehen, höchstens 2,5 Nm. Zu viel Kraft zerdrückt den Kunststoff.\nEine Stativplatte bis 55 × 75 mm passt längs und quer, wenn die Schraube in ihrer Mitte sitzt. Der Stativkopf darf das Gehäuse beim Neigen nicht berühren. Kopf auf deinen Breitengrad neigen.\nPfeil NORD nach Norden. Mit dem Leuchtpunkt den Polarstern suchen, dann durch die kleine Öffnung des Peilrohrs schauen und ihn in die Mitte stellen.\nErst danach die Kamera auf das Motiv richten. Sucher ausschalten, sonst ist die Batterie bald leer.",
+   "moves": [
+    {
+     "add": "tripod_bolt",
+     "on": "low",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Leuchtpunkt einmal auf das Peilrohr einstellen",
+   "note": "Einen weit entfernten Punkt, mindestens einige hundert Meter, oder den Polarstern in die Mitte des Peilrohrs stellen. Nie auf die Sonne zielen. Stativ festklemmen.\nNur an den zwei Stellschrauben des Suchers drehen, bis der Punkt auf derselben Stelle steht. Danach noch einmal durch das Peilrohr prüfen.\nDer Punkt ist dann so genau wie das Peilrohr, nicht genauer. Nach jedem Abnehmen des Suchers kurz nachprüfen. Danach ausschalten.",
+   "show": [
+    "finder",
+    "low"
+   ]
+  },
+  {
+   "title": "Nachführen mit Taste oder Handy",
+   "note": "USB-C-Kabel mit einer Schlaufe an der Fangschnur sichern, Powerbank an das Stativ hängen.\nTaste kurz drücken oder am Handy „Nachführen“, kurz warten, dann die Kamera auslösen.\nNach 59 Umdrehungen, knapp einer Stunde, stoppt der Motor. Zurückspulen dauert etwa 6 Minuten. Dabei Finger aus dem Spalt: Die Arme schließen langsam, aber mit Kraft.\nAusschalten: erst stoppen, dann das USB-Kabel ziehen. Sonst muss Null neu gesetzt werden.\nBei Regen oder starkem Tau abbauen: Das Gehäuse ist nicht wasserdicht.",
+   "show": [
+    "motor"
+   ]
+  },
+  {
+   "title": "Später: Kugelkopf statt Kamerahalter",
+   "note": "Optional, für Systemkamera oder leichte DSLR bis etwa 700 g samt Objektiv.\nHalter und M8-Schwenkschraube abnehmen. Einsatz aus der Tasche drücken und von unten in die Schwenkbohrung stecken.\nMetallschraube 1/4 Zoll-20 × 16 mm von unten, Kugelkopf von oben aufdrehen. Fangschnur an den Kameragurt.",
+   "show": [
+    "ball_insert",
+    "top"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Sechskantschraube 1/4 Zoll x 3/4 Zoll" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Sechskantschraube 1/4 Zoll-20 UNC x 3/4 Zoll (19 mm), Vollgewinde"
+  sketch head_plan on xy { head = ngon(6, across: 11.1 mm) }
+  head = extrude(head_plan, 4 mm, down: true)
+  sketch shank_plan on xy { shank = circle(d: 6.2 mm) }
+  shank = extrude(shank_plan, 19.05 mm)
+  tip = chamfer(edges(shank.top), 0.7 mm)
+  turns = thread(shank.sides, pitch: 1.27 mm, length: 12 mm, from: shank.top)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

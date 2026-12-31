@@ -1,1 +1,0 @@
-{"name":"Snapmaker U1","bed":["270 mm","270 mm","270 mm"]}

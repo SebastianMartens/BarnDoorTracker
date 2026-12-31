@@ -1,0 +1,54 @@
+{
+ "title": "Systemkamera am Kugelkopf",
+ "format": "5.163",
+ "target": 3,
+ "body": "top",
+ "inputs": [
+  "0.95 kg",
+  "upper_arm.thick"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=de3kla02166136261;axis=z;parts=008xy,1,0 067zc,4,2 155qd,1,1 2exv5,1,0 2hyzw,2,0 2kbo2,1,0 3437y,1,0 56wxz,1,0 6vkjy,1,1 8nl9b,1,0 8sq0z,2,0 97o2j,2,0 991gl,1,0 al1va,4,2 bzyrq,1,1 cu87w,1,0 d9lof,1,0 e4c2i,1,1 ejtc8,1,0 fwpxl,1,0 gzcab,2,0 j263i,3,1 jh17o,1,1 lxf9r,1,1 mo44u,1,1 pqfm7,1,0 qcrm8,1,1 qzcps,1,0 qzfe8,1,0 se4iv,1,0 v0mgf,1,1 wj0vm,3,2 y7hi0,1,0;067zc:contact=-14.9,205.2,-11,-11,11,11 -39.7,39.7,-31,24,-24,31 -15,19,-11,-11,11,11;155qd:contact=-14.9,205.2,177.9,189.3 -39.7,39.7,-2.5,2.5 -15,19,-15,19;6vkjy:contact=-14.9,205.2,69.6,95.5 -39.7,39.7,-15.6,15.6 -15,19,-15,-13.7;al1va:contact=-14.9,205.2,178.8,180,189,189.2 -39.7,39.7,-27.6,10.6,-10.6,27.6 -15,19,7.2,7.3,16.6,17.4;bzyrq:contact=-14.9,205.2,179.4,188.8 -39.7,39.7,-4,4 -15,19,8.7,13.3;e4c2i:contact=-14.9,205.2,73,126.5 -39.7,39.7,-20,20 -15,19,19,19;j263i:contact=-14.9,205.2,-8.2,7.8 -39.7,39.7,-39.7,39.7 -15,19,-7.4,4.1;jh17o:contact=-14.9,205.2,173.8,194.6 -39.7,39.7,-18,18 -15,19,4.4,19;lxf9r:contact=-14.9,205.2,74.9,90.6 -39.7,39.7,-6.5,6.5 -15,19,-15,-11.3;mo44u:contact=-14.9,205.2,-14.9,205.2 -39.7,39.7,-39.7,39.7 -15,19,-15,19;qcrm8:contact=-14.9,205.2,-14.9,-14.9 -39.7,39.7,-39.7,39.7 -15,19,14.5,19;v0mgf:contact=-14.9,205.2,16.4,31.6 -39.7,39.7,-0.6,12.6 -15,19,6,18.9;wj0vm:contact=-14.9,205.2,71.7,85.5,90.9,100.5 -39.7,39.7,-6.5,-6.5,6.5,6.5 -15,19,-15,5.2,-8.3,19;mo44u:material=PETG;067zc:material=PETG;0.95 kg @  @ 950=950;upper_arm.thick @ upper_arm.thick:mm1:14 @ upper_arm.thick=14;#=k7g2va",
+  "touches": "0=1;0:mo44u=1;0:067zc=1;1=0;2=0",
+  "strength": "formed=",
+  "answer": "source=de3kla02166136261;axis=z;solid=2708289452;strength=2715653002;up=[0.122,0,0.993];asked=2533287310;seconds=29",
+  "edges": "1n2hun1=x 93~93 -11~205.16 middle min0:88.8 max0:97.2,y 0~0 -39.68~39.68 middle min0:-4.2 max0:4.2,z 139~139 19~19 near min:19 min:19|pan_hole hole [0,0,-1] from [88.8,-4.2,10.5] to [97.2,4.2,19] 0t7z-lpm3-314-@3hsz"
+ },
+ "partBox": [
+  [-14.99,-39.68,-14.99],
+  [205.16,39.68,19]
+ ],
+ "partUp": [0.122,0,0.993],
+ "down": [0,-0.766,-0.643],
+ "loadDuration": "3600000 s",
+ "temperature": "20 °C",
+ "clamps": [
+  {
+   "name": "Scharnier",
+   "faces": [
+    "seat_a hole [0,1,0] from [-11.05,-31,-11.05] to [11.05,-24,11.05] 0t7z-lpm3-99-@91pu",
+    "seat_b hole [0,1,0] from [-11.05,24,-11.05] to [11.05,31,11.05] 0t7z-lpm3-99-@s4p3"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Kugelkopf mit Kamera",
+   "faces": [
+    "slab flat [0,0,1] from [-11,-39.68,19] to [205.16,39.68,19] 0t7z-tfqm-52-3sm4-kb3w-@yjwq"
+   ],
+   "through": ["93 mm",0,"139 mm"],
+   "force": [0,"-7.2 N","-6 N"],
+   "supports": false
+  },
+  {
+   "name": "Gewindestange",
+   "faces": [
+    "slot flat [1,0,0] from [171.16,-16.5,5] to [171.16,16.5,19] 0t7z-lpm3-100-@h4ut"
+   ],
+   "force": [0,0,"3.2601075 N"],
+   "supports": true
+  }
+ ]
+}
