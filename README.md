@@ -58,20 +58,20 @@ The tracker is held on the tripod by an M8 screw, not by the usual camera screw.
 2. Point the arrow marked **NORD** (north) to the north. Look through the small tube at the hinge and move the tripod head until the **North Star** is in the middle.
 3. Point your camera at whatever you like and tighten both knobs.
 4. Connect your phone to the Wi-Fi **StarTracker** and open `http://192.168.4.1`.
-5. Tap **Nachführen** (track), wait a few seconds and take your photo. Try 30 seconds first.
+5. Tap **Track**, wait a few seconds and take your photo. Try 30 seconds first.
 
-It runs for almost an hour. Then tap **Zurückspulen** (rewind), which takes about 6 minutes, and start again.
+It runs for almost an hour. Then tap **Rewind**, which takes about 6 minutes, and start again.
 
-The page is in German and dark red, so it doesn't spoil your night vision:
+The page is dark red so it doesn't spoil your night vision.
 
 | Button | Meaning |
 |---|---|
-| Nachführen | Start tracking |
-| Stopp | Stop |
-| Zurückspulen | Rewind to the start |
-| ¼ Umdrehung zu / auf | Close / open the arms a little |
-| Zugeklappt: Null setzen | Save the start position |
-| Drehrichtung umkehren | Reverse the motor |
+| Track | Start following the sky |
+| Stop | Stop the motor |
+| Rewind | Go back to the start |
+| ¼ turn close / open | Close / open the arms a little |
+| Set start position | Save the current position as the start |
+| Reverse motor direction | Make the motor turn the other way |
 
 **No phone at hand?** Use the button on the bottom of the box. Press it briefly to start or stop, hold it for 2 seconds to rewind.
 

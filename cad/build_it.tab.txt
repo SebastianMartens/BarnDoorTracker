@@ -592,7 +592,7 @@
   },
   {
    "title": "Drehrichtung und Nullpunkt einstellen",
-   "note": "Powerbank anstecken. Handy mit dem WLAN „StarTracker“ verbinden und http://192.168.4.1 öffnen.\n„¼ Umdrehung auf“: Der Arm muss sich heben. Sonst „Drehrichtung umkehren“.\nMit „auf“ und „zu“ vorn 10 mm Luft zwischen den Armen einstellen, dann „Null setzen“.\nFinger aus dem Spalt: Der Motor bleibt nicht von selbst stehen.",
+   "note": "Powerbank anstecken. Handy mit dem WLAN „StarTracker“ verbinden und http://192.168.4.1 öffnen.\n„¼ turn open“: Der Arm muss sich heben. Sonst „Reverse motor direction“.\nMit „¼ turn open“ und „¼ turn close“ vorn 10 mm Luft zwischen den Armen einstellen, dann „Set start position“.\nFinger aus dem Spalt: Der Motor bleibt nicht von selbst stehen.",
    "show": [
     "motor",
     "esp"
@@ -600,7 +600,7 @@
   },
   {
    "title": "Taste und Leuchtfenster testen",
-   "note": "Erst nach „Null setzen“ testen, denn vorher startet der Motor per Taste nicht. Die Taste liegt unten am Gehäuse neben der USB-Buchse, mit fühlbarem Ring. Beim Drücken oben am Arm gegenhalten.\nKurz drücken: Start oder Stopp. 2 Sekunden halten: Zurückspulen. Läuft der Motor, stoppt ihn jeder Druck sofort. Finger aus dem Spalt, wenn sich etwas bewegt.\nFenster an der Seite: kurzer Blitz alle 3 s = bereit, schnelles Blinken = Nullpunkt fehlt, Dauerlicht = Motor läuft, dunkel = kein Strom.\nBleibt alles dunkel, Stromkabel und Powerbank prüfen.\nDas Gehäuse hat keine Lüftung: Nach der ersten Stunde fühlen, ob der Motor nur warm ist. Ist er zu heiß zum Anfassen, abschalten.\nReagiert die Taste nicht oder startet der ESP32 neu, stimmt ihre Lage nicht: Taster nachmessen und im Gehäuse anpassen.",
+   "note": "Erst nach „Set start position“ testen, denn vorher startet der Motor per Taste nicht. Die Taste liegt unten am Gehäuse neben der USB-Buchse, mit fühlbarem Ring. Beim Drücken oben am Arm gegenhalten.\nKurz drücken: Start oder Stopp. 2 Sekunden halten: Zurückspulen. Läuft der Motor, stoppt ihn jeder Druck sofort. Finger aus dem Spalt, wenn sich etwas bewegt.\nFenster an der Seite: kurzer Blitz alle 3 s = bereit, schnelles Blinken = Nullpunkt fehlt, Dauerlicht = Motor läuft, dunkel = kein Strom.\nBleibt alles dunkel, Stromkabel und Powerbank prüfen.\nDas Gehäuse hat keine Lüftung: Nach der ersten Stunde fühlen, ob der Motor nur warm ist. Ist er zu heiß zum Anfassen, abschalten.\nReagiert die Taste nicht oder startet der ESP32 neu, stimmt ihre Lage nicht: Taster nachmessen und im Gehäuse anpassen.",
    "show": [
     "housing"
    ]
@@ -774,7 +774,7 @@
   },
   {
    "title": "Nachführen mit Taste oder Handy",
-   "note": "USB-C-Kabel mit einer Schlaufe an der Fangschnur sichern, Powerbank an das Stativ hängen.\nTaste kurz drücken oder am Handy „Nachführen“, kurz warten, dann die Kamera auslösen.\nNach 59 Umdrehungen, knapp einer Stunde, stoppt der Motor. Zurückspulen dauert etwa 6 Minuten. Dabei Finger aus dem Spalt: Die Arme schließen langsam, aber mit Kraft.\nAusschalten: erst stoppen, dann das USB-Kabel ziehen. Sonst muss Null neu gesetzt werden.\nBei Regen oder starkem Tau abbauen: Das Gehäuse ist nicht wasserdicht.",
+   "note": "USB-C-Kabel mit einer Schlaufe an der Fangschnur sichern, Powerbank an das Stativ hängen.\nTaste kurz drücken oder am Handy „Track“, kurz warten, dann die Kamera auslösen.\nNach 59 Umdrehungen, knapp einer Stunde, stoppt der Motor. Zurückspulen dauert etwa 6 Minuten. Dabei Finger aus dem Spalt: Die Arme schließen langsam, aber mit Kraft.\nAusschalten: erst stoppen, dann das USB-Kabel ziehen. Sonst muss Null neu gesetzt werden.\nBei Regen oder starkem Tau abbauen: Das Gehäuse ist nicht wasserdicht.",
    "show": [
     "motor"
    ]

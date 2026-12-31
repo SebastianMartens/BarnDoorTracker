@@ -52,26 +52,26 @@ Der Tracker wird mit einer M8-Schraube am Stativ befestigt, nicht mit der üblic
 
 ## Nachts benutzen
 
-<img src="docs/images/phone.png" alt="Die Steuerseite auf dem Handy mit Tasten für Nachführen, Stopp und Zurückspulen" width="280" align="right">
+<img src="docs/images/phone.png" alt="Die Steuerseite auf dem Handy mit Tasten zum Nachführen, Anhalten und Zurückspulen" width="280" align="right">
 
 1. Tracker auf das Stativ setzen und die Powerbank anstecken.
 2. Den Pfeil **NORD** nach Norden richten. Durch das kleine Rohr am Scharnier schauen und den Stativkopf bewegen, bis der **Polarstern** in der Mitte steht.
 3. Kamera auf dein Motiv richten und beide Griffe festdrehen.
 4. Handy mit dem WLAN **StarTracker** verbinden und `http://192.168.4.1` öffnen.
-5. Auf **Nachführen** tippen, ein paar Sekunden warten und fotografieren. Beginne mit 30 Sekunden.
+5. Auf **Track** (nachführen) tippen, ein paar Sekunden warten und fotografieren. Beginne mit 30 Sekunden.
 
-Der Tracker läuft knapp eine Stunde. Danach auf **Zurückspulen** tippen, das dauert etwa 6 Minuten, und von vorn beginnen.
+Der Tracker läuft knapp eine Stunde. Danach auf **Rewind** (zurückspulen) tippen, das dauert etwa 6 Minuten, und von vorn beginnen.
 
-Die Seite ist dunkelrot, damit deine Augen an die Dunkelheit gewöhnt bleiben.
+Die Seite ist auf Englisch und dunkelrot, damit deine Augen an die Dunkelheit gewöhnt bleiben.
 
 | Taste | Bedeutung |
 |---|---|
-| Nachführen | Dem Himmel folgen |
-| Stopp | Anhalten |
-| Zurückspulen | Zurück zum Anfang |
-| ¼ Umdrehung zu / auf | Arme ein wenig schließen / öffnen |
-| Zugeklappt: Null setzen | Startposition speichern |
-| Drehrichtung umkehren | Motor andersherum laufen lassen |
+| Track | Nachführen: dem Himmel folgen |
+| Stop | Anhalten |
+| Rewind | Zurückspulen zum Anfang |
+| ¼ turn close / open | Arme ein wenig schließen / öffnen |
+| Set start position | Startposition speichern |
+| Reverse motor direction | Motor andersherum laufen lassen |
 
 **Kein Handy dabei?** Nimm die Taste unten am Gehäuse. Kurz drücken startet oder stoppt, 2 Sekunden halten spult zurück.
 
