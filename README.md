@@ -1,5 +1,7 @@
 # BarnDoorTracker
 
+**English** · [Deutsch](README.de.md)
+
 **Take sharp photos of the night sky with a small camera and a tripod you already own.**
 
 The Earth turns, so stars become short lines in long exposures. This little device slowly turns your camera along with the sky, so the stars stay points. You 3D print most of it, add a few screws and a small motor, and control it with your phone.
@@ -44,7 +46,7 @@ The tracker is held on the tripod by an M8 screw, not by the usual camera screw.
 
 1. **Print the parts.** Open [the print file](print/StarTracker_all_plates.3mf) and print plates 1 to 6. → [Printing guide](docs/printing.md)
 2. **Put the software on the ESP32.** Connect it to a computer and press one button. → [Software guide](docs/software.md)
-3. **Put it together.** Every step is described, with the tools you need. → [Building guide](docs/building.md) ([auf Deutsch](docs/building.de.md))
+3. **Put it together.** Every step is described, with the tools you need. → [Building guide](docs/building.md)
 4. **Plug in the six cables.** → [Wiring guide](docs/wiring.md)
 5. **Set the start position once.** → [First start](docs/building.md#first-start)
 

@@ -1,195 +1,81 @@
-# Star Tracker: Aufbau
+# Bauanleitung
 
-Bauanleitung, erzeugt aus dem CAD-Modell (`cad/build_it.tab.txt`).
+[English](building.md) · **Deutsch** · [← Zur Übersicht](../README.de.md)
 
-## Werkzeug
+Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn etwas klemmt, feile Grate ab, statt fester zu drücken.
 
-- Lötkolben mit Spitze für M8-Einschmelzhülsen
-- Säge und Feile für die Gewindestange
-- Zange oder Schraubenschlüssel 8 mm
-- 2 Schraubenschlüssel oder Zangen bis 16 mm
-- Breiter Schlitzschraubendreher
-- Lineal
-- Computer mit Arduino IDE
-- Handy mit Browser
-- Messschieber
+**Werkzeug:** Lötkolben (am besten mit Spitze für M8-Hülsen), Säge und Feile für die Gewindestange, Schraubenschlüssel 13 mm und 8 mm, breiter Schlitzschraubendreher, Lineal.
 
-## Schritte
+**Gut zu wissen:** Das Ende mit dem Scharnier ist das Nordende, dort steht NORD.
 
-### 1. Gedruckte Gewinde gängig machen
+![Alle Hauptteile](images/tracker.de.png)
 
-- Schrauben liegend auf der flachen Seite drucken, Schichthöhe 0,12 mm, 100 % Füllung. Ist im Druckfile eingestellt.
-- Alle gedruckten Gewinde fetten. Gegen Verschleiß je einen Satz gedruckte Schrauben und Zapfen als Ersatz mitdrucken.
-- Klemmt etwas, Grate abfeilen, nicht mit Gewalt drehen.
-- Motor und Platinen sind nachgemessen. Geschätzt sind noch die Höhen von ESP32 und Treiberplatine mit Kabeln.
+## Teile vorbereiten
 
-### 2. M8-Einschmelzhülsen in beide Sterngriffe einschmelzen
+1. **Säubern und fetten.** Grate an allen gedruckten Gewinden entfernen und etwas Fett auftragen. Jede Schraube einmal ein- und ausdrehen.
+2. **Messinghülsen in die zwei Sterngriffe drücken.** Lötkolben auf etwa 230 °C stellen. Hülse auf die offene Seite setzen, nicht auf die Seite mit dem schmalen Bund. Langsam und gerade hineindrücken, bis sie knapp unter der Oberfläche sitzt. **Sie wird sehr heiß.** Abkühlen lassen und prüfen, ob sich eine M8-Schraube von Hand eindrehen lässt.
+3. **Gewindestange kürzen** auf 106 mm. Beide Enden glatt feilen und prüfen, ob die M5-Mutter von Hand über die ganze Stange läuft.
 
-- Lötkolben auf etwa 230 °C. Hülse von der offenen Oberseite aufsetzen, nicht von der Seite mit dem schmalen Bund. Langsam und gerade hineindrücken, bis sie knapp unter der Oberfläche sitzt.
-- Ganz abkühlen lassen, sie wird sehr heiß. Danach muss eine M8-Schraube von Hand leicht durchlaufen.
-- Hülse schief? Nur den Griff neu drucken.
+## Unterer und oberer Arm
 
-### 3. M8-Mutter für das Stativ in den unteren Arm legen
+4. **Stativmutter.** Große Scheibe in die runde Tasche im unteren Arm legen, darauf die M8-Mutter, darüber den gedruckten Mutternhalter. Seine zwei Nasen passen in die Nuten. Nasen mit wenig Sekundenkleber sichern, keiner ins Gewinde. Die Mutter steht etwa 3 mm über, das ist richtig.
+5. **Oberer Arm.** Von beiden Seiten je eine große Buchse bis zum Anschlag ins Scharnier drücken. Eine M8 × 30 von unten durch das Loch in der Mitte stecken. Mach das jetzt, später kommst du kaum noch heran.
+6. **Scharnier.** Arme zusammensetzen und die lange M8-Schraube durch das Scharnier stecken. Zwei Muttern aufdrehen. Die erste so weit, dass nichts wackelt und der Arm trotzdem von selbst zufällt. Die zweite fest gegen die erste drehen.
 
-- Große Scheibe flach in die Tasche legen, Mutter darauf, Mutternhalter darüber: Seine Nasen greifen in die zwei Nuten.
-- Die Mutter steht etwa 3 mm über den Arm, das ist richtig so.
-- Halter mit wenig Sekundenkleber an den Nasen sichern. Kein Kleber ins Gewinde.
+## Antrieb
 
-### 4. Buchsen und Schwenkschraube in den oberen Arm
+7. **Lagerblock.** Beide kleinen Buchsen nacheinander von oben in den Block drücken. Bohrung leicht fetten.
+8. **Stange.** Erste gedruckte Stellmutter auf die Stange drehen, 7 mm vom unteren Ende. Stange von unten durch die Buchsen stecken. Zweite Mutter von oben leicht gegen den Block drehen.
+9. **Mutternblock.** M5-Mutter flach in die seitliche Tasche schieben, bis ihr Loch mittig steht. Kein Kleber. Stange fetten und den Block von oben aufdrehen, die dicke Seite (6 mm) nach oben. Er muss mit zwei Fingern leicht über die ganze Stange laufen. Etwas Spiel nach oben und unten ist in Ordnung.
+10. **Endkappe.** Oben auf die Stange drehen und mit Sekundenkleber sichern. Sie verhindert, dass die Arme zu weit aufgehen.
+11. **Kupplung.** Einen Tropfen Sekundenkleber ins runde Loch geben, nicht in den Schlitz. Unten auf die Stange drehen und gegen die Mutter festziehen.
+12. **Motor.** Die flache Motorwelle in den Schlitz der Kupplung führen. Das Kabel zeigt vom Scharnier weg. Motor hochschieben, bis beide Federarme unter seinen Laschen einrasten.
+13. **Antrieb in die Arme setzen.** Arme schließen und den Antrieb von unten durch beide Schlitze schieben. Die vier Drehzapfen mit dem Schraubendreher eindrehen, bis sie bündig sind. Beide Blöcke müssen noch frei kippen.
 
-- Je eine große Gleitbuchse von vorn und hinten bis zum Anschlag eindrücken.
-- Eine M8 × 30 aus Metall als Schwenkschraube jetzt von unten durchstecken: Später kommst du schlecht heran.
-- Der Kugelkopf-Einsatz bleibt für später in seiner Tasche neben dem Pfeil.
+## Elektronik
 
-### 5. Scharnier mit der langen Schraube verbinden
+Lade vorher das [Programm](software.de.md) auf den ESP32.
 
-- Lange M8-Schraube von vorn durchstecken, zwei Muttern aufdrehen.
-- Die erste so weit, dass nichts wackelt und der Arm noch von selbst zufällt. Die zweite fest dagegen kontern.
+14. **Sechs Kabel am ESP32 anstecken**, wie in der [Verkabelung](wiring.de.md) gezeigt.
+15. **Platinen ins Gehäuse.** ESP32 mit den Stiften nach oben: USB-Kante unter die zwei kleinen Nasen schieben, das andere Ende auf die zwei Zapfen legen und in den Haken drücken. Treiberplatine senkrecht in die Nuten schieben, Bauteile zum ESP32, Stifte IN1 bis IN4 oben auf der USB-Seite. Klares Fenster in die Führung an der Seitenwand schieben.
+16. **Treiberplatine und Motor anschließen**, USB-Kabel abgezogen. Das Motorkabel seitlich am Motor vorbeilegen und eine Schlaufe lassen, denn der Motor kippt etwas mit.
+17. **Gehäuse schließen.** Kabel nach innen legen, nichts darf den Motor berühren. Die vier Zungen durch den unteren Arm drücken, bis sie einrasten. Zum Öffnen die Zungen nacheinander nach außen ziehen.
 
-### 6. Zwei kleine Buchsen in den Lagerblock
+## Kamera
 
-- Beide übereinander von oben, bis auf den Bund. Bohrung leicht fetten.
+![Die Kameraplattform von vorn und von unten](images/camera-platform.png)
 
-### 7. Gewindestange einsetzen und kontern
+18. **Kamerahalter.** Auf die Schraube im oberen Arm setzen und einen Sterngriff von Hand festdrehen.
+19. **Kameraplattform.** An den Halter halten. Eine M8 × 30 von innen durch beide stecken, der Kopf sitzt in der Sechskant-Tasche. Den zweiten Sterngriff von Hand festdrehen.
+20. **Kameraschraube.** 1/4-Zoll-Schraube in den kleinen Griff stecken und den Kopf in der Tasche festkleben. Trocknen lassen.
+21. **Kamera befestigen.** Schraube von unten durch das Langloch stecken, Kamera aufsetzen und von Hand festdrehen. Die Schraube ragt etwa 4,5 mm in die Kamera. **Nimm keine längere Schraube**, sie kann die Kamera beschädigen. Wird die Schraube fest, bevor der Griff die Plattform berührt, hör sofort auf.
+22. **Fangschnur.** Durch das Loch am freien Ende der Plattform ziehen, an die Trageöse der Kamera und an das Stativ binden. Lang genug lassen, damit sich die Kamera drehen kann.
 
-- Stange auf 106 mm kürzen, Enden sauber entgraten und fetten.
-- Die Stange schneidet sich ihr Gewinde in die gedruckten Muttern: gerade ansetzen, langsam drehen.
-- Erste Mutter 7 mm vom unteren Ende, Stange von unten durch die Buchsen. Zweite Mutter von oben leicht dagegen.
+*Deine Kamera sitzt auf einer Prismenschiene? Nimm statt der Schritte 19 bis 21 die [Schienenhalterung](rail-mount.de.md).*
 
-### 8. M5-Mutter in den Mutternblock schieben
+## Erster Start
 
-- Normale Sechskantmutter M5, 4 bis 4,7 mm dick. Vorher prüfen, dass sie von Hand leicht über die ganze Stange läuft.
-- Mutter flach in die seitliche Tasche schieben, bis ihr Loch mittig unter dem Loch im Block steht. Kein Kleber.
-- Etwas Spiel nach oben und unten ist richtig: Das Gewicht des Arms drückt den Block immer auf die Mutter.
+Mach das zu Hause, nicht im Dunkeln.
 
-### 9. Mutternblock aufdrehen, Endkappe sichern
+23. **Am Stativ befestigen.** Eine M8 × 30 von unten durch die Stativplatte stecken und eindrehen, bis sie oben aus der Mutter schaut. Keine längere Schraube, sie stößt sonst an den oberen Arm. Mit kurzem Schlüssel handfest anziehen, nicht zu stark: Der Kunststoff kann zerdrückt werden.
+24. **Verbinden.** Powerbank anstecken. Das Licht blinkt schnell. Handy mit dem WLAN **StarTracker** verbinden und `http://192.168.4.1` öffnen.
+25. **Richtung prüfen.** Auf **¼ Umdrehung auf** tippen. Der obere Arm muss sich heben. Senkt er sich, auf **Drehrichtung umkehren** tippen.
+26. **Startposition einstellen.** Mit **auf** und **zu** den Spalt zwischen den Armen vorn auf 10 mm bringen. Dann auf **Zugeklappt: Null setzen** tippen. Finger aus dem Spalt.
+27. **Testen.** Auf **Nachführen** tippen und eine Stunde laufen lassen, dann **Zurückspulen**. Danach den Motor fühlen: Warm ist in Ordnung. Ist er zu heiß zum Anfassen, Stecker ziehen und nicht benutzen.
 
-- Block mit der eingelegten M5-Mutter von oben auf die gefettete Stange drehen, die dicke Seite über der Tasche (6 mm) nach oben. Die Stange hält die Mutter danach in der Tasche.
-- Einmal über die ganze Länge drehen: Er muss mit zwei Fingern leicht laufen. Klemmt er, Stange und Mutter auf Grate prüfen.
-- Dicht über den Lagerblock stellen.
-- Endkappe ganz aufdrehen und mit Sekundenkleber sichern: Sie ist der Endanschlag.
+Die Startposition musst du nur neu einstellen, wenn der Strom bei laufendem Motor ausfällt oder du die Drehrichtung umkehrst.
 
-### 10. Kupplung auf die Stange schrauben
+## Wenn etwas nicht klappt
 
-- Einen Tropfen Sekundenkleber ins runde Loch, nicht in den Schlitz.
-- Von unten aufdrehen und gegen die Mutter darüber festziehen (16 mm oder Zange).
+| Problem | Das hilft |
+|---|---|
+| Gar kein Licht | USB-Kabel, Powerbank sowie 5V und GND prüfen |
+| Die Powerbank schaltet sich ab | Du brauchst ein Modell, das auch bei kleinen Geräten anbleibt |
+| Der Motor brummt, dreht aber nicht | Reihenfolge der vier Kabel IN1 bis IN4 prüfen |
+| „Nachführen“ tut nichts | Zuerst die Startposition einstellen |
+| Die Kamera sinkt langsam ab | Beide Griffe von Hand nachziehen. Kunststoff gibt mit der Zeit nach, mach das also vor jeder Nacht |
+| Die Arme klemmen | Anhalten, Scharniermuttern etwas lösen und die Stange fetten |
 
-### 11. Motor unter den Block klicken
+## Optional: Kugelkopf
 
-- Welle in den Schlitz der Kupplung führen, dabei die Stange drehen. Kabel zeigt nach vorn, weg vom Scharnier.
-- Hochschieben, bis beide Federarme unter die Motorlaschen schnappen. Die Stifte müssen in den Löchern der Laschen sitzen.
-- Lösen: beide Arme leicht nach außen biegen.
-
-### 12. Antrieb in beide Arme einsetzen
-
-- Arme zuklappen, Antrieb von unten durch beide Schlitze schieben. Passen die Löcher nicht, den oberen Block auf der Stange verdrehen.
-- Vier Drehzapfen mit dem Schlitzschraubendreher eindrehen, bis sie bündig sind.
-- Beide Blöcke müssen noch frei kippen.
-
-### 13. ESP32 programmieren
-
-- Am besten vor dem Drucken des Gehäuses.
-- startracker_esp32.ino in der Arduino IDE öffnen, dazu das Boardpaket „esp32“ von Espressif installieren. Oben im Programm ein eigenes WLAN-Passwort eintragen.
-- Board „ESP32 Dev Module“ und den USB-Anschluss wählen, dann hochladen.
-- Aufdruck an den zwei Tastern lesen: BOOT liegt auf der Seite gegenüber der 5V-Reihe, 3,5 mm von der USB-Kante. Danach richtet sich die Taste im Gehäuse.
-
-### 14. Platinen und Fenster ins Gehäuse einsetzen
-
-- Sechs Kabel zuerst am ESP32 anstecken, alle in einer Reihe. Von der USB-Seite gezählt: 5V ist Stift 1, GND Stift 6, dann 27, 26, 25, 33 auf 9 bis 12.
-- Vorsicht: Der Stift direkt neben 5V heißt CMD und ist nicht GND.
-- ESP32 mit den Stiften nach oben: USB-Kante schräg unter die zwei Nasen schieben, anderes Ende auf die zwei Zapfen setzen und in den Haken drücken.
-- Treiberplatine senkrecht in die Nuten schieben, Bauteile zum ESP32, Stifte IN1 bis IN4 zur USB-Seite und oben, + und − unten.
-- Klare Scheibe von oben in die Führung an der Seitenwand schieben. Kein Kleber nötig, die Deckplatte hält sie.
-
-### 15. Kabel ohne Strom verbinden
-
-- USB-Kabel abziehen. Gehäuse dicht unter den Arm halten oder den Tracker auf die Seite legen.
-- 5V an + und GND an − der Treiberplatine. Nicht vertauschen.
-- 33 an IN1, 25 an IN2, 26 an IN3, 27 an IN4.
-- Motorstecker in die weiße Buchse. Kabel seitlich am Motor vorbei legen, mit Schlaufe: Der Motor kippt mit.
-
-### 16. Gehäuse unter den Arm klicken
-
-- Kabel nach innen legen, nichts einklemmen, nichts am Motor schleifen lassen.
-- Vier Zungen durch die Aussparungen der Deckplatte schieben, bis sie einrasten. Die Platte hält die Treiberplatine fest.
-- Öffnen ohne Werkzeug: Zungen nacheinander leicht nach außen ziehen.
-- Arm ganz öffnen und schließen: Der Motor darf nirgends anstoßen.
-
-### 17. Drehrichtung und Nullpunkt einstellen
-
-- Powerbank anstecken. Handy mit dem WLAN „StarTracker“ verbinden und http://192.168.4.1 öffnen.
-- „¼ Umdrehung auf“: Der Arm muss sich heben. Sonst „Drehrichtung umkehren“.
-- Mit „auf“ und „zu“ vorn 10 mm Luft zwischen den Armen einstellen, dann „Null setzen“.
-- Finger aus dem Spalt: Der Motor bleibt nicht von selbst stehen.
-
-### 18. Taste und Leuchtfenster testen
-
-- Erst nach „Null setzen“ testen, denn vorher startet der Motor per Taste nicht. Die Taste liegt unten am Gehäuse neben der USB-Buchse, mit fühlbarem Ring. Beim Drücken oben am Arm gegenhalten.
-- Kurz drücken: Start oder Stopp. 2 Sekunden halten: Zurückspulen. Läuft der Motor, stoppt ihn jeder Druck sofort. Finger aus dem Spalt, wenn sich etwas bewegt.
-- Fenster an der Seite: kurzer Blitz alle 3 s = bereit, schnelles Blinken = Nullpunkt fehlt, Dauerlicht = Motor läuft, dunkel = kein Strom.
-- Bleibt alles dunkel, Stromkabel und Powerbank prüfen.
-- Das Gehäuse hat keine Lüftung: Nach der ersten Stunde fühlen, ob der Motor nur warm ist. Ist er zu heiß zum Anfassen, abschalten.
-- Reagiert die Taste nicht oder startet der ESP32 neu, stimmt ihre Lage nicht: Taster nachmessen und im Gehäuse anpassen.
-
-### 19. Kamerahalter auf den oberen Arm setzen
-
-- Halter auf die Schwenkschraube setzen, Sterngriff handfest drehen, nie mit Zange oder Schlüssel.
-- Die Metallschraube hält mehr aus als das Druckteil: Zu fest zieht es die Hülse aus dem Griff oder quetscht den Halter.
-
-### 20. Kameraplattform an den Halter schrauben
-
-- Plattform an die Wange halten, eine M8 × 30 von innen durch beide stecken. Der Kopf sitzt verdrehsicher in der Sechskant-Tasche.
-- Sterngriff außen handfest drehen.
-
-### 21. Kamera auf die Plattform schrauben
-
-- Schraube 1/4 Zoll × 3/4 Zoll (19 mm) in den kleinen Griff stecken, Kopf mit etwas Sekundenkleber in die Sechskant-Tasche. Trocknen lassen.
-- Von unten durch das Langloch stecken, Kamera aufsetzen und handfest drehen. Die Schraube ragt etwa 4,5 mm in die Kamera. Keine längere nehmen: Sie kann das Gewinde der Kamera beschädigen.
-- Sitzt die Kamera schon fest, bevor der Griff die Plattform berührt, sofort aufhören.
-- Fangschnur durch das Loch am freien Ende der Plattform und an den Trageriemen der Kamera binden, das andere Ende an das Stativ. Lang genug zum Schwenken.
-- Kunststoff gibt nach: vor jeder Nacht nachziehen.
-
-### 22. Sucherfuß messen, dann den Halter drucken
-
-- Leuchtpunktsucher vom Teleskop nehmen. Mit dem Messschieber am Fuß messen: Breite an der breitesten Stelle, Breite an der schmalsten, Höhe der Schräge, Länge.
-- Im Teil „Sucherhalter“ Breite und Höhe eintragen. Schräge = Winkel, dessen Tangens (breit − schmal) ÷ 2 ÷ Höhe ist. 32,5 mm, 7 mm und 20° sind nur geschätzt.
-- Der Fuß darf bis 37 mm lang sein, längere stehen vorn über. Sitzt er zu stramm oder zu lose, nur diesen kleinen Halter neu drucken, der Arm bleibt.
-
-### 23. Sucherhalter auf den unteren Arm schieben
-
-- Von der Nordseite auf die Schiene neben dem Peilrohr schieben, bis zum Anschlag.
-- Untere M8-Schraube handfest eindrehen, bis nichts mehr wackelt.
-
-### 24. Leuchtpunktsucher einsetzen und sichern
-
-- Klemmschraube weit herausdrehen. Sucher von der Nordseite einschieben, Scheibe nach Norden, bis zum Anschlag.
-- Klemmschraube nur mit zwei Fingern anziehen, dann am Sucher rütteln. Nie mit Zange: Sie drückt sonst Dellen in den Fuß.
-- Schnur durch das Loch im Halter, um den Sucher und um das Peilrohr binden. Sie soll ihn auffangen, falls ein Druckteil bricht.
-
-### 25. Auf dem Stativ zum Polarstern ausrichten
-
-- M8 × 30 von unten durch die Halteplatte in den Arm drehen, bis sie oben aus der Mutter schaut. Keine längere Schraube: Sie stößt an den oberen Arm.
-- Mit kurzem Schlüssel handfest anziehen, höchstens 2,5 Nm. Zu viel Kraft zerdrückt den Kunststoff.
-- Eine Stativplatte bis 55 × 75 mm passt längs und quer, wenn die Schraube in ihrer Mitte sitzt. Der Stativkopf darf das Gehäuse beim Neigen nicht berühren. Kopf auf deinen Breitengrad neigen.
-- Pfeil NORD nach Norden. Mit dem Leuchtpunkt den Polarstern suchen, dann durch die kleine Öffnung des Peilrohrs schauen und ihn in die Mitte stellen.
-- Erst danach die Kamera auf das Motiv richten. Sucher ausschalten, sonst ist die Batterie bald leer.
-
-### 26. Leuchtpunkt einmal auf das Peilrohr einstellen
-
-- Einen weit entfernten Punkt, mindestens einige hundert Meter, oder den Polarstern in die Mitte des Peilrohrs stellen. Nie auf die Sonne zielen. Stativ festklemmen.
-- Nur an den zwei Stellschrauben des Suchers drehen, bis der Punkt auf derselben Stelle steht. Danach noch einmal durch das Peilrohr prüfen.
-- Der Punkt ist dann so genau wie das Peilrohr, nicht genauer. Nach jedem Abnehmen des Suchers kurz nachprüfen. Danach ausschalten.
-
-### 27. Nachführen mit Taste oder Handy
-
-- USB-C-Kabel mit einer Schlaufe an der Fangschnur sichern, Powerbank an das Stativ hängen.
-- Taste kurz drücken oder am Handy „Nachführen“, kurz warten, dann die Kamera auslösen.
-- Nach 59 Umdrehungen, knapp einer Stunde, stoppt der Motor. Zurückspulen dauert etwa 6 Minuten. Dabei Finger aus dem Spalt: Die Arme schließen langsam, aber mit Kraft.
-- Ausschalten: erst stoppen, dann das USB-Kabel ziehen. Sonst muss Null neu gesetzt werden.
-- Bei Regen oder starkem Tau abbauen: Das Gehäuse ist nicht wasserdicht.
-
-### 28. Später: Kugelkopf statt Kamerahalter
-
-- Optional, für Systemkamera oder leichte DSLR bis etwa 700 g samt Objektiv.
-- Halter und M8-Schwenkschraube abnehmen. Einsatz aus der Tasche drücken und von unten in die Schwenkbohrung stecken.
-- Metallschraube 1/4 Zoll-20 × 16 mm von unten, Kugelkopf von oben aufdrehen. Fangschnur an den Kameragurt.
+Mit dem Einsatz von Druckplatte 9 kannst du einen Kugelkopf mit 1/4-Zoll-Gewinde direkt auf den oberen Arm setzen, für zusammen bis etwa 700 g (Kamera, Objektiv und Kugelkopf). Kamerahalter und dessen M8-Schraube abnehmen, den Einsatz von unten in das Loch stecken und eine Sechskantschraube 1/4 Zoll-20 × 16 mm verwenden.

@@ -1,6 +1,6 @@
 # Software guide
 
-[← Back to the overview](../README.md)
+**English** · [Deutsch](software.de.md) · [← Back to the overview](../README.md)
 
 You do this once. You need a computer and a USB-C cable that can carry data, not only power.
 

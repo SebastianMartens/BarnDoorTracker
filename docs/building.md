@@ -1,6 +1,6 @@
 # Building guide
 
-[← Back to the overview](../README.md) · [Diese Anleitung auf Deutsch](building.de.md)
+**English** · [Deutsch](building.de.md) · [← Back to the overview](../README.md)
 
 Read each step completely before you start it. Nothing here needs force: if something gets stuck, remove burrs with a file instead of pushing harder.
 
