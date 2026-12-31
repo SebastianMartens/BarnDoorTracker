@@ -18,7 +18,7 @@ The tracker is a [barn door mount](https://en.wikipedia.org/wiki/Barn_door_track
 | `firmware/startracker_esp32/` | Arduino program for the ESP32, including the phone page |
 | `docs/` | Guides and pictures |
 
-In `cad/`, `main.asm.txt` is the version with the 1/4" platform and `rail.asm.txt` the one with the rail mount. Both share all other parts. Names inside the model and the firmware are German. The camera in the model is a neutral placeholder.
+In `cad/`, `main.asm.txt` is the version with the 1/4" platform and `rail.asm.txt` the one with the rail mount. Both share all other parts. Names inside the model are German, the firmware is in English. The camera in the model is a neutral placeholder.
 
 ## Calculated load tests
 
