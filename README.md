@@ -6,7 +6,7 @@
 
 The Earth turns, so stars become short lines in long exposures. This little device slowly turns your camera along with the sky, so the stars stay points. You 3D print most of it, add a few screws and a small motor, and control it with your phone.
 
-![The star tracker with all its main parts labelled](docs/images/tracker.png)
+![The star tracker with all its main parts labelled, and the control button on the underside of the box](docs/images/tracker.png)
 
 > **This is a prototype.** Motor, electronics and phone page have been tested on the bench. The complete tracker has not been tested under the night sky yet, and the camera platform has not been printed yet. How much it can carry is calculated, not measured. Please have someone with technical experience check the design before you use it, and always tie your camera to the tripod with the safety cord.
 
@@ -73,7 +73,7 @@ The page is dark red so it doesn't spoil your night vision.
 | Set start position | Save the current position as the start |
 | Reverse motor direction | Make the motor turn the other way |
 
-**No phone at hand?** Use the button on the bottom of the box. Press it briefly to start or stop, hold it for 2 seconds to rewind.
+**No phone at hand?** Use the control button on the bottom of the box, shown in the [main picture](docs/images/tracker.png). Press it briefly to start or stop, hold it for 2 seconds to rewind (the lettering "ZURÜCK" is German for "back").
 
 **What the light says:** a short flash every 3 seconds means ready, fast blinking means the start position is missing, steady means the motor is running.
 

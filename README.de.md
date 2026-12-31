@@ -6,7 +6,7 @@
 
 Die Erde dreht sich. Deshalb werden Sterne auf lang belichteten Fotos zu kurzen Strichen. Dieses kleine Gerät dreht deine Kamera langsam mit dem Himmel mit, und die Sterne bleiben Punkte. Das meiste kommt aus dem 3D-Drucker, dazu ein paar Schrauben und ein kleiner Motor. Gesteuert wird mit dem Handy.
 
-![Der Star Tracker mit allen beschrifteten Hauptteilen](docs/images/tracker.de.png)
+![Der Star Tracker mit allen beschrifteten Hauptteilen und der Bedientaste an der Unterseite des Gehäuses](docs/images/tracker.de.png)
 
 > **Das ist ein Prototyp.** Motor, Elektronik und Handyseite sind auf dem Tisch getestet. Der ganze Tracker war noch nicht unter dem Nachthimmel im Einsatz, und die Kameraplattform wurde noch nicht gedruckt. Wie viel er trägt, ist berechnet, nicht gemessen. Lass den Entwurf vor dem Einsatz von jemandem mit technischer Erfahrung prüfen und sichere die Kamera immer mit der Fangschnur am Stativ.
 
@@ -73,7 +73,7 @@ Die Seite ist auf Englisch und dunkelrot, damit deine Augen an die Dunkelheit ge
 | Set start position | Startposition speichern |
 | Reverse motor direction | Motor andersherum laufen lassen |
 
-**Kein Handy dabei?** Nimm die Taste unten am Gehäuse. Kurz drücken startet oder stoppt, 2 Sekunden halten spult zurück.
+**Kein Handy dabei?** Nimm die Bedientaste unten am Gehäuse, zu sehen im [Hauptbild](docs/images/tracker.de.png). Kurz drücken startet oder stoppt, 2 Sekunden halten spult zurück.
 
 **Was das Licht sagt:** Ein kurzer Blitz alle 3 Sekunden heißt bereit, schnelles Blinken heißt, die Startposition fehlt, Dauerlicht heißt, der Motor läuft.
 
