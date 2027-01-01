@@ -5,9 +5,10 @@ part "Sechskantmutter M5" {
   bought
   designation "Sechskantmutter M5, DIN 934 / ISO 4032, verzinkt"
   // DIN 934 ist 4 mm dick, ISO 4032 bis 4,7 mm. Die Tasche nimmt beide
+  param height = 4 mm in 4..4.7 mm "Hoehe der Mutter"
   let c = 4 mm / cos(30 deg)
   sketch plan on xy { hex = polygon([[c, 0], [c / 2, 4 mm], [-c / 2, 4 mm], [-c, 0], [-c / 2, -4 mm], [c / 2, -4 mm]]) }
-  nut = extrude(plan, 4 mm)
+  nut = extrude(plan, height)
   bore = hole(nut.top, at: [0, 0], d: 5 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

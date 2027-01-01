@@ -25,10 +25,10 @@ Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn et
 ## Antrieb
 
 7. **Lagerblock.** Beide kleinen Buchsen nacheinander von oben in den Block drücken. Bohrung leicht fetten.
-8. **Stange.** Erste gedruckte Stellmutter auf die Stange drehen, 7 mm vom unteren Ende. Stange von unten durch die Buchsen stecken. Zweite Mutter von oben leicht gegen den Block drehen.
-9. **Mutternblock.** M5-Mutter flach in die seitliche Tasche schieben, bis ihr Loch mittig steht. Kein Kleber. Stange fetten und den Block von oben aufdrehen, die dicke Seite (6 mm) nach oben. Er muss mit zwei Fingern leicht über die ganze Stange laufen. Etwas Spiel nach oben und unten ist in Ordnung.
+8. **Stange.** Eine normale M5-Mutter auf die Stange drehen, bis unter ihr 7 mm Stange herausschauen. Stange von unten durch die Buchsen stecken. Die M5-Sicherungsmutter von oben aufdrehen, Kunststoffring nach oben. Sie geht schwer: Halte die Stange am oberen Ende mit zwei gegeneinander gedrehten M5-Muttern fest, nicht mit der Zange am Gewinde. Nur so fest drehen, dass nichts wackelt und sich die Stange noch leicht mit den Fingern dreht.
+9. **Mutternblock.** Eine normale M5-Mutter (keine Sicherungsmutter, sie würde den Motor bremsen) flach in die seitliche Tasche schieben, bis ihr Loch mittig steht. Kein Kleber. Stange fetten und den Block von oben aufdrehen, die dicke Seite (6 mm) nach oben. Er muss mit zwei Fingern leicht über die ganze Stange laufen. Etwas Spiel nach oben und unten ist in Ordnung.
 10. **Endkappe.** Oben auf die Stange drehen und mit Sekundenkleber sichern. Sie verhindert, dass die Arme zu weit aufgehen.
-11. **Kupplung.** Einen Tropfen Sekundenkleber ins runde Loch geben, nicht in den Schlitz. Unten auf die Stange drehen und gegen die Mutter festziehen.
+11. **Kupplung.** Einen Tropfen Sekundenkleber ins runde Loch geben, nicht in den Schlitz. Unten auf die Stange drehen und gegen die Mutter festziehen. Noch einmal prüfen, dass sich die Stange leicht dreht und nichts wackelt.
 12. **Motor.** Die flache Motorwelle in den Schlitz der Kupplung führen. Das Kabel zeigt vom Scharnier weg. Motor hochschieben, bis beide Federarme unter seinen Laschen einrasten.
 13. **Antrieb in die Arme setzen.** Arme schließen und den Antrieb von unten durch beide Schlitze schieben. Die vier Drehzapfen mit dem Schraubendreher eindrehen, bis sie bündig sind. Beide Blöcke müssen noch frei kippen.
 

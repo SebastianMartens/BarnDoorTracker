@@ -1,0 +1,14 @@
+partdown 3
+part "Sicherungsmutter M5" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Sicherungsmutter M5 mit Kunststoffring, DIN 985, verzinkt"
+  sketch plan on xy { hex = ngon(6, across: 8 mm) }
+  nut = extrude(plan, 3.6 mm)
+  // Kragen mit dem Kunststoffring, er zeigt nach oben
+  sketch collar_plan on nut.top { ring = circle(d: 7.4 mm) }
+  collar = extrude(collar_plan, 1.4 mm)
+  bore = hole(nut.bottom, at: [0, 0], d: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

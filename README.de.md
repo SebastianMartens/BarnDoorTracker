@@ -29,7 +29,8 @@ Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet.
 | 1 | **ESP32 NodeMCU**, USB-C, 38 Stifte | Der kleine Computer |
 | 6 | Jumper-Kabel, Buchse auf Buchse, 10 cm | Verbinden die beiden Platinen |
 | 1 | Gewindestange M5, gerade, auf 106 mm gekürzt | Öffnet die Arme |
-| 1 | Sechskantmutter M5 | Läuft auf der Stange |
+| 4 | Sechskantmuttern M5 | Eine läuft auf der Stange, eine sitzt unter dem Lagerblock, zwei helfen nur beim Zusammenbau |
+| 1 | Sicherungsmutter M5 mit Kunststoffring | Über dem Lagerblock |
 | 3 | Sechskantschraube M8 × 30, Gewinde bis zum Kopf | Stativ, Drehgriff, Neigegriff |
 | 1 | Sechskantmutter M8 | Stativ |
 | 1 | Große Unterlegscheibe M8, 24 mm breit, 2 mm dick | Stativ |

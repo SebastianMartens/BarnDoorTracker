@@ -27,7 +27,6 @@
     "print_screw.part",
     "print_nut.part",
     "pivot_pin.part",
-    "nut.part",
     "cap_nut.part",
     "bearing.part",
     "ball_insert.part",
@@ -45,6 +44,10 @@
     "window.part"
    ],
    "note": "Nur für das klare Fenster, etwa {parts.mass as mass}."
+  },
+  {
+   "name": "2 normale M5-Muttern als Montagehilfe",
+   "note": "Damit hältst du die Stange fest, während du die Sicherungsmutter aufdrehst. Danach kommen sie wieder ab."
   },
   {
    "name": "Fett",
@@ -245,8 +248,8 @@
    ]
   },
   {
-   "title": "Gewindestange einsetzen und kontern",
-   "note": "Stange auf {rod.length as length} kürzen, Enden sauber entgraten und fetten.\nDie Stange schneidet sich ihr Gewinde in die gedruckten Muttern: gerade ansetzen, langsam drehen.\nErste Mutter 7 mm vom unteren Ende, Stange von unten durch die Buchsen. Zweite Mutter von oben leicht dagegen.",
+   "title": "Gewindestange mit zwei Metallmuttern einsetzen",
+   "note": "Stange auf {rod.length as length} kürzen, Enden sauber entgraten und fetten.\nNormale M5-Mutter aufdrehen, bis unter ihr 7 mm Stange herausschauen. Stange von unten durch die Buchsen stecken.\nSicherungsmutter von oben aufdrehen, Kunststoffring nach oben. Sie geht schwer: Stange am oberen Ende mit zwei gekonterten M5-Muttern halten, nicht mit der Zange am Gewinde.\nNur so fest, dass nichts wackelt und die Stange sich leicht mit den Fingern dreht. Nach der Kupplung noch einmal prüfen.",
    "moves": [
     {
      "add": "rod",
@@ -258,7 +261,7 @@
      ]
     },
     {
-     "add": "rod_nut[0]",
+     "add": "rod_nut",
      "on": "rod",
      "from": [
       0.061,
@@ -269,7 +272,7 @@
      "with": "wrench"
     },
     {
-     "add": "rod_nut[1]",
+     "add": "lock_nut",
      "on": "rod",
      "from": [
       -0.061,
@@ -283,7 +286,7 @@
   },
   {
    "title": "M5-Mutter in den Mutternblock schieben",
-   "note": "Normale Sechskantmutter M5, 4 bis 4,7 mm dick. Vorher prüfen, dass sie von Hand leicht über die ganze Stange läuft.\nMutter flach in die seitliche Tasche schieben, bis ihr Loch mittig unter dem Loch im Block steht. Kein Kleber.\nEtwas Spiel nach oben und unten ist richtig: Das Gewicht des Arms drückt den Block immer auf die Mutter.",
+   "note": "Normale Sechskantmutter M5, 4 bis 4,7 mm dick, keine Sicherungsmutter: Sie würde den Motor bremsen. Vorher prüfen, dass sie von Hand leicht über die ganze Stange läuft.\nMutter flach in die seitliche Tasche schieben, bis ihr Loch mittig unter dem Loch im Block steht. Kein Kleber.\nEtwas Spiel nach oben und unten ist richtig: Das Gewicht des Arms drückt den Block immer auf die Mutter.",
    "moves": [
     {
      "on": "nutblock"

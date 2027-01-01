@@ -25,10 +25,10 @@ Read each step completely before you start it. Nothing here needs force: if some
 ## Drive
 
 7. **Bearing block.** Push both small bushings into the block from above, one after the other. Grease the hole lightly.
-8. **Rod.** Turn the first printed rod nut onto the rod, 7 mm from the lower end. Push the rod through the bushings from below. Turn the second nut lightly against the block from above.
-9. **Nut block.** Slide the M5 nut flat into the side pocket until its hole lines up. No glue. Grease the rod and turn the block onto it from above, the thick side (6 mm) facing up. It must run easily with two fingers along the whole rod. A little play up and down is fine.
+8. **Rod.** Turn a normal M5 nut onto the rod until 7 mm of the rod stick out below it. Push the rod through the bushings from below. Turn the M5 lock nut on from above, plastic ring facing up. It turns hard, so hold the rod at its upper end with two spare M5 nuts tightened against each other, not with pliers on the thread. Tighten it only until nothing wobbles and the rod still turns easily with your fingers.
+9. **Nut block.** Slide a normal M5 nut (not a lock nut, it would slow down the motor) flat into the side pocket until its hole lines up. No glue. Grease the rod and turn the block onto it from above, the thick side (6 mm) facing up. It must run easily with two fingers along the whole rod. A little play up and down is fine.
 10. **End cap.** Turn it onto the top of the rod and fix it with super glue. It keeps the arms from opening too far.
-11. **Coupler.** Put one drop of super glue into the round hole, not into the slot. Turn it onto the lower end of the rod and tighten it against the nut.
+11. **Coupler.** Put one drop of super glue into the round hole, not into the slot. Turn it onto the lower end of the rod and tighten it against the nut. Check again that the rod turns easily and nothing wobbles.
 12. **Motor.** Guide the flat motor shaft into the slot of the coupler. The cable points away from the hinge. Push the motor up until both spring arms click under its ears.
 13. **Put the drive into the arms.** Close the arms and push the drive through both slots from below. Turn in the four pivot pins with the screwdriver until they are flush. Both blocks must still tilt freely.
 

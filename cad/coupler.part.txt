@@ -9,7 +9,7 @@ part "Kupplung" {
   param flats = 3.1 mm in 3..3.4 mm "Breite an den Flachseiten"
   param core = 4.5 mm in 4.3..4.7 mm "Kernloch fuer die Gewindestange"
 
-  // Sechskant 16 mm: gegen die Stellmutter darueber kontern
+  // Sechskant 16 mm: gegen die Metallmutter darueber kontern
   sketch plan on xy(-24 mm) { hex = ngon(6, across: 16 mm) }
   body = extrude(plan, 15.3 mm)
   soft = chamfer(edges(body.top, body.sides) + edges(body.bottom, body.sides), 0.6 mm)
