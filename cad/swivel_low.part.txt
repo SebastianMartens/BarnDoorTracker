@@ -24,11 +24,11 @@ part "Lagerblock mit Motorhalter" {
   bearing_seat = hole(body.top, at: [0, 0], d: bearing_d, depth: 10 mm)
   collar = hole(body.top, at: [0, 0], d: 11 mm)
 
-  // Drehpunkte: glatte Loecher fuer M8-Gewindestifte, mit Spiel, damit sie auch gedruckt leicht passen
+  // Drehpunkte: glatte Loecher fuer M5-Gewindestifte, mit Spiel, damit sie auch gedruckt leicht passen
   frame front_side = place(origin: [0, -18 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame back_side = place(origin: [0, 18 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
-  pin_front = hole(front_side, at: [0, 0], d: 8.5 mm, depth: 8 mm)
-  pin_back = hole(back_side, at: [0, 0], d: 8.5 mm, depth: 8 mm)
+  pin_front = hole(front_side, at: [0, 0], d: 5.3 mm, depth: 8 mm)
+  pin_back = hole(back_side, at: [0, 0], d: 5.3 mm, depth: 8 mm)
   // why: zwei M3-Schrauben halten den Motor, duenne Federarme brechen beim Einbau
   sketch screw_plan on xy(-motor_face + 13 mm) { screws = repeat(circle(d: 3.4 mm), at: [[motor_x, -ear_pitch / 2], [motor_x, ear_pitch / 2]]) }
   screw_holes = cut(screw_plan, depth: 13 mm)

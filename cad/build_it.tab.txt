@@ -89,13 +89,13 @@
   "Säge und Feile für die Gewindestange",
   "Zange oder Schraubenschlüssel 8 mm",
   "2 Schraubenschlüssel oder Zangen bis 16 mm",
-  "Innensechskantschlüssel 4 mm für die M8-Gewindestifte",
+  "Innensechskantschlüssel 2,5 mm für die M5-Gewindestifte",
   "Schraubendreher oder Innensechskantschlüssel für die M3-Schrauben",
   "Lineal",
   "Computer mit Arduino IDE",
   "Handy mit Browser",
   "Messschieber",
-  "Bohrer 8,5 mm, nur falls die Gewindestifte klemmen"
+  "Bohrer 5,5 mm, nur falls die Gewindestifte klemmen"
  ],
  "steps": [
   {
@@ -422,7 +422,7 @@
   },
   {
    "title": "Antrieb in beide Arme einsetzen",
-   "note": "Arme zuklappen, Antrieb von unten durch beide Schlitze schieben. Passen die Löcher nicht, den oberen Block auf der Stange verdrehen.\nVier M8-Gewindestifte aus Metall mit dem Innensechskantschlüssel gerade eindrehen, bis sie bündig sind. In neuen Armen schneiden sie ihr Gewinde selbst: etwas Fett, nach jeder Umdrehung kurz zurück.\nPassen die Stifte nicht in den Block, seine zwei Löcher mit 8,5 mm aufbohren.\nBeide Blöcke müssen noch frei kippen.",
+   "note": "Arme zuklappen, Antrieb von unten durch beide Schlitze schieben. Passen die Löcher nicht, den oberen Block auf der Stange verdrehen.\nVier M5-Gewindestifte aus Metall mit dem Innensechskantschlüssel gerade eindrehen, bis sie bündig sind. In neuen Armen schneiden sie ihr Gewinde selbst: etwas Fett, nach jeder Umdrehung kurz zurück.\nPassen die Stifte nicht in den Block, seine zwei Löcher mit 5,5 mm aufbohren. Arme und Blöcke aus der älteren Version brauchen weiter M8 × 16, nicht mischen.\nBeide Blöcke müssen noch frei kippen.",
    "moves": [
     {
      "add": [

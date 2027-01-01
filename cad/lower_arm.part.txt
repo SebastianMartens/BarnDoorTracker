@@ -85,11 +85,11 @@ part "Unterer Arm" {
   // Schlitz fuer den unteren Schwenkblock
   sketch slot_plan on xy(20 mm) { slot = rect(26 mm, 37 mm, center: [px, 0], corner: 2 mm) }
   slot = cut(slot_plan)
-  // why: glatte Loecher, der M8-Gewindestift aus Metall formt sein Gewinde selbst und sitzt dadurch fest
+  // why: glatte Loecher, der M5-Gewindestift aus Metall formt sein Gewinde selbst und sitzt dadurch fest
   frame side_front = place(origin: [px, -28 mm, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
   frame side_back = place(origin: [px, 28 mm, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])
-  pin_front = hole(side_front, at: [0, 0], d: 7.4 mm, depth: 12 mm)
-  pin_back = hole(side_back, at: [0, 0], d: 7.4 mm, depth: 12 mm)
+  pin_front = hole(side_front, at: [0, 0], d: 4.5 mm, depth: 12 mm)
+  pin_back = hole(side_back, at: [0, 0], d: 4.5 mm, depth: 12 mm)
 
   // Stativbefestigung: M8-Schraube von unten durch die Stativplatte, Scheibe und Mutter liegen von oben in der Tasche
   sketch nut_plan on slab.top { round = circle(d: 26 mm, center: [hub_x, 0]) }

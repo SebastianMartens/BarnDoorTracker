@@ -32,7 +32,7 @@ Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet.
 | 3 | Sechskantmuttern M5 | Eine läuft auf der Stange, zwei helfen nur beim Zusammenbau |
 | 2 | Sicherungsmuttern M5 mit Kunststoffring | Unter und über dem Lagerblock |
 | 1 | Unterlegscheibe M5, 10 mm breit | Unter der oberen Sicherungsmutter |
-| 4 | Gewindestifte M8 × 16 mit Innensechskant 4 mm (ohne Kopf) | Auf ihnen kippen die zwei Blöcke des Antriebs |
+| 4 | Gewindestifte M5 × 16 mit Innensechskant 2,5 mm (ohne Kopf) | Auf ihnen kippen die zwei Blöcke des Antriebs |
 | 2 | Schrauben M3 × 12, Kopf höchstens 6 mm breit, mit 2 Muttern M3 | Halten den Motor |
 | 3 | Sechskantschraube M8 × 30, Gewinde bis zum Kopf | Stativ, Drehgriff, Neigegriff |
 | 1 | Sechskantmutter M8 | Stativ |

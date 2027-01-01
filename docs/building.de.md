@@ -4,7 +4,7 @@
 
 Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn etwas klemmt, feile Grate ab, statt fester zu drücken.
 
-**Werkzeug:** Lötkolben (am besten mit Spitze für M8-Hülsen), Säge und Feile für die Gewindestange, Schraubenschlüssel 13 mm und 8 mm, Innensechskantschlüssel 4 mm, Schlüssel oder Schraubendreher für die M3-Schrauben, Lineal.
+**Werkzeug:** Lötkolben (am besten mit Spitze für M8-Hülsen), Säge und Feile für die Gewindestange, Schraubenschlüssel 13 mm und 8 mm, Innensechskantschlüssel 2,5 mm, Schlüssel oder Schraubendreher für die M3-Schrauben, Lineal.
 
 **Gut zu wissen:** Das Ende mit dem Scharnier ist das Nordende, dort steht NORD.
 
@@ -30,7 +30,9 @@ Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn et
 10. **Endkappe.** Oben auf die Stange drehen und mit Sekundenkleber sichern. Sie verhindert, dass die Arme zu weit aufgehen.
 11. **Kupplung.** Mit dem Schlitz voran bis zum Anschlag auf die flache Motorwelle stecken. Kein Kleber. Geht es schwer, den Schlitz mit einer kleinen Feile etwas weiten. Nicht daraufschlagen, das schadet dem Getriebe im Motor.
 12. **Motor.** Die zwei M3-Muttern in die seitlichen Taschen des Lagerblocks schieben. Motor von unten heranführen, das Kabel zeigt vom Scharnier weg. Stange langsam mit den Fingern drehen, bis ihre Mutter in den Sechskant der Kupplung rutscht. Dann liegt der Motor von selbst flach an. Mit den zwei Schrauben M3 × 12 von unten handfest anschrauben. Liegt er nicht flach an, die Stange weiterdrehen und ihn nicht mit den Schrauben heranziehen.
-13. **Antrieb in die Arme setzen.** Arme schließen und den Antrieb von unten durch beide Schlitze schieben. Die vier M8-Gewindestifte mit dem Innensechskantschlüssel eindrehen, bis sie bündig sind. Sie schneiden ihr Gewinde selbst: gerade ansetzen, etwas Fett, nach jeder Umdrehung kurz zurück. Passt ein Stift nicht in einen Block, dessen Loch mit 8,5 mm aufbohren. Beide Blöcke müssen noch frei kippen.
+13. **Antrieb in die Arme setzen.** Arme schließen und den Antrieb von unten durch beide Schlitze schieben. Die vier M5-Gewindestifte mit dem Innensechskantschlüssel eindrehen, bis sie bündig sind. Sie schneiden ihr Gewinde selbst: gerade ansetzen, etwas Fett, nach jeder Umdrehung kurz zurück. Passt ein Stift nicht in einen Block, dessen Loch mit 5,5 mm aufbohren. Beide Blöcke müssen noch frei kippen.
+
+    *Arme aus einer älteren Version gedruckt?* Deren Löcher sind für Gewindestifte M8 × 16 gemacht. Nimm diese, zusammen mit den zwei Blöcken aus derselben Version. Alte und neue Teile hier nicht mischen.
 
 ## Elektronik
 

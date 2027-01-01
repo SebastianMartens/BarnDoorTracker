@@ -41,8 +41,8 @@ part "Oberer Arm" {
   slot = cut(slot_plan)
   frame side_front = place(origin: [px, -28 mm, 12 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame side_back = place(origin: [px, 28 mm, 12 mm], z: [0, 1, 0], x: [1, 0, 0])
-  pin_front = hole(side_front, at: [0, 0], d: 7.4 mm, depth: 12 mm)
-  pin_back = hole(side_back, at: [0, 0], d: 7.4 mm, depth: 12 mm)
+  pin_front = hole(side_front, at: [0, 0], d: 4.5 mm, depth: 12 mm)
+  pin_back = hole(side_back, at: [0, 0], d: 4.5 mm, depth: 12 mm)
 
   // Schwenkschraube der Kamera, Kopf von unten verdrehsicher versenkt
   pan_hole = hole(slab.top, at: [hub_x, 0], d: 8.4 mm)

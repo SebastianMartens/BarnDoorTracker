@@ -31,7 +31,7 @@ Simulated for typical PETG prints, not measured. The safety factor says how many
 | Upper arm, 30 N knock at camera height | 3.2 | 3 |
 | Upper arm, 0.95 kg on a ball head, long term | 7.4 | 3 |
 | Nut block, 100 N | 8.5 | 3 |
-| Tripod connection, knock / tightened firmly | 4.4 / 2.4 | 3 / 1.5 |
+| Tripod connection, knock / tightened firmly | 4.8 / 2.4 | 3 / 1.5 |
 | Star knob, tightened firmly | 2.7 | 1.5 |
 | Clamp of the box, 30 N knock on the box | 10 | 3 |
 | Clamp of the box, spread while sliding it on | 4.9 | 1.5 |
