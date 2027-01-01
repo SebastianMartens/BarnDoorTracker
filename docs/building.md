@@ -60,10 +60,10 @@ Do this at home, not in the dark.
 23. **Attach to the tripod.** Push an M8 × 30 screw from below through the tripod plate and turn it in until it comes out of the nut on top. Don't use a longer screw, it would hit the upper arm. Tighten it by hand with a short wrench, not too hard: the plastic can be crushed.
 24. **Connect.** Plug in the power bank. The light blinks fast. Connect your phone to the Wi-Fi **StarTracker** and open `http://192.168.4.1`.
 25. **Check the direction.** Tap **¼ turn open**. The upper arm must go up. If it goes down, tap **Reverse motor direction**.
-26. **Set the start position.** Use **¼ turn open** and **¼ turn close** until the gap between the arms is 10 mm at the front. Then tap **Set start position**. Keep your fingers out of the gap.
+26. **Set the start position.** Use **¼ turn open** and **¼ turn close** until the gap between the arms is 10 mm at the front. **5 turns** moves about 4 mm at the rod in 30 seconds, **Stop** ends it at once. Then tap **Set start position**. Keep your fingers out of the gap.
 27. **Test it.** Tap **Track** and let it run for an hour, then **Rewind**. Afterwards feel the motor: warm is fine. If it's too hot to touch, unplug it and don't use it.
 
-You only need to set the start position again if the power goes off while the motor is running, or if you reverse the motor.
+You only need to set the start position again if you reverse the motor or turn the rod by hand. If the power goes off, the tracker keeps its position, even while the motor is running.
 
 ## If something doesn't work
 

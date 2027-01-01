@@ -55,7 +55,7 @@ Der Tracker wird mit einer M8-Schraube am Stativ befestigt, nicht mit der üblic
 
 <img src="docs/images/phone.png" alt="Die Steuerseite auf dem Handy mit Tasten zum Nachführen, Anhalten und Zurückspulen" width="280" align="right">
 
-1. Tracker auf das Stativ setzen und die Powerbank anstecken.
+1. Tracker auf das Stativ setzen und die Powerbank anstecken. Das USB-Kabel mit einer Schlaufe am Stativ festbinden, damit der Stecker nicht herausrutscht.
 2. Den Pfeil **NORD** nach Norden richten. Durch das kleine Rohr am Scharnier schauen und den Stativkopf bewegen, bis der **Polarstern** in der Mitte steht.
 3. Kamera auf dein Motiv richten und beide Griffe festdrehen.
 4. Handy mit dem WLAN **StarTracker** verbinden und `http://192.168.4.1` öffnen.
@@ -71,12 +71,15 @@ Die Seite ist auf Englisch und dunkelrot, damit deine Augen an die Dunkelheit ge
 | Stop | Anhalten |
 | Rewind | Zurückspulen zum Anfang |
 | ¼ turn close / open | Arme ein wenig schließen / öffnen |
+| 5 turns close / open | Arme ein größeres Stück schließen / öffnen, etwa 30 Sekunden |
 | Set start position | Startposition speichern |
 | Reverse motor direction | Motor andersherum laufen lassen |
 
 **Kein Handy dabei?** Nimm die Bedientaste unten am Gehäuse, zu sehen im [Hauptbild](docs/images/tracker.de.png). Kurz drücken startet oder stoppt, 2 Sekunden halten spult zurück.
 
 **Was das Licht sagt:** Ein kurzer Blitz alle 3 Sekunden heißt bereit, schnelles Blinken heißt, die Startposition fehlt, Dauerlicht heißt, der Motor läuft.
+
+**Strom weg im Betrieb?** Kabel wieder anstecken. Der Tracker merkt sich seine Position, der Motor bleibt aus, bis du ihn startest. Prüfe, ob der Polarstern noch in der Mitte steht, und tippe dann auf **Track** oder **Rewind**.
 
 <br clear="right">
 

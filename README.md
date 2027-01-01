@@ -55,7 +55,7 @@ The tracker is held on the tripod by an M8 screw, not by the usual camera screw.
 
 <img src="docs/images/phone.png" alt="The control page on the phone, with buttons for tracking, stop and rewind" width="280" align="right">
 
-1. Put the tracker on the tripod and plug in the power bank.
+1. Put the tracker on the tripod and plug in the power bank. Tie a loop of the USB cable to the tripod, so the plug can't be pulled out.
 2. Point the arrow marked **NORD** (north) to the north. Look through the small tube at the hinge and move the tripod head until the **North Star** is in the middle.
 3. Point your camera at whatever you like and tighten both knobs.
 4. Connect your phone to the Wi-Fi **StarTracker** and open `http://192.168.4.1`.
@@ -71,12 +71,15 @@ The page is dark red so it doesn't spoil your night vision.
 | Stop | Stop the motor |
 | Rewind | Go back to the start |
 | ¼ turn close / open | Close / open the arms a little |
+| 5 turns close / open | Move the arms further, about 30 seconds |
 | Set start position | Save the current position as the start |
 | Reverse motor direction | Make the motor turn the other way |
 
 **No phone at hand?** Use the control button on the bottom of the box, shown in the [main picture](docs/images/tracker.png). Press it briefly to start or stop, hold it for 2 seconds to rewind (the lettering "ZURÜCK" is German for "back").
 
 **What the light says:** a short flash every 3 seconds means ready, fast blinking means the start position is missing, steady means the motor is running.
+
+**Power gone while running?** Plug the cable back in. The tracker remembers its position, the motor stays off until you start it. Check that the North Star is still in the middle, then tap **Track** or **Rewind**.
 
 <br clear="right">
 

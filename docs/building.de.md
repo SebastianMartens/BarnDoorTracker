@@ -60,10 +60,10 @@ Mach das zu Hause, nicht im Dunkeln.
 23. **Am Stativ befestigen.** Eine M8 × 30 von unten durch die Stativplatte stecken und eindrehen, bis sie oben aus der Mutter schaut. Keine längere Schraube, sie stößt sonst an den oberen Arm. Mit kurzem Schlüssel handfest anziehen, nicht zu stark: Der Kunststoff kann zerdrückt werden.
 24. **Verbinden.** Powerbank anstecken. Das Licht blinkt schnell. Handy mit dem WLAN **StarTracker** verbinden und `http://192.168.4.1` öffnen.
 25. **Richtung prüfen.** Auf **¼ turn open** (öffnen) tippen. Der obere Arm muss sich heben. Senkt er sich, auf **Reverse motor direction** (Drehrichtung umkehren) tippen.
-26. **Startposition einstellen.** Mit **¼ turn open** (öffnen) und **¼ turn close** (schließen) den Spalt zwischen den Armen vorn auf 10 mm bringen. Dann auf **Set start position** tippen. Finger aus dem Spalt.
+26. **Startposition einstellen.** Mit **¼ turn open** (öffnen) und **¼ turn close** (schließen) den Spalt zwischen den Armen vorn auf 10 mm bringen. **5 turns** bewegt die Arme an der Stange etwa 4 mm in 30 Sekunden, **Stop** hält sofort an. Dann auf **Set start position** tippen. Finger aus dem Spalt.
 27. **Testen.** Auf **Track** (nachführen) tippen und eine Stunde laufen lassen, dann auf **Rewind** (zurückspulen) tippen. Danach den Motor fühlen: Warm ist in Ordnung. Ist er zu heiß zum Anfassen, Stecker ziehen und nicht benutzen.
 
-Die Startposition musst du nur neu einstellen, wenn der Strom bei laufendem Motor ausfällt oder du die Drehrichtung umkehrst.
+Die Startposition musst du nur neu einstellen, wenn du die Drehrichtung umkehrst oder die Stange von Hand drehst. Fällt der Strom aus, merkt sich der Tracker seine Position, auch bei laufendem Motor.
 
 ## Wenn etwas nicht klappt
 

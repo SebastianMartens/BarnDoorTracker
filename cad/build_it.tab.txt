@@ -595,7 +595,7 @@
   },
   {
    "title": "Drehrichtung und Nullpunkt einstellen",
-   "note": "Powerbank anstecken. Handy mit dem WLAN „StarTracker“ verbinden und http://192.168.4.1 öffnen.\n„¼ turn open“: Der Arm muss sich heben. Sonst „Reverse motor direction“.\nMit „¼ turn open“ und „¼ turn close“ vorn 10 mm Luft zwischen den Armen einstellen, dann „Set start position“.\nFinger aus dem Spalt: Der Motor bleibt nicht von selbst stehen.",
+   "note": "Powerbank anstecken. Handy mit dem WLAN „StarTracker“ verbinden und http://192.168.4.1 öffnen.\n„¼ turn open“: Der Arm muss sich heben. Sonst „Reverse motor direction“.\nMit „¼ turn open“ und „¼ turn close“ vorn 10 mm Luft zwischen den Armen einstellen, dann „Set start position“. Für größere Wege gibt es „5 turns“, etwa 30 s, „Stop“ hält sofort an.\nFinger aus dem Spalt: Der Motor bleibt nicht von selbst stehen.",
    "show": [
     "motor",
     "esp"
@@ -777,7 +777,7 @@
   },
   {
    "title": "Nachführen mit Taste oder Handy",
-   "note": "USB-C-Kabel mit einer Schlaufe an der Fangschnur sichern, Powerbank an das Stativ hängen.\nTaste kurz drücken oder am Handy „Track“, kurz warten, dann die Kamera auslösen.\nNach 59 Umdrehungen, knapp einer Stunde, stoppt der Motor. Zurückspulen dauert etwa 6 Minuten. Dabei Finger aus dem Spalt: Die Arme schließen langsam, aber mit Kraft.\nAusschalten: erst stoppen, dann das USB-Kabel ziehen. Sonst muss Null neu gesetzt werden.\nBei Regen oder starkem Tau abbauen: Das Gehäuse ist nicht wasserdicht.",
+   "note": "USB-C-Kabel mit einer Schlaufe am Stativ festbinden, damit der Stecker nicht herausrutscht. Powerbank an das Stativ hängen.\nTaste kurz drücken oder am Handy „Track“, kurz warten, dann die Kamera auslösen.\nNach 59 Umdrehungen, knapp einer Stunde, stoppt der Motor. Zurückspulen dauert etwa 6 Minuten. Dabei Finger aus dem Spalt: Die Arme schließen langsam, aber mit Kraft.\nAusschalten: erst stoppen, dann das USB-Kabel ziehen. Rutscht das Kabel doch heraus, wieder anstecken: Die Position bleibt gespeichert, der Motor wartet auf „Track“ oder „Rewind“.\nBei Regen oder starkem Tau abbauen: Das Gehäuse ist nicht wasserdicht.",
    "show": [
     "motor"
    ]

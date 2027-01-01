@@ -33,6 +33,11 @@ const float FAST_SPEED = 700.0f;        // half steps per second
 const float START_SPEED = 250.0f;
 const float ACCELERATION = 500.0f;      // half steps per second^2
 const int TICK_US = 250;
+const double BIG_MOVE_TURNS = 5.0;      // the "5 turns" buttons, about 30 s
+
+// While the motor runs, the position is saved once per second. The flash memory spreads
+// these writes over its pages, so even nightly use does not wear it out.
+const uint32_t SAVE_MS = 1000;
 
 const uint8_t COIL_PATTERNS[8] = {0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 0b1001};
 
@@ -50,6 +55,10 @@ double phase = 0;
 float speed = START_SPEED;
 
 int32_t savedPosition = INT32_MIN;
+bool savedStartSet = false;
+bool savedRunning = false;
+uint32_t lastSave = 0;
+bool powerWasLost = false;   // the motor was running when the power failed
 WebServer server(80);
 Preferences storage;
 esp_timer_handle_t motorTimer;
@@ -82,10 +91,16 @@ void step(int direction) {
 // Runs every 250 microseconds in the timer task
 void motorTick(void*) {
   static int counter = 0;
+  static int64_t lastTick = 0;
+  int64_t now = esp_timer_get_time();
+  // Saving can hold up this task for some milliseconds. The motor then stands still and must speed up again
+  bool wasHeldUp = now - lastTick > 3000;
+  lastTick = now;
   bool calculate = (++counter & 7) == 0;  // every 2 ms is enough, one half step takes 15 ms
   portENTER_CRITICAL(&motorLock);
+  if (wasHeldUp) speed = START_SPEED;
   if (mode == TRACKING && calculate) {
-    double seconds = (esp_timer_get_time() - startTime) * 1e-6;
+    double seconds = (now - startTime) * 1e-6;
     // Corrects the chord error of the straight rod (isosceles triangle)
     double wanted = turnsAt(startAngle + SKY_RAD_S * seconds) * STEPS_PER_TURN;
     if (position >= maxPosition()) {
@@ -129,15 +144,45 @@ void moveTo(int32_t newTarget) {
   portEXIT_CRITICAL(&motorLock);
 }
 
-// If the power fails while moving, the start position must be set again
-void invalidatePosition() {
-  storage.putBool("null", false);
-  savedPosition = INT32_MIN;
+// The threaded rod holds its position without power. After a power failure the saved position is
+// therefore still right, except for the last second (at most 0.02 turns tracking, 0.2 turns moving fast).
+void savePosition() {
+  bool running = mode != IDLE;
+  int32_t current = position;
+  uint32_t now = millis();
+  if (running && !savedRunning) {
+    storage.putBool("run", true);
+    savedRunning = true;
+  }
+  if (current != savedPosition && (!running || now - lastSave >= SAVE_MS)) {
+    storage.putInt("pos", current);
+    savedPosition = current;
+    lastSave = now;
+  }
+  if (startSet != savedStartSet) {
+    storage.putBool("null", startSet);
+    savedStartSet = startSet;
+  }
+  if (!running && savedRunning) {
+    storage.putBool("run", false);
+    savedRunning = false;
+  }
+}
+
+// Moves by some turns for the setup. With a start position, the arms stay within their range
+void moveBy(double turns) {
+  if (mode != IDLE) return;
+  powerWasLost = false;
+  int32_t goal = position + (int32_t)(turns * STEPS_PER_TURN);
+  if (startSet && goal > maxPosition()) goal = maxPosition();
+  // Only the small move may go below the start position, to correct it
+  if (startSet && turns <= -1.0 && goal < 0) goal = min((int32_t)position, (int32_t)0);
+  moveTo(goal);
 }
 
 bool startTracking() {
   if (!startSet || mode != IDLE) return false;
-  invalidatePosition();
+  powerWasLost = false;
   portENTER_CRITICAL(&motorLock);
   startAngle = angleAt(position / STEPS_PER_TURN);
   startTime = esp_timer_get_time();
@@ -149,7 +194,7 @@ bool startTracking() {
 void rewindArms() {
   if (!startSet) return;
   stopMotor();
-  invalidatePosition();
+  powerWasLost = false;
   moveTo(0);
 }
 
@@ -200,6 +245,7 @@ button.main{font-size:1.4rem;background:#500}.pair{display:flex;gap:.6rem}#s{fon
 <button class="main" onclick="r('start')">Track</button><button class="main" onclick="r('stop')">Stop</button>
 <button onclick="r('rewind')">Rewind</button><h2>Setup</h2>
 <div class="pair"><button onclick="r('close')">¼ turn close</button><button onclick="r('open')">¼ turn open</button></div>
+<div class="pair"><button onclick="r('close-more')">5 turns close</button><button onclick="r('open-more')">5 turns open</button></div>
 <button onclick="if(confirm('Is the gap between the arms 10 mm at the front?'))r('set-start')">Set start position</button>
 <button onclick="if(confirm('Reverse the motor direction?'))r('reverse')">Reverse motor direction</button>
 <script>const s=document.getElementById('s');
@@ -212,7 +258,8 @@ String statusText() {
   if (!startSet) return m == IDLE ? "Please set the start position first." : "Motor is turning …";
   double openDegrees = (angleAt(u) - angleAt(0)) * 180.0 / M_PI;
   double minutesLeft = (angleAt(MAX_TURNS) - angleAt(u)) / SKY_RAD_S / 60.0;
-  String t = m == TRACKING ? "Tracking" : (m == MOVING ? "Motor is moving" : "Stopped");
+  String t = powerWasLost && m == IDLE ? "Power was lost, position kept. " : "";
+  t += m == TRACKING ? "Tracking" : (m == MOVING ? "Motor is moving" : "Stopped");
   t += ": " + String(openDegrees, 1) + "° open, " + String(max(0.0, minutesLeft), 0) + " min left";
   return t;
 }
@@ -239,11 +286,14 @@ void setup() {
   Serial.begin(115200);
   for (int p : PINS) { pinMode(p, OUTPUT); digitalWrite(p, LOW); }
   pinMode(BUTTON_PIN, INPUT_PULLUP);
-  // Keys "null" (start position set) and "um" (direction reversed) are kept so that boards keep their saved settings
+  // Keys "null" (start position set), "um" (direction reversed) and "run" (motor was running). The names are kept so that boards keep their saved settings
   storage.begin("tracker", false);
   position = storage.getInt("pos", 0);
   savedPosition = position;
   startSet = storage.getBool("null", false);
+  savedStartSet = startSet;
+  savedRunning = storage.getBool("run", false);
+  powerWasLost = savedRunning && startSet;
   reversed = storage.getBool("um", false);
 
   WiFi.mode(WIFI_AP);
@@ -262,27 +312,15 @@ void setup() {
     rewindArms();
     reply(statusText());
   });
-  server.on("/open", HTTP_POST, [] {
-    if (mode == IDLE) {
-      int32_t z = position + (int32_t)(STEPS_PER_TURN / 4);
-      if (startSet) { z = min(z, maxPosition()); invalidatePosition(); }
-      moveTo(z);
-    }
-    reply(statusText());
-  });
-  server.on("/close", HTTP_POST, [] {
-    if (mode == IDLE) {
-      int32_t z = position - (int32_t)(STEPS_PER_TURN / 4);
-      if (startSet) invalidatePosition();
-      moveTo(z);
-    }
-    reply(statusText());
-  });
+  server.on("/open", HTTP_POST, [] { moveBy(0.25); reply(statusText()); });
+  server.on("/close", HTTP_POST, [] { moveBy(-0.25); reply(statusText()); });
+  server.on("/open-more", HTTP_POST, [] { moveBy(BIG_MOVE_TURNS); reply(statusText()); });
+  server.on("/close-more", HTTP_POST, [] { moveBy(-BIG_MOVE_TURNS); reply(statusText()); });
   server.on("/set-start", HTTP_POST, [] {
     stopMotor();
     position = position & 7;  // keep the coil phase, the error is below 0.002 turns
     startSet = true;
-    savedPosition = INT32_MIN;
+    powerWasLost = false;
     reply(statusText());
   });
   server.on("/reverse", HTTP_POST, [] {
@@ -290,7 +328,8 @@ void setup() {
     reversed = !reversed;
     // The old start position now counts in the wrong direction
     startSet = false;
-    invalidatePosition();
+    powerWasLost = false;
+    savePosition();
     storage.putBool("um", reversed);
     reply("Direction reversed. Please set the start position again.");
   });
@@ -299,6 +338,7 @@ void setup() {
   esp_timer_create_args_t args = {};
   args.callback = &motorTick;
   args.name = "motor";
+  args.skip_unhandled_events = true;  // never make up for missed steps in a burst, the motor would stall
   esp_timer_create(&args, &motorTimer);
   esp_timer_start_periodic(motorTimer, TICK_US);
 }
@@ -308,11 +348,6 @@ void loop() {
   checkButton();
   showStatus();
   logChanges();
-  // Save the position only when stopped, this reduces flash wear
-  if (mode == IDLE && position != savedPosition) {
-    savedPosition = position;
-    storage.putInt("pos", savedPosition);
-    storage.putBool("null", startSet);
-  }
+  savePosition();
   delay(2);
 }
