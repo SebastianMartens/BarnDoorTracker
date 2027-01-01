@@ -1,0 +1,10 @@
+partdown 3
+part "Scheibe M5" {
+  material "1018 steel"
+  color "#c9cdd1"
+  bought
+  designation "Unterlegscheibe M5, 10 mm Durchmesser, 1 mm dick, DIN 125 / ISO 7089"
+  sketch plan on xy { outline = circle(d: 10 mm) - circle(d: 5.3 mm) }
+  ring = extrude(plan, 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

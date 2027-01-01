@@ -29,10 +29,9 @@ Simulated for typical PETG prints, not measured. The safety factor says how many
 | Camera platform, 34 N knock downwards at the edge of the camera | 8.6 | 3 |
 | Camera platform, 30 N knock from the front | 8.9 | 3 |
 | Upper arm, 30 N knock at camera height | 3.2 | 3 |
-| Upper arm, 0.95 kg on a ball head, long term | 7.2 | 3 |
-| Nut block, 100 N | 8.6 | 3 |
-| Pivot pins | 4.8 | 3 |
-| Tripod connection, knock / tightened firmly | 4.6 / 2.4 | 3 / 1.5 |
+| Upper arm, 0.95 kg on a ball head, long term | 7.4 | 3 |
+| Nut block, 100 N | 8.5 | 3 |
+| Tripod connection, knock / tightened firmly | 4.4 / 2.4 | 3 / 1.5 |
 | Star knob, tightened firmly | 2.7 | 1.5 |
 
 ## Known gaps

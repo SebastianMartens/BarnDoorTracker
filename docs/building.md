@@ -4,7 +4,7 @@
 
 Read each step completely before you start it. Nothing here needs force: if something gets stuck, remove burrs with a file instead of pushing harder.
 
-**Tools:** soldering iron (ideally with a tip for M8 inserts), saw and file for the threaded rod, 13 mm and 8 mm wrench, wide flat screwdriver, ruler.
+**Tools:** soldering iron (ideally with a tip for M8 inserts), saw and file for the threaded rod, 13 mm and 8 mm wrench, 4 mm hex key, a key or screwdriver for the M3 screws, ruler.
 
 **Good to know:** the hinge end of the tracker is the north end, marked NORD.
 
@@ -24,13 +24,13 @@ Read each step completely before you start it. Nothing here needs force: if some
 
 ## Drive
 
-7. **Bearing block.** Push both small bushings into the block from above, one after the other. Grease the hole lightly.
-8. **Rod.** Turn a normal M5 nut onto the rod until 7 mm of the rod stick out below it. Push the rod through the bushings from below. Turn the M5 lock nut on from above, plastic ring facing up. It turns hard, so hold the rod at its upper end with two spare M5 nuts tightened against each other, not with pliers on the thread. Tighten it only until nothing wobbles and the rod still turns easily with your fingers.
+7. **Bearing block.** Push the rod bushing into the block from above, narrow neck first. The neck sticks out 2 mm at the bottom. Grease the hole lightly.
+8. **Rod.** Hold the rod at one end with two spare M5 nuts tightened against each other, not with pliers on the thread. Turn an M5 lock nut onto the other end, plastic ring facing the end, until 2 to 3 mm of the rod stick out. Push the rod through the bushing from below. Put the washer on top and turn on the second lock nut, plastic ring facing up. Tighten it until nothing wobbles, then turn it back a little: the rod must turn easily with your fingers. Take the two spare nuts off again.
 9. **Nut block.** Slide a normal M5 nut (not a lock nut, it would slow down the motor) flat into the side pocket until its hole lines up. No glue. Grease the rod and turn the block onto it from above, the thick side (6 mm) facing up. It must run easily with two fingers along the whole rod. A little play up and down is fine.
 10. **End cap.** Turn it onto the top of the rod and fix it with super glue. It keeps the arms from opening too far.
-11. **Coupler.** Put one drop of super glue into the round hole, not into the slot. Turn it onto the lower end of the rod and tighten it against the nut. Check again that the rod turns easily and nothing wobbles.
-12. **Motor.** Guide the flat motor shaft into the slot of the coupler. The cable points away from the hinge. Push the motor up until both spring arms click under its ears.
-13. **Put the drive into the arms.** Close the arms and push the drive through both slots from below. Turn in the four pivot pins with the screwdriver until they are flush. Both blocks must still tilt freely.
+11. **Coupler.** Push it onto the flat motor shaft, slot first, to the stop. No glue. If it is tight, widen the slot a little with a small file. Don't hit it, that damages the gears of the motor.
+12. **Motor.** Push the two M3 nuts into the side pockets of the bearing block. Bring the motor up from below, its cable pointing away from the hinge. Turn the rod slowly with your fingers until its nut slides into the hexagon of the coupler. The motor then lies flat by itself. Fix it with the two M3 × 12 screws from below, hand-tight. If it does not lie flat, keep turning the rod. Don't pull it up with the screws.
+13. **Put the drive into the arms.** Close the arms and push the drive through both slots from below. Turn in the four M8 set screws with the hex key until they are flush. They cut their own thread: start straight, use a little grease, and turn back briefly after each turn. If a set screw does not fit into a block, drill the hole in the block to 8.5 mm. Both blocks must still tilt freely.
 
 ## Electronics
 

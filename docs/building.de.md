@@ -4,7 +4,7 @@
 
 Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn etwas klemmt, feile Grate ab, statt fester zu drücken.
 
-**Werkzeug:** Lötkolben (am besten mit Spitze für M8-Hülsen), Säge und Feile für die Gewindestange, Schraubenschlüssel 13 mm und 8 mm, breiter Schlitzschraubendreher, Lineal.
+**Werkzeug:** Lötkolben (am besten mit Spitze für M8-Hülsen), Säge und Feile für die Gewindestange, Schraubenschlüssel 13 mm und 8 mm, Innensechskantschlüssel 4 mm, Schlüssel oder Schraubendreher für die M3-Schrauben, Lineal.
 
 **Gut zu wissen:** Das Ende mit dem Scharnier ist das Nordende, dort steht NORD.
 
@@ -24,13 +24,13 @@ Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn et
 
 ## Antrieb
 
-7. **Lagerblock.** Beide kleinen Buchsen nacheinander von oben in den Block drücken. Bohrung leicht fetten.
-8. **Stange.** Eine normale M5-Mutter auf die Stange drehen, bis unter ihr 7 mm Stange herausschauen. Stange von unten durch die Buchsen stecken. Die M5-Sicherungsmutter von oben aufdrehen, Kunststoffring nach oben. Sie geht schwer: Halte die Stange am oberen Ende mit zwei gegeneinander gedrehten M5-Muttern fest, nicht mit der Zange am Gewinde. Nur so fest drehen, dass nichts wackelt und sich die Stange noch leicht mit den Fingern dreht.
+7. **Lagerblock.** Die Stangenbuchse von oben in den Block drücken, den schmalen Hals voran. Er schaut unten 2 mm heraus. Bohrung leicht fetten.
+8. **Stange.** Die Stange an einem Ende mit zwei gegeneinander gedrehten M5-Muttern festhalten, nicht mit der Zange am Gewinde. Am anderen Ende eine M5-Sicherungsmutter aufdrehen, Kunststoffring zum Stangenende, bis 2 bis 3 mm Stange herausschauen. Stange von unten durch die Buchse stecken. Oben die Scheibe auflegen und die zweite Sicherungsmutter aufdrehen, Kunststoffring nach oben. Anziehen, bis nichts mehr wackelt, dann ein kleines Stück zurück: Die Stange muss sich leicht mit den Fingern drehen. Die zwei Hilfsmuttern wieder abnehmen.
 9. **Mutternblock.** Eine normale M5-Mutter (keine Sicherungsmutter, sie würde den Motor bremsen) flach in die seitliche Tasche schieben, bis ihr Loch mittig steht. Kein Kleber. Stange fetten und den Block von oben aufdrehen, die dicke Seite (6 mm) nach oben. Er muss mit zwei Fingern leicht über die ganze Stange laufen. Etwas Spiel nach oben und unten ist in Ordnung.
 10. **Endkappe.** Oben auf die Stange drehen und mit Sekundenkleber sichern. Sie verhindert, dass die Arme zu weit aufgehen.
-11. **Kupplung.** Einen Tropfen Sekundenkleber ins runde Loch geben, nicht in den Schlitz. Unten auf die Stange drehen und gegen die Mutter festziehen. Noch einmal prüfen, dass sich die Stange leicht dreht und nichts wackelt.
-12. **Motor.** Die flache Motorwelle in den Schlitz der Kupplung führen. Das Kabel zeigt vom Scharnier weg. Motor hochschieben, bis beide Federarme unter seinen Laschen einrasten.
-13. **Antrieb in die Arme setzen.** Arme schließen und den Antrieb von unten durch beide Schlitze schieben. Die vier Drehzapfen mit dem Schraubendreher eindrehen, bis sie bündig sind. Beide Blöcke müssen noch frei kippen.
+11. **Kupplung.** Mit dem Schlitz voran bis zum Anschlag auf die flache Motorwelle stecken. Kein Kleber. Geht es schwer, den Schlitz mit einer kleinen Feile etwas weiten. Nicht daraufschlagen, das schadet dem Getriebe im Motor.
+12. **Motor.** Die zwei M3-Muttern in die seitlichen Taschen des Lagerblocks schieben. Motor von unten heranführen, das Kabel zeigt vom Scharnier weg. Stange langsam mit den Fingern drehen, bis ihre Mutter in den Sechskant der Kupplung rutscht. Dann liegt der Motor von selbst flach an. Mit den zwei Schrauben M3 × 12 von unten handfest anschrauben. Liegt er nicht flach an, die Stange weiterdrehen und ihn nicht mit den Schrauben heranziehen.
+13. **Antrieb in die Arme setzen.** Arme schließen und den Antrieb von unten durch beide Schlitze schieben. Die vier M8-Gewindestifte mit dem Innensechskantschlüssel eindrehen, bis sie bündig sind. Sie schneiden ihr Gewinde selbst: gerade ansetzen, etwas Fett, nach jeder Umdrehung kurz zurück. Passt ein Stift nicht in einen Block, dessen Loch mit 8,5 mm aufbohren. Beide Blöcke müssen noch frei kippen.
 
 ## Elektronik
 

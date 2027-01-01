@@ -5,7 +5,7 @@ part "Lagerblock mit Motorhalter" {
   made by print(walls: 4, infill: 60)
   or made by print(process: "SLS"), material "PA12"
 
-  param bearing_d = 16.1 mm in 15.9..16.4 mm "Lagersitz 625"
+  param bearing_d = 16.1 mm in 15.9..16.4 mm "Sitz der Stangenbuchse"
   param motor_face = 28.5 mm in 28..31 mm "Drehpunkt bis Motorflansch"
   param ear_pitch = 35 mm in 34..36 mm "Lochabstand am Motor"
   // Die Motorwelle sitzt 8 mm neben der Motormitte
@@ -20,30 +20,41 @@ part "Lagerblock mit Motorhalter" {
   sketch slope_plan on xz { slope = polygon([[11 mm, 10 mm], [30 mm, 10 mm], [30 mm, -28 mm], [11 mm, -9.5 mm]]) }
   slope = cut(slope_plan)
 
-  // Zwei Lager 625 liegen auf dem Bund, die Last drueckt sie hinein
+  // Die Buchse liegt auf dem Bund, die Last drueckt sie hinein
   bearing_seat = hole(body.top, at: [0, 0], d: bearing_d, depth: 10 mm)
   collar = hole(body.top, at: [0, 0], d: 11 mm)
 
-  // Drehpunkte: glatte Loecher fuer die gedruckten Zapfen oder M8 aus Metall
+  // Drehpunkte: glatte Loecher fuer M8-Gewindestifte, mit Spiel, damit sie auch gedruckt leicht passen
   frame front_side = place(origin: [0, -18 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame back_side = place(origin: [0, 18 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
-  pin_front = hole(front_side, at: [0, 0], d: 8.2 mm, depth: 8 mm)
-  pin_back = hole(back_side, at: [0, 0], d: 8.2 mm, depth: 8 mm)
-  // Stifte nehmen das Drehmoment an den Motorlaschen auf
-  sketch peg_plan on xy(-motor_face) { pegs = repeat(circle(d: 3.8 mm), at: [[motor_x, -ear_pitch / 2], [motor_x, ear_pitch / 2]]) }
-  pegs = extrude(peg_plan, 2.6 mm, down: true)
-  // Federarme schnappen unter die Motorlaschen, dafuer braucht es keine Schrauben
-  sketch clip_view on yz(3 mm) {
-    arm = polygon([[17 mm, -9.5 mm], [23.3 mm, -15.8 mm], [23.3 mm, -motor_face - 2.9 mm], [22 mm, -motor_face - 2.9 mm], [20 mm, -motor_face - 1.2 mm], [21.5 mm, -motor_face - 0.9 mm], [21.5 mm, -16.5 mm], [17 mm, -16.5 mm]])
+  pin_front = hole(front_side, at: [0, 0], d: 8.5 mm, depth: 8 mm)
+  pin_back = hole(back_side, at: [0, 0], d: 8.5 mm, depth: 8 mm)
+  // why: zwei M3-Schrauben halten den Motor, duenne Federarme brechen beim Einbau
+  sketch screw_plan on xy(-motor_face + 13 mm) { screws = repeat(circle(d: 3.4 mm), at: [[motor_x, -ear_pitch / 2], [motor_x, ear_pitch / 2]]) }
+  screw_holes = cut(screw_plan, depth: 13 mm)
+  // M3-Muttern von aussen in die Taschen schieben, die Waende halten sie gegen Mitdrehen
+  let nut_half = 2.85 mm
+  let nut_y = ear_pitch / 2
+  sketch motor_nut_plan on xy(-motor_face + 7.8 mm) {
+    outline = polygon([[motor_x - nut_half, 24 mm], [motor_x - nut_half, nut_y - nut_half * tan(30 deg)], [motor_x, nut_y - nut_half / cos(30 deg)], [motor_x + nut_half, nut_y - nut_half * tan(30 deg)], [motor_x + nut_half, 24 mm]])
   }
-  clip = extrude(clip_view, 8 mm)
-  other_clip = mirror(clip, across: xz)
+  motor_nut_back = cut(motor_nut_plan, depth: 2.8 mm)
+  sketch motor_nut_plan_b on xy(-motor_face + 7.8 mm) {
+    outline = polygon([[motor_x - nut_half, -24 mm], [motor_x - nut_half, nut_half * tan(30 deg) - nut_y], [motor_x, nut_half / cos(30 deg) - nut_y], [motor_x + nut_half, nut_half * tan(30 deg) - nut_y], [motor_x + nut_half, -24 mm]])
+  }
+  motor_nut_front = cut(motor_nut_plan_b, depth: 2.8 mm)
+  // Kleine Rippen neben den Motorlaschen: der Motor sitzt gerade, bevor die Schrauben fest sind
+  sketch fence_plan on xy(-motor_face) { fence = repeat(rect(1.2 mm, 5 mm), at: [[motor_x - 4.4 mm, 18.2 mm], [motor_x + 4.4 mm, 18.2 mm], [motor_x - 4.4 mm, -18.2 mm], [motor_x + 4.4 mm, -18.2 mm]]) }
+  fence = extrude(fence_plan, 0.7 mm, down: true)
 
   frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame pivot_z = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame spin_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame bearings = place(origin: [0, 0, -4 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame bearings_top = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [motor_x, -ear_pitch / 2, -motor_face - 0.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [motor_x, ear_pitch / 2, -motor_face - 0.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_a = place(origin: [motor_x, -ear_pitch / 2, -motor_face + 5 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame nut_b = place(origin: [motor_x, ear_pitch / 2, -motor_face + 5 mm], z: [0, 0, 1], x: [0, 1, 0])
   frame motor = place(origin: [0, 0, -motor_face], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(body.top, at: [0, 0])
 }

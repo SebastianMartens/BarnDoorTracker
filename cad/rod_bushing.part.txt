@@ -1,0 +1,17 @@
+partdown 3
+part "Stangenbuchse" {
+  material "PETG"
+  color "#c98a2b"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param bore = 5.3 mm in 5.2..5.6 mm "Bohrung fuer die M5-Stange"
+  // Aussen wie zwei Kugellager 625, die spaeter ohne Umbau passen
+  sketch plan on xy { outline = circle(d: 16 mm) }
+  ring = extrude(plan, 10 mm)
+  // why: der Hals ragt unten aus dem Block, so kommt der Schluessel gut an die Mutter
+  sketch neck_plan on xy { neck = circle(d: 9.6 mm) }
+  neck = extrude(neck_plan, 4.5 mm, down: true)
+  bore_hole = cut(along: [[0, 0, -6 mm], [0, 0, 12 mm]], d: bore)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.top, at: [0, 0])
+}

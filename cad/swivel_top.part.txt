@@ -18,8 +18,8 @@ part "Mutternblock" {
   let half = nut_across / 2
   sketch nut_plan on xy(nut_face) { pocket = polygon([[11 mm, half], [11 mm, -half], [-half * tan(30 deg), -half], [-half / cos(30 deg), 0], [-half * tan(30 deg), half]]) }
   nut_pocket = cut(nut_plan, depth: nut_space)
-  pin_front = hole(block.front, at: [0, 0], d: 8.2 mm, depth: 8 mm)
-  pin_back = hole(block.back, at: [0, 0], d: 8.2 mm, depth: 8 mm)
+  pin_front = hole(block.front, at: [0, 0], d: 8.5 mm, depth: 8 mm)
+  pin_back = hole(block.back, at: [0, 0], d: 8.5 mm, depth: 8 mm)
 
   frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame nut = place(origin: [0, 0, nut_face - 4 mm], z: [0, 0, 1], x: [1, 0, 0])
