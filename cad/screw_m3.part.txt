@@ -1,0 +1,14 @@
+partdown 3
+part "Schraube M3 x 12" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Schraube M3 x 12, Zylinder- oder Linsenkopf, Kopf hoechstens 6 mm breit"
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 2.4 mm, down: true)
+  sketch rod_plan on xy { rod = circle(d: 3 mm) }
+  rod = extrude(rod_plan, 12 mm)
+  sketch key_plan on head.end { key = ngon(6, across: 2.5 mm) }
+  key = cut(key_plan, depth: 1.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

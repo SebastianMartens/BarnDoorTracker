@@ -29,8 +29,11 @@ You don't need to know electronics. Six cables are plugged in, not soldered. The
 | 1 | **ESP32 NodeMCU** board, USB-C, 38 pins | The small computer |
 | 6 | Jumper wires, female to female, 10 cm | Connect the two boards |
 | 1 | M5 threaded rod, straight, cut to 106 mm | Opens the arms |
-| 4 | M5 hex nuts | One runs on the rod, one sits below the bearing block, two only help during assembly |
-| 1 | M5 lock nut with plastic ring | Above the bearing block |
+| 3 | M5 hex nuts | One runs on the rod, two only help during assembly |
+| 2 | M5 lock nuts with plastic ring | Below and above the bearing block |
+| 1 | M5 washer, 10 mm wide | Under the upper lock nut |
+| 4 | M8 × 16 set screws with a 4 mm hex socket (no head) | The two blocks of the drive tilt on them |
+| 2 | M3 × 12 screws, head at most 6 mm wide, with 2 M3 nuts | Hold the motor |
 | 3 | M8 × 30 hex screw, threaded all the way | Tripod, turn knob, tilt knob |
 | 1 | M8 hex nut | Tripod |
 | 1 | M8 large washer, 24 mm wide, 2 mm thick | Tripod |

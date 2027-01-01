@@ -1,0 +1,13 @@
+partdown 3
+part "Gewindestift M8 x 16" {
+  material "1018 steel"
+  color "#8d949b"
+  bought
+  designation "Gewindestift M8 x 16 mit Innensechskant, DIN 913 oder DIN 916"
+  sketch plan on xy { rod = circle(d: 7.9 mm) }
+  rod = extrude(plan, 16 mm)
+  ends = chamfer(edges(rod.top) + edges(rod.bottom), 0.8 mm)
+  sketch key_plan on rod.bottom { key = ngon(6, across: 4 mm) }
+  key = cut(key_plan, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

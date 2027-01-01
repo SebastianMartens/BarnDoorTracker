@@ -9,7 +9,7 @@ Open [`print/StarTracker_all_plates.3mf`](../print/StarTracker_all_plates.3mf) i
 | Plate | Parts | Material | Time |
 |---|---|---|---|
 | 1 | Upper arm, camera bracket, 2 star knobs | PETG or PLA | 4 h 20 min |
-| 2 | Small parts: bushings, pivot pins, end cap | PETG or PLA | 1 h |
+| 2 | Small parts: bushings, end cap | PETG or PLA | 40 min |
 | 3 | Camera platform, camera screw knob, nut block, tripod nut keeper | PETG | 1 h 55 min |
 | 4 | Lower arm | PETG | 3 h 35 min |
 | 5 | Box for the electronics, bearing block, coupler | PETG | 2 h 40 min |
@@ -39,8 +39,8 @@ They are already set in the print file. You only need this table if you use the 
 | Box (housing) | 0.24 mm | 3 | 15 % |
 | Window | 0.20 mm | 2 | 100 % |
 | Bushings, end cap, hinge nuts, ball head insert | 0.12 mm | 5 | 100 % |
-| Pivot pins, hinge screw | 0.12 mm | 6 | 100 % |
+| Hinge screw | 0.12 mm | 6 | 100 % |
 
-Number of pieces: 2 star knobs, 2 large and 2 small bushings, 4 pivot pins (print 6 to have spares), otherwise one of each.
+Number of pieces: 2 star knobs, 2 large bushings, 2 hinge nuts, otherwise one of each.
 
 Next: [Software guide](software.md)

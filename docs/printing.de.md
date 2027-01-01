@@ -9,7 +9,7 @@
 | Platte | Teile | Material | Zeit |
 |---|---|---|---|
 | 1 | Oberer Arm, Kamerahalter, 2 Sterngriffe | PETG oder PLA | 4 h 20 min |
-| 2 | Kleinteile: Buchsen, Drehzapfen, Endkappe | PETG oder PLA | 1 h |
+| 2 | Kleinteile: Buchsen, Endkappe | PETG oder PLA | 40 min |
 | 3 | Kameraplattform, Griff für die Kameraschraube, Mutternblock, Mutternhalter | PETG | 1 h 55 min |
 | 4 | Unterer Arm | PETG | 3 h 35 min |
 | 5 | Gehäuse für die Elektronik, Lagerblock, Kupplung | PETG | 2 h 40 min |
@@ -39,8 +39,8 @@ In der Druckdatei ist alles schon eingestellt. Diese Tabelle brauchst du nur fü
 | Gehäuse | 0,24 mm | 3 | 15 % |
 | Fenster | 0,20 mm | 2 | 100 % |
 | Buchsen, Endkappe, Scharniermuttern, Kugelkopf-Einsatz | 0,12 mm | 5 | 100 % |
-| Drehzapfen, Scharnierschraube | 0,12 mm | 6 | 100 % |
+| Scharnierschraube | 0,12 mm | 6 | 100 % |
 
-Stückzahlen: 2 Sterngriffe, 2 große und 2 kleine Buchsen, 4 Drehzapfen (6 drucken, dann hast du Ersatz), sonst je ein Teil.
+Stückzahlen: 2 Sterngriffe, 2 große Buchsen, 2 Scharniermuttern, sonst je ein Teil.
 
 Weiter: [Software-Anleitung](software.de.md)

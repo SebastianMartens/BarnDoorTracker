@@ -29,8 +29,11 @@ Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet.
 | 1 | **ESP32 NodeMCU**, USB-C, 38 Stifte | Der kleine Computer |
 | 6 | Jumper-Kabel, Buchse auf Buchse, 10 cm | Verbinden die beiden Platinen |
 | 1 | Gewindestange M5, gerade, auf 106 mm gekürzt | Öffnet die Arme |
-| 4 | Sechskantmuttern M5 | Eine läuft auf der Stange, eine sitzt unter dem Lagerblock, zwei helfen nur beim Zusammenbau |
-| 1 | Sicherungsmutter M5 mit Kunststoffring | Über dem Lagerblock |
+| 3 | Sechskantmuttern M5 | Eine läuft auf der Stange, zwei helfen nur beim Zusammenbau |
+| 2 | Sicherungsmuttern M5 mit Kunststoffring | Unter und über dem Lagerblock |
+| 1 | Unterlegscheibe M5, 10 mm breit | Unter der oberen Sicherungsmutter |
+| 4 | Gewindestifte M8 × 16 mit Innensechskant 4 mm (ohne Kopf) | Auf ihnen kippen die zwei Blöcke des Antriebs |
+| 2 | Schrauben M3 × 12, Kopf höchstens 6 mm breit, mit 2 Muttern M3 | Halten den Motor |
 | 3 | Sechskantschraube M8 × 30, Gewinde bis zum Kopf | Stativ, Drehgriff, Neigegriff |
 | 1 | Sechskantmutter M8 | Stativ |
 | 1 | Große Unterlegscheibe M8, 24 mm breit, 2 mm dick | Stativ |

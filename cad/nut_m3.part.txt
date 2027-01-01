@@ -1,0 +1,11 @@
+partdown 3
+part "Sechskantmutter M3" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Sechskantmutter M3, DIN 934 / ISO 4032, verzinkt"
+  sketch plan on xy { hex = ngon(6, across: 5.5 mm) }
+  nut = extrude(plan, 2.4 mm)
+  bore = hole(nut.top, at: [0, 0], d: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

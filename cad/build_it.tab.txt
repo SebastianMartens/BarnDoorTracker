@@ -26,9 +26,9 @@
     "knob.part",
     "print_screw.part",
     "print_nut.part",
-    "pivot_pin.part",
     "cap_nut.part",
     "bearing.part",
+    "rod_bushing.part",
     "ball_insert.part",
     "finder_shoe.part",
     "nut_keeper.part"
@@ -47,7 +47,11 @@
   },
   {
    "name": "2 normale M5-Muttern als Montagehilfe",
-   "note": "Damit hältst du die Stange fest, während du die Sicherungsmutter aufdrehst. Danach kommen sie wieder ab."
+   "note": "Damit hältst du die Stange fest, während du die Sicherungsmuttern aufdrehst. Danach kommen sie wieder ab."
+  },
+  {
+   "name": "Optional: Schraube M8 × 100 mit 2 Muttern M8",
+   "note": "Aus Metall statt der gedruckten Scharnierachse mit ihren zwei gedruckten Muttern. Steifer und haltbarer."
   },
   {
    "name": "Fett",
@@ -55,7 +59,7 @@
   },
   {
    "name": "Sekundenkleber",
-   "note": "Ein paar Tropfen für Mutternhalter, Kupplung und Endkappe."
+   "note": "Ein paar Tropfen für Mutternhalter, Endkappe und die Klemmschraube."
   },
   {
    "name": "Jumper-Kabel Buchse auf Buchse, 10 cm",
@@ -84,19 +88,20 @@
   "Säge und Feile für die Gewindestange",
   "Zange oder Schraubenschlüssel 8 mm",
   "2 Schraubenschlüssel oder Zangen bis 16 mm",
-  "Breiter Schlitzschraubendreher",
+  "Innensechskantschlüssel 4 mm für die M8-Gewindestifte",
+  "Schraubendreher oder Innensechskantschlüssel für die M3-Schrauben",
   "Lineal",
   "Computer mit Arduino IDE",
   "Handy mit Browser",
-  "Messschieber"
+  "Messschieber",
+  "Bohrer 8,5 mm, nur falls die Gewindestifte klemmen"
  ],
  "steps": [
   {
    "title": "Gedruckte Gewinde gängig machen",
-   "note": "Schrauben liegend auf der flachen Seite drucken, Schichthöhe 0,12 mm, 100 % Füllung. Ist im Druckfile eingestellt.\nAlle gedruckten Gewinde fetten. Gegen Verschleiß je einen Satz gedruckte Schrauben und Zapfen als Ersatz mitdrucken.\nKlemmt etwas, Grate abfeilen, nicht mit Gewalt drehen.\nMotor und Platinen sind nachgemessen. Geschätzt sind noch die Höhen von ESP32 und Treiberplatine mit Kabeln.",
+   "note": "Schrauben liegend auf der flachen Seite drucken, Schichthöhe 0,12 mm, 100 % Füllung. Ist im Druckfile eingestellt.\nAlle gedruckten Gewinde fetten. Gegen Verschleiß je einen Satz gedruckte Schrauben als Ersatz mitdrucken.\nKlemmt etwas, Grate abfeilen, nicht mit Gewalt drehen.\nMotor und Platinen sind nachgemessen. Geschätzt sind noch die Höhen von ESP32 und Treiberplatine mit Kabeln.",
    "show": [
     "axle",
-    "pins",
     "knob",
     "pan_bolt"
    ]
@@ -230,8 +235,8 @@
    ]
   },
   {
-   "title": "Zwei kleine Buchsen in den Lagerblock",
-   "note": "Beide übereinander von oben, bis auf den Bund. Bohrung leicht fetten.",
+   "title": "Stangenbuchse in den Lagerblock",
+   "note": "Die Buchse von oben eindrücken, den schmalen Hals voran. Er schaut unten 2 mm heraus.\nBohrung leicht fetten.",
    "moves": [
     {
      "add": "block",
@@ -239,7 +244,7 @@
      "from": "-z"
     },
     {
-     "add": "bearing_625",
+     "add": "rod_bushing",
      "on": "block",
      "from": "+z",
      "by": "press",
@@ -248,12 +253,12 @@
    ]
   },
   {
-   "title": "Gewindestange mit zwei Metallmuttern einsetzen",
-   "note": "Stange auf {rod.length as length} kürzen, Enden sauber entgraten und fetten.\nNormale M5-Mutter aufdrehen, bis unter ihr 7 mm Stange herausschauen. Stange von unten durch die Buchsen stecken.\nSicherungsmutter von oben aufdrehen, Kunststoffring nach oben. Sie geht schwer: Stange am oberen Ende mit zwei gekonterten M5-Muttern halten, nicht mit der Zange am Gewinde.\nNur so fest, dass nichts wackelt und die Stange sich leicht mit den Fingern dreht. Nach der Kupplung noch einmal prüfen.",
+   "title": "Gewindestange mit zwei Sicherungsmuttern einsetzen",
+   "note": "Stange auf {rod.length as length} kürzen, Enden entgraten und fetten.\nErste Sicherungsmutter unten aufdrehen, Kunststoffring zum Stangenende, bis 2 bis 3 mm Stange herausschauen. Dabei die Stange am anderen Ende mit zwei gekonterten M5-Muttern halten, nicht mit der Zange am Gewinde.\nStange von unten durch die Buchse stecken. Oben Scheibe auflegen und die zweite Sicherungsmutter aufdrehen, Kunststoffring nach oben.\nAnziehen, bis nichts mehr wackelt, dann ein kleines Stück zurück: Die Stange muss sich leicht mit den Fingern drehen. Jetzt ist noch kein Motor im Weg.\nDanach die zwei Hilfsmuttern abnehmen.",
    "moves": [
     {
      "add": "rod",
-     "on": "bearing_625",
+     "on": "rod_bushing",
      "from": [
       0.061,
       0,
@@ -261,7 +266,7 @@
      ]
     },
     {
-     "add": "rod_nut",
+     "add": "lock_nut[0]",
      "on": "rod",
      "from": [
       0.061,
@@ -272,7 +277,16 @@
      "with": "wrench"
     },
     {
-     "add": "lock_nut",
+     "add": "washer",
+     "on": "rod",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ]
+    },
+    {
+     "add": "lock_nut[1]",
      "on": "rod",
      "from": [
       -0.061,
@@ -332,27 +346,12 @@
    ]
   },
   {
-   "title": "Kupplung auf die Stange schrauben",
-   "note": "Einen Tropfen Sekundenkleber ins runde Loch, nicht in den Schlitz.\nVon unten aufdrehen und gegen die Mutter darüber festziehen (16 mm oder Zange).",
+   "title": "Kupplung auf die Motorwelle stecken",
+   "note": "Nur stecken, kein Kleber, kein Gewinde. Schlitz auf die flache Motorwelle, bis zum Anschlag.\nGeht es schwer, den Schlitz mit einer kleinen Feile etwas weiten. Nicht auf die Welle schlagen: Das schadet dem Getriebe.",
    "moves": [
     {
-     "add": "coupler",
-     "on": "rod",
-     "from": [
-      0.061,
-      0,
-      -0.9981
-     ],
-     "by": "screw",
-     "with": "wrench",
-     "glue": true
-    }
-   ]
-  },
-  {
-   "title": "Motor unter den Block klicken",
-   "note": "Welle in den Schlitz der Kupplung führen, dabei die Stange drehen. Kabel zeigt nach vorn, weg vom Scharnier.\nHochschieben, bis beide Federarme unter die Motorlaschen schnappen. Die Stifte müssen in den Löchern der Laschen sitzen.\nLösen: beide Arme leicht nach außen biegen.",
-   "moves": [
+     "on": "motor"
+    },
     {
      "add": "shaft",
      "on": "motor",
@@ -363,20 +362,66 @@
      ]
     },
     {
+     "add": "coupler",
+     "on": "shaft",
+     "from": [
+      -0.061,
+      0,
+      0.9981
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Motor mit zwei M3-Schrauben befestigen",
+   "note": "Zwei M3-Muttern von außen in die Taschen der beiden Beine schieben.\nMotor von unten heranführen, Kabel nach vorn, weg vom Scharnier. Stange langsam mit den Fingern drehen, bis die Mutter in den Sechskant der Kupplung rutscht. Dann liegt der Motor von selbst flach an.\nZwei Schrauben M3 × 12 von unten durch die Motorlaschen drehen, nur handfest.\nLiegt der Motor nicht flach an, nicht mit den Schrauben heranziehen, sondern die Stange weiterdrehen.",
+   "moves": [
+    {
+     "add": "motor_nut[0]",
+     "on": "block",
+     "from": "-y"
+    },
+    {
+     "add": "motor_nut[1]",
+     "on": "block",
+     "from": "+y"
+    },
+    {
      "add": "motor",
      "on": "block",
      "from": [
       0.061,
       0,
       -0.9981
+     ]
+    },
+    {
+     "add": "motor_screw[0]",
+     "on": "block",
+     "from": [
+      0.061,
+      0,
+      -0.9981
      ],
-     "by": "snap"
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "motor_screw[1]",
+     "on": "block",
+     "from": [
+      0.061,
+      0,
+      -0.9981
+     ],
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
   {
    "title": "Antrieb in beide Arme einsetzen",
-   "note": "Arme zuklappen, Antrieb von unten durch beide Schlitze schieben. Passen die Löcher nicht, den oberen Block auf der Stange verdrehen.\nVier Drehzapfen mit dem Schlitzschraubendreher eindrehen, bis sie bündig sind.\nBeide Blöcke müssen noch frei kippen.",
+   "note": "Arme zuklappen, Antrieb von unten durch beide Schlitze schieben. Passen die Löcher nicht, den oberen Block auf der Stange verdrehen.\nVier M8-Gewindestifte aus Metall mit dem Innensechskantschlüssel gerade eindrehen, bis sie bündig sind. In neuen Armen schneiden sie ihr Gewinde selbst: etwas Fett, nach jeder Umdrehung kurz zurück.\nPassen die Stifte nicht in den Block, seine zwei Löcher mit 8,5 mm aufbohren.\nBeide Blöcke müssen noch frei kippen.",
    "moves": [
     {
      "add": [
@@ -385,7 +430,7 @@
      "on": "block",
      "from": "-y",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "hand"
     },
     {
      "add": [
@@ -394,7 +439,7 @@
      "on": "block",
      "from": "+y",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "hand"
     },
     {
      "add": [
@@ -403,7 +448,7 @@
      "on": "nutblock",
      "from": "-y",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "hand"
     },
     {
      "add": [
@@ -412,7 +457,7 @@
      "on": "nutblock",
      "from": "+y",
      "by": "screw",
-     "with": "screwdriver"
+     "with": "hand"
     }
    ]
   },

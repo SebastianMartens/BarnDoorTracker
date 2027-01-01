@@ -7,18 +7,20 @@ part "Kupplung" {
 
   param shaft_d = 5.15 mm in 5..5.4 mm "Loch fuer die Motorwelle"
   param flats = 3.1 mm in 3..3.4 mm "Breite an den Flachseiten"
-  param core = 4.5 mm in 4.3..4.7 mm "Kernloch fuer die Gewindestange"
+  param nut_across = 8.25 mm in 8.1..8.6 mm "Sechskant fuer die M5-Mutter, sie hat 8 mm"
 
-  // Sechskant 16 mm: gegen die Metallmutter darueber kontern
-  sketch plan on xy(-24 mm) { hex = ngon(6, across: 16 mm) }
-  body = extrude(plan, 15.3 mm)
+  // why: wird nur gesteckt. Unten sitzt sie auf dem Absatz der Motorwelle, oben greift sie ueber die M5-Mutter
+  sketch plan on xy(-24.4 mm) { round = circle(d: 14 mm) }
+  body = extrude(plan, 15.2 mm)
   soft = chamfer(edges(body.top, body.sides) + edges(body.bottom, body.sides), 0.6 mm)
-  // Gewindestange von oben
-  sketch rod_plan on body.top { outline = circle(d: core) }
-  rod_hole = cut(rod_plan, depth: 7.8 mm)
+  // Sechskant fuer die Mutter, tief genug fuer das Ende der Stange
+  sketch nut_plan on body.top { hex = ngon(6, across: nut_across) }
+  nut_socket = cut(nut_plan, depth: 8 mm)
+  // why: Trichter, damit sich die Mutter beim Hochschieben selbst einfaedelt
+  lead_in = chamfer(edges(nut_socket.walls, body.top), 0.8 mm)
   // Schlitz fuer die abgeflachte Motorwelle von unten
   sketch shaft_plan on body.bottom { outline = circle(d: shaft_d) & rect(flats, 8 mm) }
-  shaft_slot = cut(shaft_plan, depth: 7 mm)
+  shaft_slot = cut(shaft_plan, depth: 7.4 mm)
 
   frame spin_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame motor_shaft = place(origin: [0, 0, -28.5 mm], z: [0, 0, 1], x: [1, 0, 0])
