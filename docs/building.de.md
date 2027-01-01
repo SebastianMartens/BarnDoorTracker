@@ -39,7 +39,9 @@ Lade vorher das [Programm](software.de.md) auf den ESP32.
 14. **Sechs Kabel am ESP32 anstecken**, wie in der [Verkabelung](wiring.de.md) gezeigt.
 15. **Platinen ins Gehäuse.** ESP32 mit den Stiften nach oben: USB-Kante unter die zwei kleinen Nasen schieben, das andere Ende auf die zwei Zapfen legen und in den Haken drücken. Treiberplatine senkrecht in die Nuten schieben, Bauteile zum ESP32, Stifte IN1 bis IN4 oben auf der USB-Seite. Klares Fenster in die Führung an der Seitenwand schieben.
 16. **Treiberplatine und Motor anschließen**, USB-Kabel abgezogen. Das Motorkabel seitlich am Motor vorbeilegen und eine Schlaufe lassen, denn der Motor kippt etwas mit.
-17. **Gehäuse schließen.** Kabel nach innen legen, nichts darf den Motor berühren. Die vier Zungen durch den unteren Arm drücken, bis sie einrasten. Zum Öffnen die Zungen nacheinander nach außen ziehen.
+17. **Gehäuse schließen.** Kabel nach innen legen, nichts darf den Motor berühren. Das Gehäuse so unter den unteren Arm halten, dass seine zwei kurzen Stege in den vorderen Aussparungen sitzen. Die Arme etwas öffnen. Die Klammer von der Spitze her über Arm und Gehäuse schieben, die abgeschrägte Kante voran, bis sie auf beiden Seiten einrastet. Zum Öffnen beide Seiten oben leicht nach außen ziehen und die Klammer abziehen.
+
+    *Schon das ältere Gehäuse mit vier Zungen gedruckt?* Es passt weiterhin: die Reste der zwei hinteren Zungen ganz entfernen, die vorderen bündig abschneiden und die Klammer verwenden.
 
 ## Kamera
 

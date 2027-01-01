@@ -12,7 +12,7 @@ Open [`print/StarTracker_all_plates.3mf`](../print/StarTracker_all_plates.3mf) i
 | 2 | Small parts: bushings, end cap | PETG or PLA | 40 min |
 | 3 | Camera platform, camera screw knob, nut block, tripod nut keeper | PETG | 1 h 55 min |
 | 4 | Lower arm | PETG | 3 h 35 min |
-| 5 | Box for the electronics, bearing block, coupler | PETG | 2 h 40 min |
+| 5 | Box for the electronics with its clamp, bearing block, coupler | PETG | 3 h 20 min |
 | 6 | Clear window for the status light (one spare) | Transparent PLA | 3 min |
 | 7 | Hinge screw with 2 nuts. Only if you don't use a metal screw | PETG | 30 min |
 | 8 | *Optional:* [rail mount](rail-mount.md) for astronomy cameras | PETG | 3 h 15 min |
@@ -37,6 +37,7 @@ They are already set in the print file. You only need this table if you use the 
 | Bearing block | 0.20 mm | 4 | 60 % |
 | Coupler | 0.20 mm | 4 | 100 % |
 | Box (housing) | 0.24 mm | 3 | 15 % |
+| Clamp for the box. Print it standing on its side as in the file | 0.24 mm | 5 | 40 % |
 | Window | 0.20 mm | 2 | 100 % |
 | Bushings, end cap, hinge nuts, ball head insert | 0.12 mm | 5 | 100 % |
 | Hinge screw | 0.12 mm | 6 | 100 % |

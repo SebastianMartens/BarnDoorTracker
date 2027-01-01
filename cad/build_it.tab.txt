@@ -20,6 +20,7 @@
     "swivel_top.part",
     "coupler.part",
     "housing.part",
+    "housing_clamp.part",
     "bracket.part",
     "camera_mount.part",
     "camera_knob.part",
@@ -33,7 +34,7 @@
     "finder_shoe.part",
     "nut_keeper.part"
    ],
-   "note": "Etwa {parts.mass as mass}, für: {parts}. Das Gehäuse darf jede Farbe haben.",
+   "note": "Etwa {parts.mass as mass}, für: {parts}. Gehäuse und Klammer dürfen jede Farbe haben.",
    "inputs": [
     "material = PETG"
    ]
@@ -627,14 +628,28 @@
    ]
   },
   {
-   "title": "Gehäuse unter den Arm klicken",
-   "note": "Kabel nach innen legen, nichts einklemmen, nichts am Motor schleifen lassen.\nVier Zungen durch die Aussparungen der Deckplatte schieben, bis sie einrasten. Die Platte hält die Treiberplatine fest.\nÖffnen ohne Werkzeug: Zungen nacheinander leicht nach außen ziehen.\nArm ganz öffnen und schließen: Der Motor darf nirgends anstoßen.",
+   "title": "Gehäuse unter den Arm setzen",
+   "note": "Kabel nach innen legen, nichts einklemmen, nichts am Motor schleifen lassen.\nDie zwei kurzen Stege oben am Gehäuse in die vorderen Aussparungen der Deckplatte setzen. Die Platte hält die Treiberplatine fest. Gehäuse festhalten.",
    "moves": [
     {
      "add": "housing",
      "on": "low",
-     "from": "-z",
-     "by": "snap"
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Gehäuseklammer aufschieben",
+   "note": "Arme etwas öffnen. Klammer von der Spitze her über Deckplatte und Gehäuse schieben, die abgeschrägte Kante voran, bis sie auf beiden Seiten einrastet. Kein Werkzeug, keine Schrauben.\nÖffnen: beide Seiten oben leicht nach außen ziehen und die Klammer zur Spitze abziehen.\nAltes Gehäuse mit abgebrochenen Zungen: Reste der hinteren zwei Zungen ganz entfernen, vordere Reste bündig abschneiden. Dann passt die Klammer auch dort.\nArm ganz öffnen und schließen: Der Motor darf nirgends anstoßen.",
+   "moves": [
+    {
+     "add": "housing_clamp",
+     "on": "low",
+     "from": "+x",
+     "by": "snap",
+     "past": [
+      "housing"
+     ]
     }
    ]
   },

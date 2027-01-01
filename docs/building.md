@@ -39,7 +39,9 @@ Put the [software](software.md) on the ESP32 before this step.
 14. **Plug the six cables into the ESP32** as shown in the [wiring guide](wiring.md).
 15. **Boards into the box.** ESP32 with the pins facing up: slide the USB edge under the two small noses, lay the other end onto the two pegs and press it into the hook. Slide the driver board upright into its slots, parts facing the ESP32, pins IN1 to IN4 at the top on the USB side. Slide the clear window into the guide in the side wall.
 16. **Connect the driver board and the motor**, USB unplugged. Lay the motor cable past the side of the motor and leave a loop, because the motor tilts a little.
-17. **Close the box.** Tuck the cables in, nothing may touch the motor. Push the four tongues through the lower arm until they click. To open it later, pull the tongues outwards one after the other.
+17. **Close the box.** Tuck the cables in, nothing may touch the motor. Hold the box under the lower arm so that its two short ridges sit in the front notches. Open the arms a little. Slide the clamp over arm and box from the tip, bevelled edge first, until it clicks on both sides. To open it later, pull both sides outwards a little at the top and slide the clamp off.
+
+    *Already printed the older box with four tongues?* It still fits: remove the rest of the two rear tongues completely, cut off the front ones flush, and use the clamp.
 
 ## Camera
 
