@@ -4,7 +4,7 @@
 
 Read each step completely before you start it. Nothing here needs force: if something gets stuck, remove burrs with a file instead of pushing harder.
 
-**Tools:** soldering iron (ideally with a tip for M8 inserts), saw and file for the threaded rod, 13 mm and 8 mm wrench, 4 mm hex key, a key or screwdriver for the M3 screws, ruler.
+**Tools:** soldering iron (ideally with a tip for M8 inserts), saw and file for the threaded rod, 13 mm and 8 mm wrench, 2.5 mm hex key, a key or screwdriver for the M3 screws, ruler.
 
 **Good to know:** the hinge end of the tracker is the north end, marked NORD.
 
@@ -30,7 +30,9 @@ Read each step completely before you start it. Nothing here needs force: if some
 10. **End cap.** Turn it onto the top of the rod and fix it with super glue. It keeps the arms from opening too far.
 11. **Coupler.** Push it onto the flat motor shaft, slot first, to the stop. No glue. If it is tight, widen the slot a little with a small file. Don't hit it, that damages the gears of the motor.
 12. **Motor.** Push the two M3 nuts into the side pockets of the bearing block. Bring the motor up from below, its cable pointing away from the hinge. Turn the rod slowly with your fingers until its nut slides into the hexagon of the coupler. The motor then lies flat by itself. Fix it with the two M3 × 12 screws from below, hand-tight. If it does not lie flat, keep turning the rod. Don't pull it up with the screws.
-13. **Put the drive into the arms.** Close the arms and push the drive through both slots from below. Turn in the four M8 set screws with the hex key until they are flush. They cut their own thread: start straight, use a little grease, and turn back briefly after each turn. If a set screw does not fit into a block, drill the hole in the block to 8.5 mm. Both blocks must still tilt freely.
+13. **Put the drive into the arms.** Close the arms and push the drive through both slots from below. Turn in the four M5 set screws with the hex key until they are flush. They cut their own thread: start straight, use a little grease, and turn back briefly after each turn. If a set screw does not fit into a block, drill the hole in the block to 5.5 mm. Both blocks must still tilt freely.
+
+    *Arms printed from an older version?* Their holes are for M8 × 16 set screws. Use those, together with the two blocks from the same version. Don't mix old and new parts here.
 
 ## Electronics
 

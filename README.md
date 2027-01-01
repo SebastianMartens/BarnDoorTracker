@@ -32,7 +32,7 @@ You don't need to know electronics. Six cables are plugged in, not soldered. The
 | 3 | M5 hex nuts | One runs on the rod, two only help during assembly |
 | 2 | M5 lock nuts with plastic ring | Below and above the bearing block |
 | 1 | M5 washer, 10 mm wide | Under the upper lock nut |
-| 4 | M8 × 16 set screws with a 4 mm hex socket (no head) | The two blocks of the drive tilt on them |
+| 4 | M5 × 16 set screws with a 2.5 mm hex socket (no head) | The two blocks of the drive tilt on them |
 | 2 | M3 × 12 screws, head at most 6 mm wide, with 2 M3 nuts | Hold the motor |
 | 3 | M8 × 30 hex screw, threaded all the way | Tripod, turn knob, tilt knob |
 | 1 | M8 hex nut | Tripod |

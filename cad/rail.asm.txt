@@ -25,7 +25,7 @@ assembly "Star Tracker" {
   use axle_nut = part("print_nut.part", copies: 2)
   use bearing_608 = part("bearing.part", copies: 2)
   use rod_bushing = part("rod_bushing.part")
-  use pins = part("grub_m8.part", copies: 4)
+  use pins = part("grub_m5.part", copies: 4)
   use motor_screw = part("screw_m3.part", copies: 2)
   use motor_nut = part("nut_m3.part", copies: 2)
   use lock_nut = part("locknut_m5.part", copies: 2)

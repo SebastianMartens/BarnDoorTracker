@@ -6,11 +6,11 @@
  "inputs": ["25 N"],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d1lo3wj42166136261;axis=z;parts=008xy,1,0 067zc,2,0 155qd,1,1 1e90s,4,2 2exv5,1,0 2hyzw,2,0 2kbo2,1,0 3437y,1,0 56wxz,1,0 6vkjy,1,0 81h4z,1,0 8nl9b,1,0 8sq0z,2,0 97o2j,2,0 991gl,1,0 bzyrq,1,1 cu87w,1,0 d9lof,1,0 e4c2i,1,0 ejtc8,1,0 fwpxl,1,0 hq78z,1,0 j263i,3,0 lg1v2,1,0 lxf9r,1,0 mo44u,1,1 npjuv,2,0 ny4rz,2,0 orbws,2,0 pl2ht,1,1 pqfm7,1,0 qcrm8,1,0 qzcps,1,0 qzfe8,1,0 se4iv,1,0 v0mgf,1,0 wj0vm,3,0 y7hi0,1,0;155qd:contact=-10,10,-2.466,2.5 -18,18,-2.491,2.491 -7,7,-7,7;1e90s:contact=-10,10,-4.177,-4.177,4.184,4.184 -18,18,-18,11.6,-11.6,18 -7,7,-4.182,-4.182,4.182,4.182;bzyrq:contact=-10,10,-4.619,4.619 -18,18,-4,4 -7,7,-3,1;mo44u:contact=-10,10,-10,10 -18,18,-18,18 -7,7,-7,-5.912;pl2ht:contact=-10,10,-10,10 -18,18,-18,18 -7,7,-7,7;pl2ht:material=PETG;1e90s:material=1018 steel;25 N @  @ 25=25;pl2ht:layout=17500,0,-88.3,0,-15.4,20,36,14;bzyrq:layout=73.9,0,0,0,-1,20,36,14;#=1ug39zt",
-  "touches": "0=1;0:pl2ht=1;0:1e90s=0.93;1=1;1:pl2ht=1;1:bzyrq=1;2=1;2:pl2ht=1;2:bzyrq=1;3=1;3:pl2ht=1;3:bzyrq=1;4=1;4:pl2ht=1;4:bzyrq=1",
+  "loads": "source=dduldi82166136261;axis=z;parts=008xy,1,0 067zc,2,0 155qd,1,1 2exv5,1,0 2hyzw,2,0 2kbo2,1,0 3437y,1,0 56wxz,1,0 6vkjy,1,0 81h4z,1,0 8nl9b,1,0 8sq0z,2,0 97o2j,2,0 991gl,1,0 bzyrq,1,1 cu87w,1,0 d9lof,1,0 e4c2i,1,0 ejtc8,1,0 fwpxl,1,0 hq78z,1,0 j263i,3,0 lg1v2,1,0 lxf9r,1,0 mo44u,1,1 npjuv,2,0 ny4rz,2,0 om1xd,4,2 orbws,2,0 pl2ht,1,1 pqfm7,1,0 qcrm8,1,0 qzcps,1,0 qzfe8,1,0 se4iv,1,0 v0mgf,1,0 wj0vm,3,0 y7hi0,1,0;155qd:contact=-10,10,-2.466,2.5 -18,18,-2.491,2.491 -7,7,-7,7;bzyrq:contact=-10,10,-4.619,4.619 -18,18,-4,4 -7,7,-3,1;mo44u:contact=-10,10,-10,10 -18,18,-18,18 -7,7,-7,-5.912;om1xd:contact=-10,10,-2.595,-2.595,2.595,2.595 -18,18,-18,11.6,-11.6,18 -7,7,-2.589,-2.589,2.589,2.589;pl2ht:contact=-10,10,-10,10 -18,18,-18,18 -7,7,-7,7;pl2ht:material=PETG;om1xd:material=1018 steel;25 N @  @ 25=25;pl2ht:layout=17500,0,-88.3,0,-15.4,20,36,14;bzyrq:layout=73.9,0,0,0,-1,20,36,14;#=1kxbqra",
+  "touches": "0=1;0:pl2ht=1;0:om1xd=0.93;1=1;1:pl2ht=1;1:om1xd=0.93;2=1;2:pl2ht=1;2:bzyrq=1;3=1;3:pl2ht=1;3:bzyrq=1;4=1;4:pl2ht=1;4:bzyrq=1;5=1;5:pl2ht=1;5:bzyrq=1",
   "strength": "formed=",
-  "answer": "source=d1a4n4412166136261;axis=z;solid=1166715145;strength=45645149;up=[0.061,0,0.998];asked=2426464501;seconds=10",
-  "edges": "lid7o7=z -4.25~-0.15 -4.25~4.25 near min0:-4 min1:1|nut_pocket flat [0,0,1] from [-4.79,-4.15,-4] to [10,4.15,-4] 0t7z-lpm3-71-@is1z|nut_pocket flat [0,0,-1] from [-4.79,-4.15,1] to [10,4.15,1] 0t7z-lpm3-71-@lv6h;vz9po3=x 4~4 -4.79~10 near max0:2.9 max:10,y 0~0 -4.15~4.15 middle min0:-2.9 max0:2.9,z 1~1 1~1 near min:1 min:1|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x;1no1fnk=x -3.7~-3.7 -4.79~10 near min0:-2.9 min:-4.79,y 0~0 -4.15~4.15 middle min0:-2.9 max0:2.9,z 1~1 1~1 near min:1 min:1|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x;5wdtu7=x 0~0 -4.79~10 middle max0:-2.4 max1:2.9,y 3.5~3.5 -4.15~4.15 middle max1:2.9 max:4.15,z 1~1 1~1 near min:1 min:1|nut_pocket flat [0.87,-0.5,0] from [-4.79,0,-4] to [-2.4,4.15,1] 0t7z-lpm3-115-@2mjy|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x;175vwa6=x 0~0 -4.79~10 middle max0:-2.4 max1:2.9,y -3.5~-3.5 -4.15~4.15 middle min1:-2.9 min:-4.15,z 1~1 1~1 near min:1 min:1|nut_pocket flat [0.87,0.5,0] from [-4.79,-4.15,-4] to [-2.4,0,1] 0t7z-lpm3-115-@i4dp|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x"
+  "answer": "source=dduldi82166136261;axis=z;solid=2790961665;strength=45645149;up=[0.061,0,0.998];asked=103982716;seconds=9",
+  "edges": "1m9bywt=z -2.65~-0.1 -2.65~2.65 near min:-2.65 max:2.65;1oehqjo=z -2.65~-0.1 -2.65~2.65 near min:-2.65 max:2.65;vz9po3=x 4~4 -4.79~10 near max0:2.9 max:10,y 0~0 -4.15~4.15 middle min0:-2.9 max0:2.9,z 1~1 1~1 near min:1 min:1|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x;1no1fnk=x -3.7~-3.7 -4.79~10 near min0:-2.9 min:-4.79,y 0~0 -4.15~4.15 middle min0:-2.9 max0:2.9,z 1~1 1~1 near min:1 min:1|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x;5wdtu7=x 0~0 -4.79~10 middle max0:-2.4 max1:2.9,y 3.5~3.5 -4.15~4.15 middle max1:2.9 max:4.15,z 1~1 1~1 near min:1 min:1|nut_pocket flat [0.87,-0.5,0] from [-4.79,0,-4] to [-2.4,4.15,1] 0t7z-lpm3-115-@2mjy|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x;175vwa6=x 0~0 -4.79~10 middle max0:-2.4 max1:2.9,y -3.5~-3.5 -4.15~4.15 middle min1:-2.9 min:-4.15,z 1~1 1~1 near min:1 min:1|nut_pocket flat [0.87,0.5,0] from [-4.79,-4.15,-4] to [-2.4,0,1] 0t7z-lpm3-115-@i4dp|rod_hole hole [0,0,-1] from [-2.9,-2.9,1] to [2.9,2.9,7] 0t7z-bt4j-314-j0bz-@2w5x"
  },
  "partBox": [
   [-10,-18,-7],
@@ -22,13 +22,21 @@
  "temperature": "20 °C",
  "clamps": [
   {
-   "name": "Block liegt auf den Drehzapfen",
+   "name": "Stift vorn",
    "faces": [
-    "pin_front hole [0,1,0] from [-4.25,-18,-4.25] to [4.25,-10,4.25] 0t7z-lpm3-296-@3gy4",
-    "pin_back hole [0,1,0] from [-4.25,10,-4.25] to [4.25,18,4.25] 0t7z-lpm3-296-@p0qq"
+    "pin_front hole [0,1,0] from [-2.65,-18,-2.65] to [2.65,-10,2.65] 0t7z-lpm3-314-@3gy4"
    ],
    "between": {
-    "z": ["-4.25 mm","-0.15 mm"]
+    "z": ["-2.65 mm","-0.1 mm"]
+   }
+  },
+  {
+   "name": "Stift hinten",
+   "faces": [
+    "pin_back hole [0,1,0] from [-2.65,10,-2.65] to [2.65,18,2.65] 0t7z-lpm3-314-@p0qq"
+   ],
+   "between": {
+    "z": ["-2.65 mm","-0.1 mm"]
    }
   }
  ],
