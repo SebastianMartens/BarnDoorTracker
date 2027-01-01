@@ -12,7 +12,7 @@
 | 2 | Kleinteile: Buchsen, Endkappe | PETG oder PLA | 40 min |
 | 3 | Kameraplattform, Griff für die Kameraschraube, Mutternblock, Mutternhalter | PETG | 1 h 55 min |
 | 4 | Unterer Arm | PETG | 3 h 35 min |
-| 5 | Gehäuse für die Elektronik, Lagerblock, Kupplung | PETG | 2 h 40 min |
+| 5 | Gehäuse für die Elektronik mit Klammer, Lagerblock, Kupplung | PETG | 3 h 20 min |
 | 6 | Klares Fenster für das Statuslicht (eins als Ersatz) | Transparentes PLA | 3 min |
 | 7 | Scharnierschraube mit 2 Muttern. Nur, wenn du keine aus Metall nimmst | PETG | 30 min |
 | 8 | *Optional:* [Schienenhalterung](rail-mount.de.md) für Astrokameras | PETG | 3 h 15 min |
@@ -37,6 +37,7 @@ In der Druckdatei ist alles schon eingestellt. Diese Tabelle brauchst du nur fü
 | Lagerblock | 0,20 mm | 4 | 60 % |
 | Kupplung | 0,20 mm | 4 | 100 % |
 | Gehäuse | 0,24 mm | 3 | 15 % |
+| Klammer für das Gehäuse. Hochkant drucken, wie in der Datei | 0,24 mm | 5 | 40 % |
 | Fenster | 0,20 mm | 2 | 100 % |
 | Buchsen, Endkappe, Scharniermuttern, Kugelkopf-Einsatz | 0,12 mm | 5 | 100 % |
 | Scharnierschraube | 0,12 mm | 6 | 100 % |

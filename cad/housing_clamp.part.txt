@@ -1,0 +1,38 @@
+partdown 3
+part "Gehaeuseklammer" {
+  use low = part("lower_arm.part")
+  material "PETG"
+  color "#e6e0d2"
+  made by print(walls: 5, infill: 40, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 4 mm in 3.2..5 mm "Wandstaerke"
+  param wide = 41 mm in 30..43 mm "Breite der Klammer"
+  param side_gap = 0.25 mm in 0.1..0.5 mm "Spiel an den Seiten"
+  param height_gap = 0.3 mm in 0.1..0.6 mm "Spiel in der Hoehe"
+  param bump = 1.5 mm in 0.9..1.6 mm "Hoehe der Rastnoppe"
+
+  // Umgreift Deckplatte und Gehaeuse wie ein C, wird von der Spitze her aufgeschoben
+  let lid = low.base + 3 mm
+  let floor_z = low.base - 49 mm
+  let inner = low.house_w / 2 + side_gap
+  let outer = inner + wall
+  let end_x = 216 mm
+  let lip = lid + height_gap / 2
+  let bed = floor_z - height_gap / 2
+  sketch profile on yz(end_x - wide) {
+    outline = polygon([[28.6 mm, lip], [inner, lip], [inner, bed], [-inner, bed], [-inner, lip], [-28.6 mm, lip], [-28.6 mm, lip + wall], [-outer, lip + wall], [-outer, bed - wall], [outer, bed - wall], [outer, lip + wall], [28.6 mm, lip + wall]], corner: [0, 0, 0, 0, 0, 0, 1 mm, 3 mm, 3 mm, 3 mm, 3 mm, 1 mm])
+  }
+  body = extrude(profile, wide)
+  // Fase am Anfang: gleitet leichter auf und gleicht die breite erste Druckschicht aus
+  lead_in = chamfer(edges(body.start, body.sides), 0.6 mm)
+
+  // why: flache Schraege zum Aufschieben, steile zum Halten. Rastet in der Aussparung von Deckplatte und Gehaeuse
+  sketch bump_plan on xy(lid - 15 mm) { nub = polygon([[198.3 mm, inner + 0.5 mm], [198.3 mm, inner], [203.3 mm, inner - bump], [212.9 mm, inner - bump], [213.9 mm, inner], [213.9 mm, inner + 0.5 mm]]) }
+  bump_a = extrude(bump_plan, 14.5 mm)
+  bump_b = mirror(bump_a, across: xz)
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // why: auf der Stirnseite gedruckt biegen sich die Schenkel entlang der Schichten, nicht quer dazu
+  frame print_bed = place(origin: [end_x - wide, 0, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

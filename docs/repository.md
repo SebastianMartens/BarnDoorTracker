@@ -33,6 +33,8 @@ Simulated for typical PETG prints, not measured. The safety factor says how many
 | Nut block, 100 N | 8.5 | 3 |
 | Tripod connection, knock / tightened firmly | 4.4 / 2.4 | 3 / 1.5 |
 | Star knob, tightened firmly | 2.7 | 1.5 |
+| Clamp of the box, 30 N knock on the box | 10 | 3 |
+| Clamp of the box, spread while sliding it on | 4.9 | 1.5 |
 
 ## Known gaps
 
@@ -40,4 +42,5 @@ Simulated for typical PETG prints, not measured. The safety factor says how many
 - The motor has not been tested under load in the assembled tracker.
 - The camera platform is new and has not been printed yet.
 - The height of the ESP32 in the housing is estimated.
+- The clamp of the box is new and has not been printed yet.
 - The foot of the red dot finder has not been measured, so its holder is not ready to print.

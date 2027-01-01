@@ -40,17 +40,12 @@ part "Gehaeuse fuer Motor und Elektronik" {
   sketch inner_plan on xy(top) { room = rect(low.house_l - 4.8 mm, low.house_w - 4.8 mm, center: [low.house_x, 0], corner: 1.6 mm) }
   room = cut(inner_plan, depth: depth - 2.4 mm)
 
-  // Zungen greifen durch die Deckplatte und rasten darueber ein
-  sketch tongue_view on xz(half) { tongues = repeat(rect(16 mm, 14 mm), at: [[150 mm, top - 1 mm], [206 mm, top - 1 mm]]) }
-  tongue = extrude(tongue_view, 2.4 mm, down: true)
-  sketch hook_view on yz(142 mm) { hook = polygon([[2.3 mm - half, top + 3.2 mm], [3.7 mm - half, top + 3.6 mm], [2.3 mm - half, top + 6 mm]]) }
-  hook = extrude(hook_view, 16 mm)
-  sketch hook_view_b on yz(198 mm) { hook = polygon([[2.3 mm - half, top + 3.2 mm], [3.7 mm - half, top + 3.6 mm], [2.3 mm - half, top + 6 mm]]) }
-  hook_b = extrude(hook_view_b, 16 mm)
-  other_side = mirror(tongue + hook + hook_b, across: xz)
-  // Schlitze machen die Zungen weich
-  sketch slit_view on xz(40 mm) { slits = repeat(rect(1 mm, 24 mm), at: [[141.5 mm, top - 11 mm], [158.5 mm, top - 11 mm], [197.5 mm, top - 11 mm], [214.5 mm, top - 11 mm]]) }
-  slits = cut(slit_view, depth: 80 mm)
+  // Zwei kurze, steife Stege vorn sitzen in den Aussparungen der Deckplatte und richten das Gehaeuse aus
+  sketch stud_plan on xy(top - 0.5 mm) { studs = repeat(rect(15.8 mm, 2 mm), at: [[150 mm, half - 1.2 mm], [150 mm, 1.2 mm - half]]) }
+  studs = extrude(stud_plan, 3.2 mm)
+  // why: hier rastet die Gehaeuseklammer ein, sie haelt das Gehaeuse statt biegsamer Zungen
+  sketch catch_plan on xy(top) { pockets = repeat(rect(16.8 mm, 3.2 mm), at: [[206 mm, half], [206 mm, -half]]) }
+  catches = cut(catch_plan, depth: 14 mm)
 
   // ESP32 liegt flach, Stifte nach oben: Auflagen und seitliche Fuehrung
   sketch rail_plan on xy(floor_z) {
@@ -116,17 +111,6 @@ part "Gehaeuse fuer Motor und Elektronik" {
   uln_wall = extrude(uln_wall_plan, depth - 1 mm)
   sketch uln_slot_plan on xy(top) { slot = rect(2.1 mm, uln_l, center: [uln_x - 0.8 mm, 0]) }
   uln_slot = cut(uln_slot_plan, depth: 0.7 mm + uln_w)
-
-  // Spalte neben den Zungen von innen abdecken: am festen Wandstueck angewachsen, vor der Zunge 0,4 mm Luft
-  let wall_y = half - 2.4 mm
-  sketch back_view on yz(138.5 mm) { back = polygon([[wall_y + 0.4 mm, top - 27 mm], [wall_y, top - 26.6 mm], [wall_y - 1.6 mm, top - 25 mm], [wall_y - 1.6 mm, top - 0.4 mm], [wall_y + 0.4 mm, top - 0.4 mm]]) }
-  back_a = extrude(back_view, 2.5 mm)
-  sketch flap_view on yz(141 mm) { flap = polygon([[wall_y, top - 26.6 mm], [wall_y - 1.6 mm, top - 25 mm], [wall_y - 1.6 mm, top - 0.4 mm], [wall_y - 0.4 mm, top - 0.4 mm], [wall_y - 0.4 mm, top - 23 mm], [wall_y, top - 23 mm]]) }
-  flap_a = extrude(flap_view, 2.5 mm)
-  back_b = mirror(back_a + flap_a, across: yz(150 mm))
-  // gespiegelt wird Zunge 1 auf Zunge 2, so bleibt immer die Wand der feste Teil
-  back_c = mirror(back_a + flap_a + back_b, across: yz(178 mm))
-  back_d = mirror(back_a + flap_a + back_b + back_c, across: xz)
 
   // Klares Fenster: die Scheibe steckt von oben in einer Fuehrung, die Deckplatte haelt sie. Zeigt zur Seite, weg von der Kamera
   let pane_x = 167.5 mm
