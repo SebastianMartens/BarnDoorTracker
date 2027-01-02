@@ -1,0 +1,27 @@
+partdown 3
+part "Drehgriff 1/4 Zoll" {
+  material "PETG"
+  color "#d9652b"
+  made by print(walls: 5, infill: 60, layer: 0.24 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param size = 34 mm in 32..36 mm "Durchmesser"
+
+  // Bund sitzt versenkt im Fuss des Kamerahalters und drueckt ihn auf den Arm
+  sketch collar_plan on xy { collar = circle(d: 23.6 mm) }
+  collar = extrude(collar_plan, 7 mm)
+  sketch plan on xy(6.5 mm) {
+    disc = circle(d: size)
+    grip = spin(circle(d: 10 mm, center: [size / 2 + 2.5 mm, 0]), count: 6)
+    outline = round(disc - grip, 1.5 mm)
+  }
+  body = extrude(plan, 10.5 mm)
+  // why: schraege Unterseite, so druckt der Griff ohne Stuetzen
+  under = chamfer(edges(body.bottom, body.sides), 3.5 mm)
+  bevel = chamfer(edges(body.top, body.sides), 1 mm)
+  // Einschlagmutter 1/4 Zoll von oben, ihre Huelse reicht unten durch den Fuss bis zum Adapter
+  nut_pocket = hole(body.top, at: [0, 0], d: 20.4 mm, depth: 11 mm)
+  bore = hole(body.top, at: [0, 0], d: 8.6 mm)
+  frame nut = place(origin: [0, 0, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(collar.bottom, at: [0, 0])
+}

@@ -2,30 +2,35 @@ partdown 3
 part "Kamerahalter" {
   material "PETG"
   color "#3d6280"
-  made by print(walls: 4, infill: 40, layer: 0.24 mm)
+  made by print(walls: 6, infill: 100, layer: 0.24 mm)
   or made by print(process: "SLS"), material "PA12"
 
   param height = 62 mm in 58..75 mm "Hoehe der Neigeachse"
 
   sketch foot_plan on xy { foot = slot(from: [0, 0], to: [16 mm, 0], width: 40 mm) }
-  foot = extrude(foot_plan, 8 mm)
+  foot = extrude(foot_plan, 10 mm)
   trim = cut(above: yz(33.5 mm))
   // Wange: unten breit, oben rund um die Neigeachse
   sketch cheek_view on yz(23.5 mm) {
     eye = circle(r: 14 mm, center: [0, height])
-    leg = polygon([[-17 mm, 0], [17 mm, 0], [13.2 mm, height + 4 mm], [-13.2 mm, height + 4 mm]])
+    leg = polygon([[-20 mm, 0], [20 mm, 0], [20 mm, 14 mm], [14 mm, height], [-14 mm, height], [-20 mm, 14 mm]])
     outline = eye + leg
   }
   cheek = extrude(cheek_view, 10 mm)
   inner_corner = fillet(edges(foot.top, cheek, concave), 5 mm)
-  pan_hole = hole(foot.top, at: [0, 0], d: 8.4 mm)
+  pan_hole = hole(foot.top, at: [0, 0], d: 9 mm)
+  // why: versenkter Griff, so erreicht die 1/4-Zoll-Mutter auch einen kurzen Adapter
+  sketch pocket_plan on foot.top { round = circle(d: 30 mm) }
+  knob_pocket = cut(pocket_plan, depth: 5 mm)
+  // why: runde Ecke und breite Wange, sonst reisst der Fuss beim Stoss gegen die Kamera
+  pocket_corner = fillet(edges(knob_pocket.floor, knob_pocket.walls), 3 mm)
   tilt_hole = hole(cheek.right, at: [0, height], d: 8.4 mm)
   // why: nur der aeussere Ring traegt, das verdoppelt fast das Haltemoment
   sketch relief_plan on yz(23.5 mm) { relief = circle(r: 9.5 mm, center: [0, height]) }
   relief = cut(relief_plan, depth: 0.6 mm, from: -0.6 mm)
 
   frame pan = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame knob_seat = place(origin: [0, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame knob_seat = place(origin: [0, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame tilt = place(origin: [23.5 mm, 0, height], z: [1, 0, 0], x: [0, 1, 0])
   frame tilt_knob = place(origin: [33.5 mm, 0, height], z: [1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(foot.bottom, at: [0, 0])

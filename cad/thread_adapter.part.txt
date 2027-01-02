@@ -1,0 +1,12 @@
+partdown 3
+part "Gewindeadapter 3/8 auf 1/4 Zoll" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Stativ-Gewindeadapter 3/8 Zoll-16 aussen auf 1/4 Zoll-20 aussen, ohne Bund, 1/4-Zoll-Seite 8 bis 12 mm lang"
+  sketch big_plan on xy { big = circle(d: 9.4 mm) }
+  big = extrude(big_plan, 11 mm, down: true)
+  sketch small_plan on xy { small = circle(d: 6.25 mm) }
+  small = extrude(small_plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

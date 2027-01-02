@@ -17,7 +17,7 @@ It replaces the camera platform. Everything else stays the same, so you can swap
 ## Assembly
 
 1. Place the M8 nut against the inside of the back wall and push it up into the hexagonal pocket. Fix it with a little super glue at the edge, none in the thread.
-2. Hold the rail holder against the camera bracket. Push an M8 × 30 screw through both from the inside and tighten the star knob by hand.
+2. Hold the rail holder against the camera bracket. Push an M8 × 30 screw through both from the inside and tighten the tilt knob by hand.
 3. Push another M8 × 30 screw into the small clamp knob and glue its head into the pocket. Let it dry.
 4. Slide in the clamp bar from the front, notch facing up. Turn in the clamp screw until its end sits in the notch. The bar must still move a little.
 5. Slide in the camera rail from the front to the stop. Tighten the clamp knob **with two fingers only**. A tool would crack the printed holder.

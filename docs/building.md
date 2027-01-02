@@ -13,13 +13,17 @@ Read each step completely before you start it. Nothing here needs force: if some
 ## Prepare the parts
 
 1. **Clean and grease.** Remove burrs from all printed threads and put a little grease on them. Turn each screw in and out once.
-2. **Press the brass inserts into the two star knobs.** Set the soldering iron to about 230 °C. Place the insert on the open side, not the side with the narrow collar. Push it in slowly and straight until it sits just below the surface. **It gets very hot.** Let it cool, then check that an M8 screw turns in by hand.
+2. **Metal threads for the two knobs.** Set the soldering iron to about 230 °C. **The metal gets very hot**, let it cool completely afterwards.
+    - *Tilt knob:* place the M8 insert on the open side, not the side with the narrow collar. Push it in slowly and straight until it sits just below the surface.
+    - *Turn knob (the one with the wide round pocket):* lay the 1/4" tee nut into the pocket, sleeve facing down. Heat it with the soldering iron and press it down straight until its prongs have melted in and the flange lies flat.
+
+    **Never hammer tee nuts in**, the plastic can crack. Check that the screws turn in by hand.
 3. **Cut the threaded rod** to 106 mm. File both ends smooth and check that the M5 nut runs along the whole rod by hand.
 
 ## Lower and upper arm
 
-4. **Tripod nut.** Lay the large washer into the round pocket of the lower arm, then the M8 nut, then the printed nut keeper. Its two noses fit into the slots. Fix the noses with a little super glue, none in the thread. The nut sticks out about 3 mm, that's right.
-5. **Upper arm.** Push one large bushing into the hinge from each side, to the stop. Push an M8 × 30 screw from below through the hole in the middle. Do this now, you can hardly reach it later.
+4. **Tripod thread.** Lay a 3/8" tee nut into the round pocket on top of the lower arm, sleeve facing down. Melt it in like the one in the knob. The sleeve must not stick out at the bottom. If it does, file it flush.
+5. **Upper arm.** Melt the second 3/8" tee nut into the pocket on the **underside**, sleeve facing up. This way every screw pulls it tighter into the arm. Then push one large bushing into the hinge from each side, to the stop.
 6. **Hinge.** Put the arms together and push the long M8 screw through the hinge. Add two nuts. Turn the first until nothing wobbles but the arm still falls shut by itself. Tighten the second against the first.
 
 ## Drive
@@ -49,8 +53,8 @@ Put the [software](software.md) on the ESP32 before this step.
 
 ![The camera platform from the front and from below](images/camera-platform.png)
 
-18. **Camera bracket.** Place it on the screw in the upper arm and tighten a star knob by hand.
-19. **Camera platform.** Hold it against the bracket. Push an M8 × 30 screw through both from the inside, its head sits in the hexagonal pocket. Tighten the second star knob by hand.
+18. **Camera bracket.** Turn the 3/8" side of the adapter into the upper arm until only the 1/4" thread sticks out. Place the bracket on it, choose the direction and tighten the turn knob by hand. To turn the camera later, just loosen this knob a little. The bracket must lie flat on the arm. If it rocks, your adapter has a collar: use one without.
+19. **Camera platform.** Hold it against the bracket. Push an M8 × 30 screw through both from the inside, its head sits in the hexagonal pocket. Tighten the tilt knob by hand.
 20. **Camera screw.** Push the 1/4" screw into the small knob and glue its head into the pocket. Let it dry.
 21. **Attach the camera.** Push the screw through the long slot from below, put the camera on top and tighten by hand. The screw reaches about 4.5 mm into the camera. **Don't use a longer screw**, it can damage the camera. If the screw gets tight before the knob touches the platform, stop at once.
 22. **Safety cord.** Pull it through the hole at the free end of the platform, tie it to the strap eyelet of the camera and to the tripod. Leave it long enough to turn the camera.
@@ -61,7 +65,7 @@ Put the [software](software.md) on the ESP32 before this step.
 
 Do this at home, not in the dark.
 
-23. **Attach to the tripod.** Push an M8 × 30 screw from below through the tripod plate and turn it in until it comes out of the nut on top. Don't use a longer screw, it would hit the upper arm. Tighten it by hand with a short wrench, not too hard: the plastic can be crushed.
+23. **Attach to the tripod.** Turn the 3/8" tripod screw into the lower arm from below and tighten it by hand. If your tripod has a 1/4" screw, first turn the reducer bushing into the arm until it is flush. The tripod head must not touch the box when you tilt it.
 24. **Connect.** Plug in the power bank. The light blinks fast. Connect your phone to the Wi-Fi **StarTracker** and open `http://192.168.4.1`.
 25. **Check the direction.** Tap **¼ turn open**. The upper arm must go up. If it goes down, tap **Reverse motor direction**.
 26. **Set the start position.** Use **¼ turn open** and **¼ turn close** until the gap between the arms is 10 mm at the front. **5 turns** moves about 4 mm at the rod in 30 seconds, **Stop** ends it at once. Then tap **Set start position**. Keep your fingers out of the gap.
@@ -80,6 +84,15 @@ You only need to set the start position again if you reverse the motor or turn t
 | The camera slowly sinks | Tighten both knobs again, by hand. Plastic gives way over time, so do this before every night |
 | The arms get stuck | Stop, loosen the hinge nuts a little and grease the rod |
 
-## Optional: ball head
+## Ball head instead of the printed holder
 
-With the insert from print plate 9 you can mount a ball head with a 1/4" thread directly on the upper arm, for up to about 700 g in total (camera, lens and head). Remove the bracket and its M8 screw, put the insert into the hole from below and use a 1/4"-20 × 16 mm hex screw.
+You can screw a ball head directly onto the upper arm, for up to about 700 g in total (camera, lens and head). Loosen the turn knob and take off the bracket.
+
+- **Ball head with a 1/4" thread:** use the same adapter.
+- **Ball head with a 3/8" thread:** use an adapter with 3/8" male on both sides.
+
+The ball head must lie flat on the arm. If it gets tight before that, the adapter is too long.
+
+## Parts from an older version
+
+Older arms and brackets are made for M8 screws. Keep using them with the M8 parts. The old bracket doesn't fit the new upper arm, and the new one doesn't fit the old arm.

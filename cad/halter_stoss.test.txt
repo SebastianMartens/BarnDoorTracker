@@ -1,0 +1,56 @@
+{
+ "title": "Stoß gegen die Kamera am Halter",
+ "format": "5.163",
+ "target": 3,
+ "body": "bracket",
+ "inputs": [
+  "bracket.height",
+  "30 N"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dndybea2166136261;axis=z;parts=008xy,1,0 067zc,2,0 155qd,1,0 1qqm3,2,1 2exv5,1,0 2hyzw,1,1 2kbo2,1,0 3437y,1,1 4aziw,1,1 56wxz,1,0 81h4z,1,0 8nl9b,1,1 8sq0z,2,0 97o2j,1,1 991gl,1,0 bzyrq,1,0 cu87w,1,0 d9lof,1,1 ejtc8,1,0 hq78z,1,0 j263i,3,0 jh17o,1,0 lg1v2,1,0 mo44u,1,1 npjuv,2,0 ny4rz,2,0 om1xd,4,0 orbws,2,0 pl2ht,1,1 pqfm7,1,0 qcrm8,1,0 qzcps,1,0 qzfe8,1,0 se4iv,1,1 vghxx,1,1 wj0vm,1,1 y7hi0,1,0 yucmc,1,1;1qqm3:contact=-20,33.5,-12.7,12.7 -20,20,-12.7,12.7 0,76,0,0;2hyzw:contact=-20,33.5,33.5,33.5 -20,20,-19.3,19.3 0,76,42.2,76;3437y:contact=-20,33.5,-20,-6.6 -20,20,-3.8,19.3 0,76,63.1,76;4aziw:contact=-20,33.5,-16.3,16.3 -20,20,-17,17 0,76,5,22;8nl9b:contact=-20,33.5,-20,33.5 -20,20,0.5,20 0,76,76,76;97o2j:contact=-20,33.5,33.5,33.5 -20,20,-5.6,5.6 0,76,56.4,67.6;d9lof:contact=-20,33.5,-20,23.5 -20,20,-20,20 0,76,40.2,76;mo44u:contact=-20,33.5,-20,33.5 -20,20,-20,20 0,76,0,1.6;pl2ht:contact=-20,33.5,-20,33.5 -20,20,-20,20 0,76,0,0;se4iv:contact=-20,33.5,-20,-11.1 -20,20,0.8,20 0,76,66.5,76;vghxx:contact=-20,33.5,-9.5,9.5 -20,20,-9.5,9.5 0,76,3,12.2;wj0vm:contact=-20,33.5,8.7,33.5 -20,20,-9.9,9.9 0,76,52.4,71.6;yucmc:contact=-20,33.5,-4.7,4.7 -20,20,-4.7,4.7 0,76,0,10;4aziw:material=PETG;vghxx:material=1018 steel;pl2ht:material=PETG;1qqm3:material=1018 steel;bracket.height @ bracket.height:mm1:62 @ bracket.height=62;30 N @  @ 30=30;2hyzw:layout=1110,0,40.5,0,62,53.5,40,76;#=hkaltt",
+  "touches": "0=1;0:4aziw=1;0:vghxx=0.9;1=1;1:pl2ht=1;1:1qqm3=0.37;2=0.34;2:2hyzw=0.32",
+  "strength": "formed=",
+  "answer": "source=dndybea2166136261;axis=z;solid=785637840;strength=2032402797;up=[0.122,0,0.993];asked=3357129983;seconds=7",
+  "edges": "4le59=x -11.5~11.5 -12~11.99 median min0:-4.5 max:11.99,y -11.5~11.5 -11.99~12 median min0:-4.5 max:12|pan_hole hole [0,0,-1] from [-4.5,-4.5,0] to [4.5,4.5,5] 0t7z-lpm3-174-@3hsz;1cb1sl1=x -17.5~-17.5 33.5~33.5 near min:33.5 min:33.5,y 0~0 -17~17 median min0:-4.2 max:17,z 125~125 0~76 near max:76 max:76|tilt_hole hole [-1,0,0] from [24.1,-4.2,57.8] to [33.5,4.2,66.2] 0t7z-lpm3-314-@p6v1"
+ },
+ "partBox": [
+  [-20,-20,0],
+  [33.5,20,76]
+ ],
+ "partUp": [0.122,0,0.993],
+ "down": [-0.122,0,-0.993],
+ "loadDuration": "60 s",
+ "temperature": "20 °C",
+ "clamps": [
+  {
+   "name": "Drehgriff drückt auf den Fuß",
+   "faces": [
+    "knob_pocket flat [0,0,1] from [-12,-11.99,5] to [11.99,12,5] 0t7z-lpm3-68-@ujn0"
+   ],
+   "between": {
+    "x": ["-11.5 mm","11.5 mm"],
+    "y": ["-11.5 mm","11.5 mm"]
+   }
+  },
+  {
+   "name": "Fuß liegt auf dem Arm",
+   "faces": [
+    "foot flat [0,0,-1] from [-20,-20,0] to [33.5,20,0] 0t7z-lpm3-89-@oor3"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Stoß in Kamerahöhe",
+   "faces": [
+    "trim flat [1,0,0] from [33.5,-20,0] to [33.5,20,76] 0t7z-lpm3-80-@gawv"
+   ],
+   "through": ["-17.5 mm",0,"125 mm"],
+   "force": [0,"-30 N",0],
+   "supports": false
+  }
+ ]
+}

@@ -8,7 +8,7 @@ Die Erde dreht sich. Deshalb werden Sterne auf lang belichteten Fotos zu kurzen 
 
 ![Der Star Tracker mit allen beschrifteten Hauptteilen und der Bedientaste an der Unterseite des Gehäuses](docs/images/tracker.de.png)
 
-> **Das ist ein Prototyp.** Motor, Elektronik und Handyseite sind auf dem Tisch getestet. Der ganze Tracker war noch nicht unter dem Nachthimmel im Einsatz, und die Kameraplattform wurde noch nicht gedruckt. Wie viel er trägt, ist berechnet, nicht gemessen. Lass den Entwurf vor dem Einsatz von jemandem mit technischer Erfahrung prüfen und sichere die Kamera immer mit der Fangschnur am Stativ.
+> **Das ist ein Prototyp.** Motor, Elektronik und Handyseite sind auf dem Tisch getestet. Der ganze Tracker war noch nicht unter dem Nachthimmel im Einsatz, und der Kamerahalter mit seinen Gewinden wurde noch nicht gedruckt. Wie viel er trägt, ist berechnet, nicht gemessen. Lass den Entwurf vor dem Einsatz von jemandem mit technischer Erfahrung prüfen und sichere die Kamera immer mit der Fangschnur am Stativ.
 
 ## Ist das etwas für mich?
 
@@ -19,7 +19,7 @@ Du brauchst:
 - ein **Stativ** mit neigbarem Kopf und eine USB-**Powerbank**
 - ein **Wochenende**: etwa 14 Stunden Druckzeit (läuft von allein), dazu der Zusammenbau
 
-Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet. Den Lötkolben brauchst du nur, um zwei Metallgewinde in den Kunststoff zu drücken.
+Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet. Den Lötkolben brauchst du nur, um vier Metallgewinde in den Kunststoff zu drücken.
 
 ## Einkaufsliste
 
@@ -34,17 +34,19 @@ Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet.
 | 1 | Unterlegscheibe M5, 10 mm breit | Unter der oberen Sicherungsmutter |
 | 4 | Gewindestifte M5 × 16 mit Innensechskant 2,5 mm (ohne Kopf) | Auf ihnen kippen die zwei Blöcke des Antriebs |
 | 2 | Schrauben M3 × 12, Kopf höchstens 6 mm breit, mit 2 Muttern M3 | Halten den Motor |
-| 3 | Sechskantschraube M8 × 30, Gewinde bis zum Kopf | Stativ, Drehgriff, Neigegriff |
-| 1 | Sechskantmutter M8 | Stativ |
-| 1 | Große Unterlegscheibe M8, 24 mm breit, 2 mm dick | Stativ |
+| 2 | **Einschlagmutter 3/8 Zoll-16 UNC**, Flansch 25 mm, Hülse etwa 11 mm lang | Stativgewinde im unteren Arm, Kameragewinde im oberen Arm |
+| 1 | **Einschlagmutter 1/4 Zoll-20 UNC**, Flansch 19 mm, Hülse 8 bis 9 mm lang | Drehgriff des Kamerahalters |
+| 1 | **Stativ-Gewindeadapter 3/8 Zoll außen auf 1/4 Zoll außen**, ohne Bund, 1/4-Zoll-Seite 8 bis 14 mm lang | Verbindet Kamerahalter oder Kugelkopf mit dem oberen Arm |
+| 1 | *Nur wenn dein Stativ eine 1/4-Zoll-Schraube hat:* Reduzierstück, außen 3/8 Zoll, innen 1/4 Zoll | Stativ |
+| 1 | Sechskantschraube M8 × 30, Gewinde bis zum Kopf | Neigegriff |
 | 1 | Schraube M8 × 100 mit 2 Muttern | Scharnier (geht auch gedruckt, Metall ist besser) |
-| 2 | Einschmelzhülse M8, Messing, 12,7 mm lang | Gewinde in den zwei Sterngriffen |
+| 1 | Einschmelzhülse M8, Messing, 12,7 mm lang | Gewinde im Neigegriff |
 | 1 | Sechskantschraube **1/4 Zoll-20 × 3/4 Zoll** (19 mm lang) | Hält die Kamera |
-| | Etwa 480 g PETG-Filament und ein Rest transparentes PLA | Druckteile |
+| | Etwa 500 g PETG-Filament und ein Rest transparentes PLA | Druckteile |
 | | Silikon- oder PTFE-Fett, Sekundenkleber, 2 m reißfeste Schnur | Gewinde, Sichern, Fangschnur |
 | | USB-C-Kabel **mit Datenleitung** | Strom und Programmieren |
 
-Der Tracker wird mit einer M8-Schraube am Stativ befestigt, nicht mit der üblichen Kameraschraube. Die Stativplatte braucht deshalb ein **8-mm-Loch** und sollte etwa 10 mm dick sein. Prüfe das zuerst.
+Der Tracker passt auf normale Stative mit **3/8-Zoll-Schraube**, mit einem kleinen Reduzierstück auch auf solche mit **1/4 Zoll**. Die Schraube sollte mindestens 6 mm herausragen. Achte beim Kauf der Muttern auf **UNC**: Es gibt ein ähnliches Zollgewinde, das nicht richtig passt.
 
 ## In fünf Schritten gebaut
 
@@ -97,11 +99,11 @@ Die Seite ist auf Englisch und dunkelrot, damit deine Augen an die Dunkelheit ge
 
 **Funktioniert das auf der Südhalbkugel?** So nicht. Der Tracker ist für den Polarstern gebaut.
 
-**Kann ich eine größere Kamera nehmen?** Die Plattform ist für kleine Kameras bis etwa 400 g gedacht. Es gibt einen optionalen Einsatz für einen Kugelkopf, den du extra kaufst, für zusammen etwa 700 g (Kamera, Objektiv und Kugelkopf).
+**Kann ich eine größere Kamera nehmen?** Die Plattform ist für kleine Kameras bis etwa 400 g gedacht. Für mehr kaufst du einen Kugelkopf und schraubst ihn statt des gedruckten Halters auf den oberen Arm. Kamera, Objektiv und Kugelkopf dürfen zusammen etwa 700 g wiegen. → [Kugelkopf](docs/building.de.md#kugelkopf-statt-des-gedruckten-halters)
 
 **Meine Kamera sitzt auf einer Prismenschiene, wie viele Astrokameras.** Dafür gibt es eine zweite Halterung: [Schienenhalterung](docs/rail-mount.de.md).
 
-**Was ist noch nicht fertig?** Der Halter für einen Leuchtpunktsucher (Druckplatte 10) und Tests des ganzen Trackers im Freien.
+**Was ist noch nicht fertig?** Der Halter für einen Leuchtpunktsucher (Druckplatte 9) und Tests des ganzen Trackers im Freien.
 
 ## Für Bastler und Entwickler
 

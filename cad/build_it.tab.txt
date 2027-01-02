@@ -30,9 +30,8 @@
     "cap_nut.part",
     "bearing.part",
     "rod_bushing.part",
-    "ball_insert.part",
-    "finder_shoe.part",
-    "nut_keeper.part"
+    "pan_knob.part",
+    "finder_shoe.part"
    ],
    "note": "Etwa {parts.mass as mass}, für: {parts}. Gehäuse und Klammer dürfen jede Farbe haben.",
    "inputs": [
@@ -60,7 +59,7 @@
   },
   {
    "name": "Sekundenkleber",
-   "note": "Ein paar Tropfen für Mutternhalter, Endkappe und die Klemmschraube."
+   "note": "Ein paar Tropfen für Endkappe und die Klemmschraube."
   },
   {
    "name": "Jumper-Kabel Buchse auf Buchse, 10 cm",
@@ -77,11 +76,11 @@
   },
   {
    "name": "Fotostativ mit neigbarem Kopf",
-   "note": "Vorhanden. Die 1/4-Zoll-Schraube der 10 mm dicken Halteplatte wird durch eine M8 × 30 ersetzt."
+   "note": "Mit normaler Stativschraube 3/8 Zoll. Hat deins 1/4 Zoll, brauchst du zusätzlich ein Reduzierstück: außen 3/8 Zoll, innen 1/4 Zoll."
   },
   {
-   "name": "Optional, erst später: Kugelkopf mit 1/4-Zoll-Gewinde und Schraube 1/4 Zoll-20 × 16 mm",
-   "note": "Nur für Systemkamera oder leichte DSLR bis etwa 700 g. Sechskantkopf 11,1 mm, aus Metall. Heute nicht nötig."
+   "name": "Optional: Kugelkopf mit Gewinde 1/4 oder 3/8 Zoll",
+   "note": "Statt des gedruckten Kamerahalters, bis etwa 700 g für Kamera, Objektiv und Kugelkopf. Für 3/8 Zoll brauchst du einen Adapter 3/8 auf 3/8 Zoll, beide Seiten außen."
   }
  ],
  "tools": [
@@ -103,34 +102,19 @@
    "note": "Schrauben liegend auf der flachen Seite drucken, Schichthöhe 0,12 mm, 100 % Füllung. Ist im Druckfile eingestellt.\nAlle gedruckten Gewinde fetten. Gegen Verschleiß je einen Satz gedruckte Schrauben als Ersatz mitdrucken.\nKlemmt etwas, Grate abfeilen, nicht mit Gewalt drehen.\nMotor und Platinen sind nachgemessen. Geschätzt sind noch die Höhen von ESP32 und Treiberplatine mit Kabeln.",
    "show": [
     "axle",
-    "knob",
-    "pan_bolt"
+    "knob"
    ]
   },
   {
-   "title": "M8-Einschmelzhülsen in beide Sterngriffe einschmelzen",
-   "note": "Lötkolben auf etwa 230 °C. Hülse von der offenen Oberseite aufsetzen, nicht von der Seite mit dem schmalen Bund. Langsam und gerade hineindrücken, bis sie knapp unter der Oberfläche sitzt.\nGanz abkühlen lassen, sie wird sehr heiß. Danach muss eine M8-Schraube von Hand leicht durchlaufen.\nHülse schief? Nur den Griff neu drucken.",
+   "title": "Metallgewinde in beide Griffe einsetzen",
+   "note": "Neigegriff: M8-Hülse auf die offene Oberseite setzen, nicht auf die Seite mit dem schmalen Bund. Mit dem Lötkolben bei etwa 230 °C langsam und gerade eindrücken, bis sie knapp unter der Oberfläche sitzt.\nDrehgriff: Einschlagmutter 1/4 Zoll von oben in die runde Tasche legen, Hülse nach unten. Mit dem Lötkolben bei etwa 230 °C erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt. Nicht einschlagen: Der Kunststoff kann reißen. Sie wird sehr heiß, ganz abkühlen lassen.\nDanach müssen beide Gewinde von Hand leicht laufen.",
    "moves": [
     {
-     "on": "knob[0]"
+     "on": "knob"
     },
     {
-     "add": "insert_m8[0]",
-     "on": "knob[0]",
-     "from": [
-      -0.1219,
-      0,
-      0.9925
-     ],
-     "by": "press",
-     "with": "hand"
-    },
-    {
-     "on": "knob[1]"
-    },
-    {
-     "add": "insert_m8[1]",
-     "on": "knob[1]",
+     "add": "insert_m8",
+     "on": "knob",
      "from": [
       0.9925,
       0,
@@ -138,37 +122,57 @@
      ],
      "by": "press",
      "with": "hand"
+    },
+    {
+     "on": "pan_knob"
+    },
+    {
+     "add": "pan_nut",
+     "on": "pan_knob",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ],
+     "by": "press",
+     "with": "hand"
     }
    ]
   },
   {
-   "title": "M8-Mutter für das Stativ in den unteren Arm legen",
-   "note": "Große Scheibe flach in die Tasche legen, Mutter darauf, Mutternhalter darüber: Seine Nasen greifen in die zwei Nuten.\nDie Mutter steht etwa 3 mm über den Arm, das ist richtig so.\nHalter mit wenig Sekundenkleber an den Nasen sichern. Kein Kleber ins Gewinde.",
+   "title": "Einschlagmutter 3/8 Zoll in den unteren Arm",
+   "note": "Von oben in die runde Tasche legen, Hülse nach unten. Mit dem Lötkolben bei etwa 230 °C erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt. Nicht einschlagen: Der Kunststoff kann reißen. Sie wird sehr heiß, ganz abkühlen lassen.\nDie Hülse darf unten nicht aus dem Arm ragen. Steht sie vor, bündig feilen.",
    "moves": [
     {
      "on": "low"
     },
     {
-     "add": "tripod_washer",
-     "on": "low",
-     "from": "+z"
-    },
-    {
      "add": "tripod_nut",
      "on": "low",
-     "from": "+z"
-    },
-    {
-     "add": "nut_keeper",
-     "on": "low",
-     "from": "+z"
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
     }
    ]
   },
   {
-   "title": "Buchsen und Schwenkschraube in den oberen Arm",
-   "note": "Je eine große Gleitbuchse von vorn und hinten bis zum Anschlag eindrücken.\nEine M8 × 30 aus Metall als Schwenkschraube jetzt von unten durchstecken: Später kommst du schlecht heran.\nDer Kugelkopf-Einsatz bleibt für später in seiner Tasche neben dem Pfeil.",
+   "title": "Buchsen und Einschlagmutter in den oberen Arm",
+   "note": "Zweite Einschlagmutter 3/8 Zoll von unten einsetzen, Hülse nach oben. So zieht später jede Schraube den Flansch fest in den Arm. Mit dem Lötkolben bei etwa 230 °C erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt. Nicht einschlagen: Der Kunststoff kann reißen. Sie wird sehr heiß, ganz abkühlen lassen.\nDie Hülse darf oben nicht aus dem Arm ragen.\nJe eine große Gleitbuchse von vorn und hinten bis zum Anschlag eindrücken.",
    "moves": [
+    {
+     "on": "top"
+    },
+    {
+     "add": "camera_nut",
+     "on": "top",
+     "from": [
+      0.1219,
+      0,
+      -0.9925
+     ],
+     "by": "press",
+     "with": "hand"
+    },
     {
      "add": "bearing_608[0]",
      "on": "top",
@@ -182,25 +186,6 @@
      "from": "+y",
      "by": "press",
      "with": "hand"
-    },
-    {
-     "add": "pan_bolt",
-     "on": "top",
-     "from": [
-      0.1219,
-      0,
-      -0.9925
-     ],
-     "with": "hand"
-    },
-    {
-     "add": "ball_insert",
-     "on": "top",
-     "from": [
-      -0.1219,
-      0,
-      0.9925
-     ]
     },
     {
      "add": "top",
@@ -670,8 +655,19 @@
   },
   {
    "title": "Kamerahalter auf den oberen Arm setzen",
-   "note": "Halter auf die Schwenkschraube setzen, Sterngriff handfest drehen, nie mit Zange oder Schlüssel.\nDie Metallschraube hält mehr aus als das Druckteil: Zu fest zieht es die Hülse aus dem Griff oder quetscht den Halter.",
+   "note": "Adapter mit der 3/8-Zoll-Seite in den oberen Arm drehen, bis nur noch das 1/4-Zoll-Gewinde herausschaut.\nHalter daraufsetzen, Richtung wählen, Drehgriff handfest drehen, nie mit Zange oder Schlüssel. Zum Schwenken nur den Griff etwas lösen.\nDer Halter muss flach auf dem Arm liegen. Kippelt er, hat der Adapter einen Bund: Dann einen ohne Bund nehmen.",
    "moves": [
+    {
+     "add": "adapter",
+     "on": "top",
+     "from": [
+      -0.1219,
+      0,
+      0.9925
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
     {
      "add": "bracket",
      "on": "top",
@@ -682,7 +678,7 @@
      ]
     },
     {
-     "add": "knob[0]",
+     "add": "pan_knob",
      "on": "bracket",
      "from": [
       -0.1219,
@@ -718,7 +714,7 @@
      "with": "hand"
     },
     {
-     "add": "knob[1]",
+     "add": "knob",
      "on": "bracket",
      "from": [
       0.9925,
@@ -816,15 +812,10 @@
   },
   {
    "title": "Auf dem Stativ zum Polarstern ausrichten",
-   "note": "M8 × 30 von unten durch die Halteplatte in den Arm drehen, bis sie oben aus der Mutter schaut. Keine längere Schraube: Sie stößt an den oberen Arm.\nMit kurzem Schlüssel handfest anziehen, höchstens 2,5 Nm. Zu viel Kraft zerdrückt den Kunststoff.\nEine Stativplatte bis 55 × 75 mm passt längs und quer, wenn die Schraube in ihrer Mitte sitzt. Der Stativkopf darf das Gehäuse beim Neigen nicht berühren. Kopf auf deinen Breitengrad neigen.\nPfeil NORD nach Norden. Mit dem Leuchtpunkt den Polarstern suchen, dann durch die kleine Öffnung des Peilrohrs schauen und ihn in die Mitte stellen.\nErst danach die Kamera auf das Motiv richten. Sucher ausschalten, sonst ist die Batterie bald leer.",
-   "moves": [
-    {
-     "add": "tripod_bolt",
-     "on": "low",
-     "from": "-z",
-     "by": "screw",
-     "with": "wrench"
-    }
+   "note": "Stativschraube 3/8 Zoll von unten in den Arm drehen und von Hand festziehen. Hat dein Stativ 1/4 Zoll, vorher das Reduzierstück bündig in den Arm drehen.\nEine Stativplatte bis 55 × 75 mm passt längs und quer, wenn die Schraube in ihrer Mitte sitzt. Der Stativkopf darf das Gehäuse beim Neigen nicht berühren. Kopf auf deinen Breitengrad neigen.\nPfeil NORD nach Norden. Mit dem Leuchtpunkt den Polarstern suchen, dann durch die kleine Öffnung des Peilrohrs schauen und ihn in die Mitte stellen.\nErst danach die Kamera auf das Motiv richten. Sucher ausschalten, sonst ist die Batterie bald leer.",
+   "show": [
+    "low",
+    "tripod_nut"
    ]
   },
   {
@@ -843,11 +834,12 @@
    ]
   },
   {
-   "title": "Später: Kugelkopf statt Kamerahalter",
-   "note": "Optional, für Systemkamera oder leichte DSLR bis etwa 700 g samt Objektiv.\nHalter und M8-Schwenkschraube abnehmen. Einsatz aus der Tasche drücken und von unten in die Schwenkbohrung stecken.\nMetallschraube 1/4 Zoll-20 × 16 mm von unten, Kugelkopf von oben aufdrehen. Fangschnur an den Kameragurt.",
+   "title": "Alternative: Kugelkopf statt Kamerahalter",
+   "note": "Für Kamera, Objektiv und Kugelkopf zusammen bis etwa 700 g.\nDrehgriff lösen und den Kamerahalter abnehmen. Kugelkopf mit 1/4-Zoll-Gewinde auf den Adapter drehen. Für 3/8 Zoll den Adapter 3/8 auf 3/8 Zoll nehmen.\nDer Kugelkopf muss flach auf dem Arm aufliegen. Wird er vorher fest, ist der Adapter zu lang.\nFangschnur an den Kameragurt.",
    "show": [
-    "ball_insert",
-    "top"
+    "top",
+    "camera_nut",
+    "adapter"
    ]
   }
  ]
