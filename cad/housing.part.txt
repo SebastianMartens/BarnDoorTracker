@@ -43,9 +43,10 @@ part "Gehaeuse fuer Motor und Elektronik" {
   // Zwei kurze, steife Stege vorn sitzen in den Aussparungen der Deckplatte und richten das Gehaeuse aus
   sketch stud_plan on xy(top - 0.5 mm) { studs = repeat(rect(15.8 mm, 2 mm), at: [[150 mm, half - 1.2 mm], [150 mm, 1.2 mm - half]]) }
   studs = extrude(stud_plan, 3.2 mm)
-  // why: hier rastet die Gehaeuseklammer ein, sie haelt das Gehaeuse statt biegsamer Zungen
-  sketch catch_plan on xy(top) { pockets = repeat(rect(16.8 mm, 3.2 mm), at: [[206 mm, half], [206 mm, -half]]) }
-  catches = cut(catch_plan, depth: 14 mm)
+  // why: vier kleine Klipse haken hier ein. Getrennte Teile, weil angedruckte Zungen quer zur Schicht brechen
+  sketch clip_view on xz(half + 1 mm) { slots = repeat(rect(10.8 mm, 4.7 mm), at: [[135 mm, top - 22.35 mm], [191.5 mm, top - 22.35 mm]]) }
+  clip_slots_front = cut(clip_view, depth: 6 mm)
+  clip_slots_back = mirror(clip_slots_front, across: xz)
 
   // ESP32 liegt flach, Stifte nach oben: Auflagen und seitliche Fuehrung
   sketch rail_plan on xy(floor_z) {
@@ -126,6 +127,10 @@ part "Gehaeuse fuer Motor und Elektronik" {
   sketch view_plan on xy(top) { clear = rect(1.8 mm, 5 mm, center: [uln_x - 2.75 mm, -uln_l / 2 - 0.2 mm]) }
   clear_view = cut(view_plan, depth: 23 mm)
 
+  frame clip_a = place(origin: [135 mm, half, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame clip_b = place(origin: [191.5 mm, half, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame clip_c = place(origin: [135 mm, -half, top], z: [0, 0, 1], x: [-1, 0, 0])
+  frame clip_d = place(origin: [191.5 mm, -half, top], z: [0, 0, 1], x: [-1, 0, 0])
   frame pane = place(origin: [pane_x, 2.5 mm - half, top - 25.5 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame esp = place(origin: [esp_x + esp_w / 2, esp_y, esp_z], z: [0, 0, 1], x: [0, -1, 0])

@@ -20,7 +20,7 @@
     "swivel_top.part",
     "coupler.part",
     "housing.part",
-    "housing_clamp.part",
+    "housing_clip.part",
     "bracket.part",
     "camera_mount.part",
     "camera_knob.part",
@@ -33,7 +33,7 @@
     "pan_knob.part",
     "finder_shoe.part"
    ],
-   "note": "Etwa {parts.mass as mass}, für: {parts}. Gehäuse und Klammer dürfen jede Farbe haben.",
+   "note": "Etwa {parts.mass as mass}, für: {parts}. Gehäuse und Klipse dürfen jede Farbe haben.",
    "inputs": [
     "material = PETG"
    ]
@@ -624,16 +624,47 @@
    ]
   },
   {
-   "title": "Gehäuseklammer aufschieben",
-   "note": "Arme etwas öffnen. Klammer von der Spitze her über Deckplatte und Gehäuse schieben, die abgeschrägte Kante voran, bis sie auf beiden Seiten einrastet. Kein Werkzeug, keine Schrauben.\nÖffnen: beide Seiten oben leicht nach außen ziehen und die Klammer zur Spitze abziehen.\nAltes Gehäuse mit abgebrochenen Zungen: Reste der hinteren zwei Zungen ganz entfernen, vordere Reste bündig abschneiden. Dann passt die Klammer auch dort.\nArm ganz öffnen und schließen: Der Motor darf nirgends anstoßen.",
+   "title": "Vier Gehäuseklipse einrasten",
+   "note": "Arme etwas öffnen und das Gehäuse gegen den Arm drücken. Jeden Klips oben in die Rille der Deckplatte einhängen, dann unten mit dem Daumen andrücken, bis der Haken im Schlitz klickt. Alle vier Klipse sind gleich. Kein Werkzeug, keine Schrauben.\nÖffnen: unten an der abstehenden Lasche nach außen ziehen. Das Gehäuse dabei festhalten.\nArm ganz öffnen und schließen: Der Motor darf nirgends anstoßen, kein Kabel darf hinter einem Haken klemmen.",
    "moves": [
     {
-     "add": "housing_clamp",
-     "on": "low",
-     "from": "+x",
+     "add": "housing_clip[0]",
+     "on": "housing",
+     "from": "+y",
      "by": "snap",
      "past": [
-      "housing"
+      "housing",
+      "low"
+     ]
+    },
+    {
+     "add": "housing_clip[1]",
+     "on": "housing",
+     "from": "+y",
+     "by": "snap",
+     "past": [
+      "housing",
+      "low"
+     ]
+    },
+    {
+     "add": "housing_clip[2]",
+     "on": "housing",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "housing",
+      "low"
+     ]
+    },
+    {
+     "add": "housing_clip[3]",
+     "on": "housing",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "housing",
+      "low"
      ]
     }
    ]

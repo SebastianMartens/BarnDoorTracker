@@ -31,13 +31,13 @@ Simulated for typical PETG prints, not measured. The safety factor says how many
 | Upper arm, 30 N knock at camera height | 3.3 | 3 |
 | Upper arm, 0.95 kg on a ball head, long term | 7.4 | 3 |
 | Nut block, 100 N | 8.5 | 3 |
-| Tripod connection, knock / tightened firmly | 7.8 / 2.5 | 3 / 1.5 |
+| Tripod connection, knock / tightened firmly | 4.2 / 1.9 | 3 / 1.5 |
 | Camera thread in the upper arm, tightened firmly | 2.6 | 1.5 |
 | Camera bracket, 30 N knock at camera height | 5.4 | 3 |
 | Turn knob, tightened firmly | 2.5 | 1.5 |
 | Tilt knob, tightened firmly | 2.7 | 1.5 |
-| Clamp of the box, 30 N knock on the box | 10 | 3 |
-| Clamp of the box, spread while sliding it on | 4.9 | 1.5 |
+| Clip of the box, 30 N knock on a corner of the box (one clip takes it all) | 5.8 | 3 |
+| Clip of the box, bent while snapping it in | 9.1 | 1.5 |
 
 ## Known gaps
 
@@ -45,5 +45,5 @@ Simulated for typical PETG prints, not measured. The safety factor says how many
 - The motor has not been tested under load in the assembled tracker.
 - The camera platform, the bracket and the tee nut mounts are new and have not been printed yet. The arms fit 3/8" tee nuts up to 13 mm long with a 25 mm flange and a sleeve up to 12 mm thick. Sizes vary between makers, so measure yours before printing.
 - The height of the ESP32 in the housing is estimated.
-- The clamp of the box is new and has not been printed yet.
+- The four small clips of the box are new and have not been printed yet. They replace one large clamp that worked well.
 - The foot of the red dot finder has not been measured, so its holder is not ready to print.

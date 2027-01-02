@@ -45,9 +45,9 @@ Lade vorher das [Programm](software.de.md) auf den ESP32.
 14. **Sechs Kabel am ESP32 anstecken**, wie in der [Verkabelung](wiring.de.md) gezeigt.
 15. **Platinen ins Gehäuse.** ESP32 mit den Stiften nach oben: USB-Kante unter die zwei kleinen Nasen schieben, das andere Ende auf die zwei Zapfen legen und in den Haken drücken. Treiberplatine senkrecht in die Nuten schieben, Bauteile zum ESP32, Stifte IN1 bis IN4 oben auf der USB-Seite. Klares Fenster in die Führung an der Seitenwand schieben.
 16. **Treiberplatine und Motor anschließen**, USB-Kabel abgezogen. Das Motorkabel seitlich am Motor vorbeilegen und eine Schlaufe lassen, denn der Motor kippt etwas mit.
-17. **Gehäuse schließen.** Kabel nach innen legen, nichts darf den Motor berühren. Das Gehäuse so unter den unteren Arm halten, dass seine zwei kurzen Stege in den vorderen Aussparungen sitzen. Die Arme etwas öffnen. Die Klammer von der Spitze her über Arm und Gehäuse schieben, die abgeschrägte Kante voran, bis sie auf beiden Seiten einrastet. Zum Öffnen beide Seiten oben leicht nach außen ziehen und die Klammer abziehen.
+17. **Gehäuse schließen.** Kabel nach innen legen, nichts darf den Motor berühren. Das Gehäuse so unter den unteren Arm halten, dass seine zwei kurzen Stege in den vorderen Aussparungen sitzen. Die vier kleinen Klipse sind alle gleich. Jeden oben in die Rille der Deckplatte einhängen und unten mit dem Daumen andrücken, bis der Haken im Schlitz klickt. Kein Kabel darf hinter einem Haken klemmen. Zum Öffnen das Gehäuse festhalten und die Klipse unten an der Lasche nach außen ziehen.
 
-    *Schon das ältere Gehäuse mit vier Zungen gedruckt?* Es passt weiterhin: die Reste der zwei hinteren Zungen ganz entfernen, die vorderen bündig abschneiden und die Klammer verwenden.
+    *Schon das ältere Gehäuse mit vier Zungen gedruckt?* Oder das Gehäuse für die große Klammer? Beide passen weiterhin an den neuen Arm, aber nur mit der großen Klammer. Die kleinen Klipse brauchen das neue Gehäuse mit den vier Schlitzen. Beim Gehäuse mit Zungen vorher die Reste der zwei hinteren Zungen ganz entfernen und die vorderen bündig abschneiden.
 
 ## Kamera
 
