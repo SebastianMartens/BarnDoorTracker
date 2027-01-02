@@ -2,7 +2,7 @@ partdown 3
 part "Unterer Arm" {
   material "PETG"
   color "#e6e0d2"
-  made by print(walls: 5, infill: 40, layer: 0.24 mm)
+  made by print(walls: 4, infill: 20, layer: 0.24 mm)
   or made by print(process: "SLS"), material "PA12"
 
   param radius = 184.55 mm in 184..185.2 mm "Wirkradius (Scharnier bis Stange)"
@@ -82,6 +82,9 @@ part "Unterer Arm" {
     outline = plate - notches
   }
   cover = extrude(cover_plan, 3 mm)
+  // Rillen fuer die Lippen der vier Gehaeuseklipse
+  sketch groove_plan on xy(base + 3 mm) { grooves = repeat(rect(10.8 mm, 1.5 mm), at: [[135 mm, house_w / 2 - 2.35 mm], [191.5 mm, house_w / 2 - 2.35 mm], [135 mm, 2.35 mm - house_w / 2], [191.5 mm, 2.35 mm - house_w / 2]]) }
+  grooves = cut(groove_plan, depth: 0.8 mm)
   // Schlitz fuer den unteren Schwenkblock
   sketch slot_plan on xy(20 mm) { slot = rect(26 mm, 37 mm, center: [px, 0], corner: 2 mm) }
   slot = cut(slot_plan)

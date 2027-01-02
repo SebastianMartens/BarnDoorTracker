@@ -1,0 +1,27 @@
+partdown 3
+part "Gehaeuseklips" {
+  material "PETG"
+  color "#e6e0d2"
+  made by print(walls: 5, infill: 100, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wide = 10 mm in 8..10.4 mm "Breite"
+  param wall = 3.6 mm in 3..4 mm "Dicke"
+  param side_gap = 0.25 mm in 0.1..0.5 mm "Spiel zur Gehaeusewand"
+  param height_gap = 0.15 mm in 0.05..0.4 mm "Spiel in der Hoehe"
+  param tip = 0.8 mm in 0.5..0.9 mm "Hoehe der Rastkante"
+
+  // Ursprung: Aussenseite der Gehaeusewand, Hoehe der Gehaeuseoberkante. +y zeigt nach aussen
+  // Oben greift die Lippe in die Rille der Deckplatte, unten der Haken durch den Schlitz der Wand
+  let lip = 3 mm + height_gap
+  let hook = -20 mm - height_gap
+  let back = side_gap + wall
+  sketch profile on yz(-wide / 2) {
+    outline = polygon([[side_gap, lip], [-1.75 mm, lip], [-1.95 mm, lip - 0.55 mm], [-2.75 mm, lip - 0.55 mm], [-2.95 mm, lip], [-3.4 mm, lip], [-3.4 mm, lip + wall], [back, lip + wall], [back, -24 mm], [back + 1.2 mm, -29 mm], [side_gap + 1.8 mm, -29 mm], [side_gap, hook - wall], [-3.4 mm, hook - wall], [-4.2 mm, hook - 1.6 mm], [-4.2 mm, hook - 0.1 mm], [-3.1 mm, hook + tip], [-2.8 mm, hook + tip], [-2.65 mm, hook], [side_gap, hook]])
+  }
+  body = extrude(profile, wide)
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // why: auf der Seite liegend gedruckt biegt sich der Klips entlang der Schichten, nicht quer dazu
+  frame print_bed = place(origin: [-wide / 2, 0, -15 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

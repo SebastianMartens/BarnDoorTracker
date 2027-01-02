@@ -11,8 +11,8 @@
 | 1 | Oberer Arm, Kamerahalter, Neigegriff, Drehgriff | PETG oder PLA | 4 h 40 min |
 | 2 | Kleinteile: Buchsen, Endkappe | PETG oder PLA | 40 min |
 | 3 | Kameraplattform, Griff für die Kameraschraube, Mutternblock | PETG | 1 h 55 min |
-| 4 | Unterer Arm | PETG | 3 h 35 min |
-| 5 | Gehäuse für die Elektronik mit Klammer, Lagerblock, Kupplung | PETG | 3 h 20 min |
+| 4 | Unterer Arm | PETG | 2 h 50 min |
+| 5 | Gehäuse für die Elektronik mit 5 Klipsen (einer als Ersatz), Lagerblock, Kupplung | PETG | 2 h 45 min |
 | 6 | Klares Fenster für das Statuslicht (eins als Ersatz) | Transparentes PLA | 3 min |
 | 7 | Scharnierschraube mit 2 Muttern. Nur, wenn du keine aus Metall nimmst | PETG | 30 min |
 | 8 | *Optional:* [Schienenhalterung](rail-mount.de.md) für Astrokameras | PETG | 3 h 15 min |
@@ -27,7 +27,7 @@ In der Druckdatei ist alles schon eingestellt. Diese Tabelle brauchst du nur fü
 | Teil | Schicht | Wände | Füllung |
 |---|---|---|---|
 | Oberer Arm | 0,24 mm | 6 | 40 % |
-| Unterer Arm | 0,24 mm | 5 | 40 % |
+| Unterer Arm | 0,24 mm | 4 | 20 % |
 | Kamerahalter | 0,24 mm | 6 | 100 % |
 | Drehgriff. Mit dem schmalen Ende nach unten drucken | 0,24 mm | 5 | 60 % |
 | Neigegriff | 0,24 mm | 4 | 40 % |
@@ -37,11 +37,11 @@ In der Druckdatei ist alles schon eingestellt. Diese Tabelle brauchst du nur fü
 | Lagerblock | 0,20 mm | 4 | 60 % |
 | Kupplung | 0,20 mm | 4 | 100 % |
 | Gehäuse | 0,24 mm | 3 | 15 % |
-| Klammer für das Gehäuse. Hochkant drucken, wie in der Datei | 0,24 mm | 5 | 40 % |
+| Klipse für das Gehäuse. Auf der Seite liegend drucken, wie in der Datei | 0,20 mm | 5 | 100 % |
 | Fenster | 0,20 mm | 2 | 100 % |
 | Buchsen, Endkappe, Scharniermuttern | 0,12 mm | 5 | 100 % |
 | Scharnierschraube | 0,12 mm | 6 | 100 % |
 
-Stückzahlen: 2 große Buchsen, 2 Scharniermuttern, sonst je ein Teil.
+Stückzahlen: 4 Klipse, 2 große Buchsen, 2 Scharniermuttern, sonst je ein Teil.
 
 Weiter: [Software-Anleitung](software.de.md)
