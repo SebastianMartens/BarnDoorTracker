@@ -22,8 +22,8 @@ Read each step completely before you start it. Nothing here needs force: if some
 
 ## Lower and upper arm
 
-4. **Tripod thread.** Lay a 3/8" tee nut into the round pocket on top of the lower arm, sleeve facing down. Melt it in like the one in the knob. The sleeve must not stick out at the bottom. If it does, file it flush.
-5. **Upper arm.** Melt the second 3/8" tee nut into the pocket on the **underside**, sleeve facing up. This way every screw pulls it tighter into the arm. Then push one large bushing into the hinge from each side, to the stop.
+4. **Tripod thread.** Lay a 3/8" tee nut into the round pocket on top of the lower arm, sleeve facing down. Melt it in like the one in the knob. The pocket is shallow, so the flange sticks up about 1 mm, that's right. The sleeve must not stick out at the bottom. If it does, file it flush.
+5. **Upper arm.** Melt the second 3/8" tee nut into the pocket on the **underside**, sleeve facing up. Here too the flange sticks out about 1 mm. This way every screw pulls it tighter into the arm. Then push one large bushing into the hinge from each side, to the stop.
 6. **Hinge.** Put the arms together and push the long M8 screw through the hinge. Add two nuts. Turn the first until nothing wobbles but the arm still falls shut by itself. Tighten the second against the first.
 
 ## Drive

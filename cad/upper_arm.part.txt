@@ -46,11 +46,11 @@ part "Oberer Arm" {
 
   // Kameraanschluss: Einschlagmutter 3/8 Zoll von unten, der Adapter oder Kugelkopf zieht ihren Flansch nach oben.
   // Die Nabe oben ist rundum 54 mm plan fuer Kugelkopf oder Kamerahalter
-  param nut_floor = 11.5 mm in 9..12 mm "Material ueber der Einschlagmutter"
+  param nut_floor = 13.3 mm in 11..13.4 mm "Material ueber der Einschlagmutter"
   pan_hole = hole(slab.top, at: [hub_x, 0], d: 12.2 mm)
   sketch nut_plan on slab.bottom { round = circle(d: 27.5 mm, center: [hub_x, 0]) }
   nut_pocket = cut(nut_plan, depth: thick - nut_floor)
-  pocket_corner = fillet(edges(nut_pocket.floor, nut_pocket.walls), 0.9 mm)
+  pocket_corner = fillet(edges(nut_pocket.floor, nut_pocket.walls), 0.4 mm)
   // Richtung beim Aufstellen
   sketch north on slab.top {
     word = text("NORD", height: 7 mm, font: bold, at: [6 mm, -14 mm], align: center)

@@ -3,12 +3,12 @@ part "Einschlagmutter 3/8 Zoll" {
   material "1018 steel"
   color "#c3c8cd"
   bought
-  designation "Einschlagmutter 3/8 Zoll-16 UNC, Flansch 25,4 mm, Huelse 11 mm lang"
-  // why: die Zacken schmelzen sich in den Kunststoff ein und sind nicht gezeichnet. Mass aus Katalogen, vor dem Druck nachmessen
-  sketch flange_plan on xy { flange = circle(d: 25.4 mm) }
+  designation "Einschlagmutter 3/8 Zoll-16 UNC, Flansch 25 mm, 13 mm lang"
+  // why: die Zacken schmelzen sich in den Kunststoff ein und sind nicht gezeichnet. Laenge und Flansch nachgemessen, Huelsendurchmesser aus Katalogen
+  sketch flange_plan on xy { flange = circle(d: 25 mm) }
   flange = extrude(flange_plan, 1.6 mm)
   sketch barrel_plan on xy { ring = circle(d: 11.2 mm) }
-  barrel = extrude(barrel_plan, 11.1 mm, down: true)
+  barrel = extrude(barrel_plan, 13 mm, down: true)
   bore = hole(flange.top, at: [0, 0], d: 9.5 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

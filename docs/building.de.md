@@ -22,8 +22,8 @@ Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn et
 
 ## Unterer und oberer Arm
 
-4. **Stativgewinde.** Eine 3/8-Zoll-Einschlagmutter oben in die runde Tasche im unteren Arm legen, Hülse nach unten. Einschmelzen wie die Mutter im Griff. Die Hülse darf unten nicht herausragen. Steht sie vor, bündig feilen.
-5. **Oberer Arm.** Die zweite 3/8-Zoll-Einschlagmutter in die Tasche an der **Unterseite** einschmelzen, Hülse nach oben. So zieht jede Schraube sie fester in den Arm. Dann von beiden Seiten je eine große Buchse bis zum Anschlag ins Scharnier drücken.
+4. **Stativgewinde.** Eine 3/8-Zoll-Einschlagmutter oben in die runde Tasche im unteren Arm legen, Hülse nach unten. Einschmelzen wie die Mutter im Griff. Die Tasche ist flach, der Flansch steht etwa 1 mm über, das ist richtig. Die Hülse darf unten nicht herausragen. Steht sie vor, bündig feilen.
+5. **Oberer Arm.** Die zweite 3/8-Zoll-Einschlagmutter in die Tasche an der **Unterseite** einschmelzen, Hülse nach oben. Auch hier steht der Flansch etwa 1 mm über. So zieht jede Schraube sie fester in den Arm. Dann von beiden Seiten je eine große Buchse bis zum Anschlag ins Scharnier drücken.
 6. **Scharnier.** Arme zusammensetzen und die lange M8-Schraube durch das Scharnier stecken. Zwei Muttern aufdrehen. Die erste so weit, dass nichts wackelt und der Arm trotzdem von selbst zufällt. Die zweite fest gegen die erste drehen.
 
 ## Antrieb

@@ -34,7 +34,7 @@ You don't need to know electronics. Six cables are plugged in, not soldered. The
 | 1 | M5 washer, 10 mm wide | Under the upper lock nut |
 | 4 | M5 × 16 set screws with a 2.5 mm hex socket (no head) | The two blocks of the drive tilt on them |
 | 2 | M3 × 12 screws, head at most 6 mm wide, with 2 M3 nuts | Hold the motor |
-| 2 | **Tee nut 3/8"-16 UNC**, flange 25 mm, sleeve about 11 mm long | Tripod thread in the lower arm, camera thread in the upper arm |
+| 2 | **Tee nut 3/8"-16 UNC**, flange 25 mm, about 13 mm long | Tripod thread in the lower arm, camera thread in the upper arm |
 | 1 | **Tee nut 1/4"-20 UNC**, flange 19 mm, sleeve 8 to 9 mm long | Turn knob of the camera holder |
 | 1 | **Tripod thread adapter 3/8" male to 1/4" male**, without a collar, 1/4" side 8 to 14 mm long | Connects camera holder or ball head to the upper arm |
 | 1 | *Only if your tripod has a 1/4" screw:* reducer bushing, 3/8" outside, 1/4" inside | Tripod |
@@ -46,7 +46,7 @@ You don't need to know electronics. Six cables are plugged in, not soldered. The
 | | Silicone or PTFE grease, super glue, 2 m strong cord | Threads, fixing, safety cord |
 | | USB-C **data** cable | Power and programming |
 
-The tracker fits normal tripods with a **3/8" screw**, and with a small reducer bushing also those with **1/4"**. The screw should stick out at least 6 mm. When you buy the nuts, look for **UNC**: there is a similar inch thread that doesn't fit properly.
+The tracker fits normal tripods with a **3/8" screw**, and with a small reducer bushing also those with **1/4"**. The screw should stick out at least 7 mm. When you buy the nuts, look for **UNC**: there is a similar inch thread that doesn't fit properly.
 
 ## Build it in five steps
 

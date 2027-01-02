@@ -9,7 +9,7 @@ part "Unterer Arm" {
   param thick = 14 mm in 12..18 mm "Dicke"
   param pivot_drop = 12 mm in 12..14 mm "Drehpunkt unter der Achse"
   // why: so dick wie die Huelse der Einschlagmutter lang ist, damit ihr Gewinde knapp ueber der Stativplatte beginnt
-  param nut_floor = 11.5 mm in 9..12 mm "Boden unter der Einschlagmutter"
+  param nut_floor = 13.3 mm in 11..13.4 mm "Boden unter der Einschlagmutter"
   let px = sqrt(radius * radius - pivot_drop * pivot_drop)
   let base = -19 mm
   // why: Stativplatte 55 x 75 mm passt laengs und quer neben das Gehaeuse (41 mm bis zur Wand)
@@ -95,8 +95,8 @@ part "Unterer Arm" {
   sketch nut_plan on slab.top { round = circle(d: 27.5 mm, center: [hub_x, 0]) }
   nut_pocket = cut(nut_plan, depth: thick - nut_floor)
   tripod_hole = hole(slab.bottom, at: [hub_x, 0], d: 12.2 mm)
-  // why: runde Ecke, sonst reisst dort zuerst die Schicht
-  pocket_corner = fillet(edges(nut_pocket.floor, nut_pocket.walls), 0.9 mm)
+  // why: flache Tasche zentriert den Flansch, er steht etwa 1 mm ueber. Zwischen den Armen bleibt genug Platz
+  pocket_corner = fillet(edges(nut_pocket.floor, nut_pocket.walls), 0.4 mm)
 
   frame axes = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])

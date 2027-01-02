@@ -141,7 +141,7 @@
   },
   {
    "title": "Einschlagmutter 3/8 Zoll in den unteren Arm",
-   "note": "Von oben in die runde Tasche legen, Hülse nach unten. Mit dem Lötkolben bei etwa 230 °C erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt. Nicht einschlagen: Der Kunststoff kann reißen. Sie wird sehr heiß, ganz abkühlen lassen.\nDie Hülse darf unten nicht aus dem Arm ragen. Steht sie vor, bündig feilen.",
+   "note": "Von oben in die runde Tasche legen, Hülse nach unten. Mit dem Lötkolben bei etwa 230 °C erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt. Nicht einschlagen: Der Kunststoff kann reißen. Sie wird sehr heiß, ganz abkühlen lassen.\nDer Flansch steht etwa 1 mm über, das ist richtig. Die Hülse darf unten nicht aus dem Arm ragen. Steht sie vor, bündig feilen.",
    "moves": [
     {
      "on": "low"
@@ -157,7 +157,7 @@
   },
   {
    "title": "Buchsen und Einschlagmutter in den oberen Arm",
-   "note": "Zweite Einschlagmutter 3/8 Zoll von unten einsetzen, Hülse nach oben. So zieht später jede Schraube den Flansch fest in den Arm. Mit dem Lötkolben bei etwa 230 °C erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt. Nicht einschlagen: Der Kunststoff kann reißen. Sie wird sehr heiß, ganz abkühlen lassen.\nDie Hülse darf oben nicht aus dem Arm ragen.\nJe eine große Gleitbuchse von vorn und hinten bis zum Anschlag eindrücken.",
+   "note": "Zweite Einschlagmutter 3/8 Zoll von unten einsetzen, Hülse nach oben. So zieht später jede Schraube den Flansch fest in den Arm. Mit dem Lötkolben bei etwa 230 °C erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt. Nicht einschlagen: Der Kunststoff kann reißen. Sie wird sehr heiß, ganz abkühlen lassen.\nDer Flansch steht etwa 1 mm über. Die Hülse darf oben nicht aus dem Arm ragen.\nJe eine große Gleitbuchse von vorn und hinten bis zum Anschlag eindrücken.",
    "moves": [
     {
      "on": "top"

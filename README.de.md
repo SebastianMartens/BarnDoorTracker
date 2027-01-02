@@ -34,7 +34,7 @@ Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet.
 | 1 | Unterlegscheibe M5, 10 mm breit | Unter der oberen Sicherungsmutter |
 | 4 | Gewindestifte M5 × 16 mit Innensechskant 2,5 mm (ohne Kopf) | Auf ihnen kippen die zwei Blöcke des Antriebs |
 | 2 | Schrauben M3 × 12, Kopf höchstens 6 mm breit, mit 2 Muttern M3 | Halten den Motor |
-| 2 | **Einschlagmutter 3/8 Zoll-16 UNC**, Flansch 25 mm, Hülse etwa 11 mm lang | Stativgewinde im unteren Arm, Kameragewinde im oberen Arm |
+| 2 | **Einschlagmutter 3/8 Zoll-16 UNC**, Flansch 25 mm, etwa 13 mm lang | Stativgewinde im unteren Arm, Kameragewinde im oberen Arm |
 | 1 | **Einschlagmutter 1/4 Zoll-20 UNC**, Flansch 19 mm, Hülse 8 bis 9 mm lang | Drehgriff des Kamerahalters |
 | 1 | **Stativ-Gewindeadapter 3/8 Zoll außen auf 1/4 Zoll außen**, ohne Bund, 1/4-Zoll-Seite 8 bis 14 mm lang | Verbindet Kamerahalter oder Kugelkopf mit dem oberen Arm |
 | 1 | *Nur wenn dein Stativ eine 1/4-Zoll-Schraube hat:* Reduzierstück, außen 3/8 Zoll, innen 1/4 Zoll | Stativ |
@@ -46,7 +46,7 @@ Elektronikwissen brauchst du nicht. Sechs Kabel werden gesteckt, nicht gelötet.
 | | Silikon- oder PTFE-Fett, Sekundenkleber, 2 m reißfeste Schnur | Gewinde, Sichern, Fangschnur |
 | | USB-C-Kabel **mit Datenleitung** | Strom und Programmieren |
 
-Der Tracker passt auf normale Stative mit **3/8-Zoll-Schraube**, mit einem kleinen Reduzierstück auch auf solche mit **1/4 Zoll**. Die Schraube sollte mindestens 6 mm herausragen. Achte beim Kauf der Muttern auf **UNC**: Es gibt ein ähnliches Zollgewinde, das nicht richtig passt.
+Der Tracker passt auf normale Stative mit **3/8-Zoll-Schraube**, mit einem kleinen Reduzierstück auch auf solche mit **1/4 Zoll**. Die Schraube sollte mindestens 7 mm herausragen. Achte beim Kauf der Muttern auf **UNC**: Es gibt ein ähnliches Zollgewinde, das nicht richtig passt.
 
 ## In fünf Schritten gebaut
 
