@@ -8,7 +8,7 @@ The Earth turns, so stars become short lines in long exposures. This little devi
 
 ![The star tracker with all its main parts labelled, and the control button on the underside of the box](docs/images/tracker.png)
 
-> **This is a prototype.** Motor, electronics and phone page have been tested on the bench. The complete tracker has not been tested under the night sky yet, and the camera platform has not been printed yet. How much it can carry is calculated, not measured. Please have someone with technical experience check the design before you use it, and always tie your camera to the tripod with the safety cord.
+> **This is a prototype.** Motor, electronics and phone page have been tested on the bench. The complete tracker has not been tested under the night sky yet, and the camera holder and its threads have not been printed yet. How much it can carry is calculated, not measured. Please have someone with technical experience check the design before you use it, and always tie your camera to the tripod with the safety cord.
 
 ## Is this for me?
 
@@ -19,7 +19,7 @@ You need:
 - a **tripod** with a head that tilts, and a USB **power bank**
 - a **weekend**: about 14 hours of printing (it runs on its own), plus time to put it together
 
-You don't need to know electronics. Six cables are plugged in, not soldered. The only hot tool is a soldering iron, used to press two metal threads into plastic.
+You don't need to know electronics. Six cables are plugged in, not soldered. The only hot tool is a soldering iron, used to press four metal threads into plastic.
 
 ## What to buy
 
@@ -34,17 +34,19 @@ You don't need to know electronics. Six cables are plugged in, not soldered. The
 | 1 | M5 washer, 10 mm wide | Under the upper lock nut |
 | 4 | M5 × 16 set screws with a 2.5 mm hex socket (no head) | The two blocks of the drive tilt on them |
 | 2 | M3 × 12 screws, head at most 6 mm wide, with 2 M3 nuts | Hold the motor |
-| 3 | M8 × 30 hex screw, threaded all the way | Tripod, turn knob, tilt knob |
-| 1 | M8 hex nut | Tripod |
-| 1 | M8 large washer, 24 mm wide, 2 mm thick | Tripod |
+| 2 | **Tee nut 3/8"-16 UNC**, flange 25 mm, about 13 mm long | Tripod thread in the lower arm, camera thread in the upper arm |
+| 1 | **Tee nut 1/4"-20 UNC**, flange 19 mm, sleeve 8 to 9 mm long | Turn knob of the camera holder |
+| 1 | **Tripod thread adapter 3/8" male to 1/4" male**, without a collar, 1/4" side 8 to 14 mm long | Connects camera holder or ball head to the upper arm |
+| 1 | *Only if your tripod has a 1/4" screw:* reducer bushing, 3/8" outside, 1/4" inside | Tripod |
+| 1 | M8 × 30 hex screw, threaded all the way | Tilt knob |
 | 1 | M8 × 100 screw with 2 nuts | Hinge (can also be printed, metal is better) |
-| 2 | M8 heat-set insert, brass, 12.7 mm long | Threads in the two star knobs |
+| 1 | M8 heat-set insert, brass, 12.7 mm long | Thread in the tilt knob |
 | 1 | Hex screw **1/4"-20 × 3/4"** (19 mm long) | Holds the camera |
-| | About 480 g of PETG filament and a scrap of transparent PLA | Printed parts |
+| | About 500 g of PETG filament and a scrap of transparent PLA | Printed parts |
 | | Silicone or PTFE grease, super glue, 2 m strong cord | Threads, fixing, safety cord |
 | | USB-C **data** cable | Power and programming |
 
-The tracker is held on the tripod by an M8 screw, not by the usual camera screw. Your tripod plate therefore needs an **8 mm hole** and should be about 10 mm thick. Check this first.
+The tracker fits normal tripods with a **3/8" screw**, and with a small reducer bushing also those with **1/4"**. The screw should stick out at least 7 mm. When you buy the nuts, look for **UNC**: there is a similar inch thread that doesn't fit properly.
 
 ## Build it in five steps
 
@@ -97,11 +99,11 @@ The page is dark red so it doesn't spoil your night vision.
 
 **Does it work in the southern hemisphere?** Not as it is. It is designed for the North Star.
 
-**Can I use a bigger camera?** The camera platform is meant for small cameras up to about 400 g. There is an optional insert for a ball head that you buy separately, for camera, lens and ball head up to about 700 g in total.
+**Can I use a bigger camera?** The camera platform is meant for small cameras up to about 400 g. For more, buy a ball head and screw it onto the upper arm instead of the printed holder. Camera, lens and ball head may weigh up to about 700 g in total. → [Ball head](docs/building.md#ball-head-instead-of-the-printed-holder)
 
 **My camera sits on a dovetail rail, as many astronomy cameras do.** There is a second mount for that: [Rail mount](docs/rail-mount.md).
 
-**What is still unfinished?** The holder for a red dot finder (print plate 10), and tests of the whole tracker outdoors.
+**What is still unfinished?** The holder for a red dot finder (print plate 9), and tests of the whole tracker outdoors.
 
 ## For makers and developers
 

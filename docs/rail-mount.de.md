@@ -17,7 +17,7 @@ Sie ersetzt die Kameraplattform. Alles andere bleibt gleich. Zum Wechseln schrau
 ## Zusammenbau
 
 1. M8-Mutter innen an der Rückwand ansetzen und in der Sechskant-Tasche ganz nach oben schieben. Am Rand mit wenig Sekundenkleber sichern, keiner ins Gewinde.
-2. Schienenaufnahme an den Kamerahalter halten. Eine M8 × 30 von innen durch beide stecken und den Sterngriff von Hand festdrehen.
+2. Schienenaufnahme an den Kamerahalter halten. Eine M8 × 30 von innen durch beide stecken und den Neigegriff von Hand festdrehen.
 3. Eine weitere M8 × 30 in den kleinen Klemmgriff stecken und den Kopf in der Tasche festkleben. Trocknen lassen.
 4. Klemmleiste von vorn einschieben, Kerbe nach oben. Klemmschraube eindrehen, bis ihr Ende in der Kerbe steht. Die Leiste muss noch etwas wackeln.
 5. Kameraschiene von vorn bis zum Anschlag einschieben. Klemmgriff **nur mit zwei Fingern** festdrehen. Mit Werkzeug würde die gedruckte Aufnahme reißen.

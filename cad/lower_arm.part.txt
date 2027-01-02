@@ -8,8 +8,8 @@ part "Unterer Arm" {
   param radius = 184.55 mm in 184..185.2 mm "Wirkradius (Scharnier bis Stange)"
   param thick = 14 mm in 12..18 mm "Dicke"
   param pivot_drop = 12 mm in 12..14 mm "Drehpunkt unter der Achse"
-  // why: dicker Boden traegt die grosse Scheibe; M8 x 30 reicht durch 10 mm Stativplatte bis durch die Mutter
-  param nut_floor = 8.5 mm in 8..9 mm "Boden unter der M8-Scheibe"
+  // why: so dick wie die Huelse der Einschlagmutter lang ist, damit ihr Gewinde knapp ueber der Stativplatte beginnt
+  param nut_floor = 13.3 mm in 11..13.4 mm "Boden unter der Einschlagmutter"
   let px = sqrt(radius * radius - pivot_drop * pivot_drop)
   let base = -19 mm
   // why: Stativplatte 55 x 75 mm passt laengs und quer neben das Gehaeuse (41 mm bis zur Wand)
@@ -91,22 +91,18 @@ part "Unterer Arm" {
   pin_front = hole(side_front, at: [0, 0], d: 4.5 mm, depth: 12 mm)
   pin_back = hole(side_back, at: [0, 0], d: 4.5 mm, depth: 12 mm)
 
-  // Stativbefestigung: M8-Schraube von unten durch die Stativplatte, Scheibe und Mutter liegen von oben in der Tasche
-  sketch nut_plan on slab.top { round = circle(d: 26 mm, center: [hub_x, 0]) }
+  // Stativbefestigung: Einschlagmutter 3/8 Zoll von oben, die Stativschraube zieht ihren Flansch auf den Boden
+  sketch nut_plan on slab.top { round = circle(d: 27.5 mm, center: [hub_x, 0]) }
   nut_pocket = cut(nut_plan, depth: thick - nut_floor)
-  tripod_hole = hole(slab.bottom, at: [hub_x, 0], d: 8.5 mm)
-  // why: runde Ecke, sonst reisst dort zuerst die Schicht
-  pocket_corner = fillet(edges(nut_pocket.floor, nut_pocket.walls), 0.9 mm)
-  // Zwei Nuten halten den Mutternhalter gegen Mitdrehen
-  sketch key_plan on slab.top { keys = move(spin(rect(6 mm, 5 mm, center: [0, 13.5 mm], corner: 1 mm), count: 2), by: [hub_x, 0]) }
-  key_slots = cut(key_plan, depth: thick - nut_floor - 2 mm)
+  tripod_hole = hole(slab.bottom, at: [hub_x, 0], d: 12.2 mm)
+  // why: flache Tasche zentriert den Flansch, er steht etwa 1 mm ueber. Zwischen den Armen bleibt genug Platz
+  pocket_corner = fillet(edges(nut_pocket.floor, nut_pocket.walls), 0.4 mm)
 
   frame axes = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame pivot = place(origin: [px, 0, -pivot_drop], z: [0, -1, 0], x: [1, 0, 0])
   frame tripod = place(origin: [hub_x, 0, base], z: [0, 0, 1], x: [1, 0, 0])
-  frame tripod_washer = place(origin: [hub_x, 0, base + nut_floor], z: [0, 0, 1], x: [1, 0, 0])
-  frame tripod_nut = place(origin: [hub_x, 0, base + nut_floor + 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tripod_nut = place(origin: [hub_x, 0, base + nut_floor], z: [0, 0, 1], x: [1, 0, 0])
   frame axle = place(origin: [0, -42 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame axle_end = place(origin: [0, 42 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame seat_front = place(origin: [px, -27.6 mm, -pivot_drop], z: [0, 1, 0], x: [1, 0, 0])

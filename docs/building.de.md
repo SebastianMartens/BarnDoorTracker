@@ -13,13 +13,17 @@ Lies jeden Schritt ganz, bevor du anfängst. Nichts braucht hier Gewalt: Wenn et
 ## Teile vorbereiten
 
 1. **Säubern und fetten.** Grate an allen gedruckten Gewinden entfernen und etwas Fett auftragen. Jede Schraube einmal ein- und ausdrehen.
-2. **Messinghülsen in die zwei Sterngriffe drücken.** Lötkolben auf etwa 230 °C stellen. Hülse auf die offene Seite setzen, nicht auf die Seite mit dem schmalen Bund. Langsam und gerade hineindrücken, bis sie knapp unter der Oberfläche sitzt. **Sie wird sehr heiß.** Abkühlen lassen und prüfen, ob sich eine M8-Schraube von Hand eindrehen lässt.
+2. **Metallgewinde für die zwei Griffe.** Lötkolben auf etwa 230 °C stellen. **Das Metall wird sehr heiß**, danach ganz abkühlen lassen.
+    - *Neigegriff:* M8-Hülse auf die offene Seite setzen, nicht auf die Seite mit dem schmalen Bund. Langsam und gerade hineindrücken, bis sie knapp unter der Oberfläche sitzt.
+    - *Drehgriff (der mit der breiten runden Tasche):* 1/4-Zoll-Einschlagmutter in die Tasche legen, Hülse nach unten. Mit dem Lötkolben erwärmen und gerade eindrücken, bis ihre Zacken eingeschmolzen sind und der Flansch flach aufliegt.
+
+    **Einschlagmuttern nie einschlagen**, der Kunststoff kann reißen. Prüfen, ob sich die Schrauben von Hand eindrehen lassen.
 3. **Gewindestange kürzen** auf 106 mm. Beide Enden glatt feilen und prüfen, ob die M5-Mutter von Hand über die ganze Stange läuft.
 
 ## Unterer und oberer Arm
 
-4. **Stativmutter.** Große Scheibe in die runde Tasche im unteren Arm legen, darauf die M8-Mutter, darüber den gedruckten Mutternhalter. Seine zwei Nasen passen in die Nuten. Nasen mit wenig Sekundenkleber sichern, keiner ins Gewinde. Die Mutter steht etwa 3 mm über, das ist richtig.
-5. **Oberer Arm.** Von beiden Seiten je eine große Buchse bis zum Anschlag ins Scharnier drücken. Eine M8 × 30 von unten durch das Loch in der Mitte stecken. Mach das jetzt, später kommst du kaum noch heran.
+4. **Stativgewinde.** Eine 3/8-Zoll-Einschlagmutter oben in die runde Tasche im unteren Arm legen, Hülse nach unten. Einschmelzen wie die Mutter im Griff. Die Tasche ist flach, der Flansch steht etwa 1 mm über, das ist richtig. Die Hülse darf unten nicht herausragen. Steht sie vor, bündig feilen.
+5. **Oberer Arm.** Die zweite 3/8-Zoll-Einschlagmutter in die Tasche an der **Unterseite** einschmelzen, Hülse nach oben. Auch hier steht der Flansch etwa 1 mm über. So zieht jede Schraube sie fester in den Arm. Dann von beiden Seiten je eine große Buchse bis zum Anschlag ins Scharnier drücken.
 6. **Scharnier.** Arme zusammensetzen und die lange M8-Schraube durch das Scharnier stecken. Zwei Muttern aufdrehen. Die erste so weit, dass nichts wackelt und der Arm trotzdem von selbst zufällt. Die zweite fest gegen die erste drehen.
 
 ## Antrieb
@@ -49,8 +53,8 @@ Lade vorher das [Programm](software.de.md) auf den ESP32.
 
 ![Die Kameraplattform von vorn und von unten](images/camera-platform.png)
 
-18. **Kamerahalter.** Auf die Schraube im oberen Arm setzen und einen Sterngriff von Hand festdrehen.
-19. **Kameraplattform.** An den Halter halten. Eine M8 × 30 von innen durch beide stecken, der Kopf sitzt in der Sechskant-Tasche. Den zweiten Sterngriff von Hand festdrehen.
+18. **Kamerahalter.** Die 3/8-Zoll-Seite des Adapters in den oberen Arm drehen, bis nur noch das 1/4-Zoll-Gewinde herausschaut. Halter daraufsetzen, Richtung wählen und den Drehgriff von Hand festdrehen. Zum Schwenken später nur diesen Griff etwas lösen. Der Halter muss flach auf dem Arm liegen. Kippelt er, hat dein Adapter einen Bund: Nimm einen ohne.
+19. **Kameraplattform.** An den Halter halten. Eine M8 × 30 von innen durch beide stecken, der Kopf sitzt in der Sechskant-Tasche. Den Neigegriff von Hand festdrehen.
 20. **Kameraschraube.** 1/4-Zoll-Schraube in den kleinen Griff stecken und den Kopf in der Tasche festkleben. Trocknen lassen.
 21. **Kamera befestigen.** Schraube von unten durch das Langloch stecken, Kamera aufsetzen und von Hand festdrehen. Die Schraube ragt etwa 4,5 mm in die Kamera. **Nimm keine längere Schraube**, sie kann die Kamera beschädigen. Wird die Schraube fest, bevor der Griff die Plattform berührt, hör sofort auf.
 22. **Fangschnur.** Durch das Loch am freien Ende der Plattform ziehen, an die Trageöse der Kamera und an das Stativ binden. Lang genug lassen, damit sich die Kamera drehen kann.
@@ -61,7 +65,7 @@ Lade vorher das [Programm](software.de.md) auf den ESP32.
 
 Mach das zu Hause, nicht im Dunkeln.
 
-23. **Am Stativ befestigen.** Eine M8 × 30 von unten durch die Stativplatte stecken und eindrehen, bis sie oben aus der Mutter schaut. Keine längere Schraube, sie stößt sonst an den oberen Arm. Mit kurzem Schlüssel handfest anziehen, nicht zu stark: Der Kunststoff kann zerdrückt werden.
+23. **Am Stativ befestigen.** Die 3/8-Zoll-Schraube des Stativs von unten in den unteren Arm drehen und von Hand festziehen. Hat dein Stativ eine 1/4-Zoll-Schraube, vorher das Reduzierstück bündig in den Arm drehen. Der Stativkopf darf beim Neigen das Gehäuse nicht berühren.
 24. **Verbinden.** Powerbank anstecken. Das Licht blinkt schnell. Handy mit dem WLAN **StarTracker** verbinden und `http://192.168.4.1` öffnen.
 25. **Richtung prüfen.** Auf **¼ turn open** (öffnen) tippen. Der obere Arm muss sich heben. Senkt er sich, auf **Reverse motor direction** (Drehrichtung umkehren) tippen.
 26. **Startposition einstellen.** Mit **¼ turn open** (öffnen) und **¼ turn close** (schließen) den Spalt zwischen den Armen vorn auf 10 mm bringen. **5 turns** bewegt die Arme an der Stange etwa 4 mm in 30 Sekunden, **Stop** hält sofort an. Dann auf **Set start position** tippen. Finger aus dem Spalt.
@@ -80,6 +84,15 @@ Die Startposition musst du nur neu einstellen, wenn du die Drehrichtung umkehrst
 | Die Kamera sinkt langsam ab | Beide Griffe von Hand nachziehen. Kunststoff gibt mit der Zeit nach, mach das also vor jeder Nacht |
 | Die Arme klemmen | Anhalten, Scharniermuttern etwas lösen und die Stange fetten |
 
-## Optional: Kugelkopf
+## Kugelkopf statt des gedruckten Halters
 
-Mit dem Einsatz von Druckplatte 9 kannst du einen Kugelkopf mit 1/4-Zoll-Gewinde direkt auf den oberen Arm setzen, für zusammen bis etwa 700 g (Kamera, Objektiv und Kugelkopf). Kamerahalter und dessen M8-Schraube abnehmen, den Einsatz von unten in das Loch stecken und eine Sechskantschraube 1/4 Zoll-20 × 16 mm verwenden.
+Du kannst einen Kugelkopf direkt auf den oberen Arm schrauben, für zusammen bis etwa 700 g (Kamera, Objektiv und Kugelkopf). Drehgriff lösen und den Kamerahalter abnehmen.
+
+- **Kugelkopf mit 1/4-Zoll-Gewinde:** denselben Adapter verwenden.
+- **Kugelkopf mit 3/8-Zoll-Gewinde:** einen Adapter mit 3/8 Zoll außen auf beiden Seiten verwenden.
+
+Der Kugelkopf muss flach auf dem Arm aufliegen. Wird er vorher fest, ist der Adapter zu lang.
+
+## Teile aus einer älteren Version
+
+Ältere Arme und Kamerahalter sind für M8-Schrauben gemacht. Verwende sie weiter mit den M8-Teilen. Der alte Halter passt nicht auf den neuen oberen Arm und der neue nicht auf den alten.

@@ -1,0 +1,13 @@
+partdown 3
+part "Einschlagmutter 1/4 Zoll" {
+  material "1018 steel"
+  color "#c3c8cd"
+  bought
+  designation "Einschlagmutter 1/4 Zoll-20 UNC, Flansch 19 mm, Huelse 8 bis 9 mm lang"
+  sketch flange_plan on xy { flange = circle(d: 19 mm) }
+  flange = extrude(flange_plan, 1.2 mm)
+  sketch barrel_plan on xy { ring = circle(d: 7.8 mm) }
+  barrel = extrude(barrel_plan, 8 mm, down: true)
+  bore = hole(flange.top, at: [0, 0], d: 6.35 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

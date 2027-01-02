@@ -8,16 +8,15 @@
 
 | Platte | Teile | Material | Zeit |
 |---|---|---|---|
-| 1 | Oberer Arm, Kamerahalter, 2 Sterngriffe | PETG oder PLA | 4 h 20 min |
+| 1 | Oberer Arm, Kamerahalter, Neigegriff, Drehgriff | PETG oder PLA | 4 h 40 min |
 | 2 | Kleinteile: Buchsen, Endkappe | PETG oder PLA | 40 min |
-| 3 | Kameraplattform, Griff für die Kameraschraube, Mutternblock, Mutternhalter | PETG | 1 h 55 min |
+| 3 | Kameraplattform, Griff für die Kameraschraube, Mutternblock | PETG | 1 h 55 min |
 | 4 | Unterer Arm | PETG | 3 h 35 min |
 | 5 | Gehäuse für die Elektronik mit Klammer, Lagerblock, Kupplung | PETG | 3 h 20 min |
 | 6 | Klares Fenster für das Statuslicht (eins als Ersatz) | Transparentes PLA | 3 min |
 | 7 | Scharnierschraube mit 2 Muttern. Nur, wenn du keine aus Metall nimmst | PETG | 30 min |
 | 8 | *Optional:* [Schienenhalterung](rail-mount.de.md) für Astrokameras | PETG | 3 h 15 min |
-| 9 | *Optional:* Einsatz für einen 1/4-Zoll-Kugelkopf | PETG | 10 min |
-| 10 | **Noch nicht drucken:** Halter für einen Leuchtpunktsucher. Seine Größe ist nur geschätzt | – | – |
+| 9 | **Noch nicht drucken:** Halter für einen Leuchtpunktsucher. Seine Größe ist nur geschätzt | – | – |
 
 Die Zeiten sind Schätzungen des Slicers für den Snapmaker U1.
 
@@ -29,19 +28,20 @@ In der Druckdatei ist alles schon eingestellt. Diese Tabelle brauchst du nur fü
 |---|---|---|---|
 | Oberer Arm | 0,24 mm | 6 | 40 % |
 | Unterer Arm | 0,24 mm | 5 | 40 % |
-| Kamerahalter, Sterngriffe | 0,24 mm | 4 | 40 % |
+| Kamerahalter | 0,24 mm | 6 | 100 % |
+| Drehgriff. Mit dem schmalen Ende nach unten drucken | 0,24 mm | 5 | 60 % |
+| Neigegriff | 0,24 mm | 4 | 40 % |
 | Kameraplattform | 0,20 mm | 6 | 100 % |
 | Griff für die Kameraschraube | 0,16 mm | 5 | 100 % |
 | Mutternblock | 0,16 mm | 4 | 60 % |
-| Mutternhalter | 0,20 mm | 4 | 100 % |
 | Lagerblock | 0,20 mm | 4 | 60 % |
 | Kupplung | 0,20 mm | 4 | 100 % |
 | Gehäuse | 0,24 mm | 3 | 15 % |
 | Klammer für das Gehäuse. Hochkant drucken, wie in der Datei | 0,24 mm | 5 | 40 % |
 | Fenster | 0,20 mm | 2 | 100 % |
-| Buchsen, Endkappe, Scharniermuttern, Kugelkopf-Einsatz | 0,12 mm | 5 | 100 % |
+| Buchsen, Endkappe, Scharniermuttern | 0,12 mm | 5 | 100 % |
 | Scharnierschraube | 0,12 mm | 6 | 100 % |
 
-Stückzahlen: 2 Sterngriffe, 2 große Buchsen, 2 Scharniermuttern, sonst je ein Teil.
+Stückzahlen: 2 große Buchsen, 2 Scharniermuttern, sonst je ein Teil.
 
 Weiter: [Software-Anleitung](software.de.md)
